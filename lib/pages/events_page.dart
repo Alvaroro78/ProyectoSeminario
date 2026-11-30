@@ -1,10 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:proyecto_seminario_alvaro/components/empty_message.dart';
 import 'package:proyecto_seminario_alvaro/components/event_card.dart';
-import 'package:proyecto_seminario_alvaro/components/greeting_header.dart';
+import 'package:proyecto_seminario_alvaro/components/info_banner.dart';
+import 'package:proyecto_seminario_alvaro/components/page_header.dart';
 import 'package:proyecto_seminario_alvaro/logic/registrations.dart';
 import 'package:proyecto_seminario_alvaro/models/edition.dart';
 import 'package:proyecto_seminario_alvaro/models/event_series.dart';
+import 'package:proyecto_seminario_alvaro/theme/app_theme.dart';
 
 /// A tab page listing published events open for registration.
 class EventsPage extends StatelessWidget {
@@ -30,6 +32,7 @@ class EventsPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final textTheme = Theme.of(context).textTheme;
     final now = DateTime.now();
     final todayDay = DateTime(now.year, now.month, now.day);
 
@@ -37,7 +40,8 @@ class EventsPage extends StatelessWidget {
     for (final s in series) {
       for (final e in s.editions) {
         if (e.status != 'published') continue;
-        final eventDay = DateTime(e.dateTime.year, e.dateTime.month, e.dateTime.day);
+        final eventDay =
+            DateTime(e.dateTime.year, e.dateTime.month, e.dateTime.day);
         if (!eventDay.isAfter(todayDay)) continue;
         items.add((s, e));
       }
@@ -46,14 +50,33 @@ class EventsPage extends StatelessWidget {
     items.sort((a, b) => a.$2.dateTime.compareTo(b.$2.dateTime));
 
     final firstName = userName.split(' ').first;
-    final summary = items.length == 1
-        ? '1 evento abierto para inscribirte'
-        : '${items.length} eventos abiertos para inscribirte';
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        GreetingHeader(greeting: 'Hola, $firstName', summary: summary),
+        PageHeader(
+          eyebrow: 'Comunidad universitaria',
+          eyebrowIcon: Icons.verified_user_outlined,
+          title: 'Hola, $firstName',
+          subtitle: 'Explora los próximos eventos disponibles para tu inscripción.',
+        ),
+        const InfoBanner(
+          icon: Icons.info_outline,
+          title: 'Acreditación con código',
+          text: 'El ingreso se valida con el código de tu inscripción en la puerta del evento.',
+        ),
+        Row(
+          children: [
+            Expanded(
+              child: Text('Eventos destacados', style: textTheme.titleMedium),
+            ),
+            Text(
+              items.length == 1 ? '1 abierto' : '${items.length} abiertos',
+              style: textTheme.labelMedium?.copyWith(color: AppColors.mutedText),
+            ),
+          ],
+        ),
+        const SizedBox(height: 12),
         if (items.isEmpty)
           const EmptyMessage(text: 'No hay eventos abiertos por ahora.')
         else

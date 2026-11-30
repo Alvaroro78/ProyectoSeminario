@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:proyecto_seminario_alvaro/components/app_drawer.dart';
 import 'package:proyecto_seminario_alvaro/components/centered_body.dart';
+import 'package:proyecto_seminario_alvaro/components/profile_avatar.dart';
 import 'package:proyecto_seminario_alvaro/data/mock_data.dart';
 import 'package:proyecto_seminario_alvaro/logic/registrations.dart';
 import 'package:proyecto_seminario_alvaro/models/app_user.dart';
@@ -38,13 +38,6 @@ class _AttendeeMainScreenState extends State<AttendeeMainScreen> {
 
   void _logout() {
     Navigator.pushNamedAndRemoveUntil(context, '/', (route) => false);
-  }
-
-  void _selectFromDrawer(int index) {
-    Navigator.pop(context);
-    setState(() {
-      _index = index;
-    });
   }
 
   Future<void> _openEvent(EventSeries series, Edition edition) async {
@@ -99,12 +92,12 @@ class _AttendeeMainScreenState extends State<AttendeeMainScreen> {
   String get _title {
     switch (_index) {
       case 0:
-        return 'Eventos abiertos';
+        return 'Eventos';
       case 1:
         return 'Mis inscripciones';
       case 2:
       default:
-        return 'Mi perfil';
+        return 'Perfil';
     }
   }
 
@@ -119,18 +112,7 @@ class _AttendeeMainScreenState extends State<AttendeeMainScreen> {
     return Scaffold(
       appBar: AppBar(
         title: Text(_title),
-      ),
-      drawer: AppDrawer(
-        user: _user,
-        sections: const ['Eventos', 'Mis inscripciones', 'Mi perfil'],
-        icons: const [
-          Icons.event_available,
-          Icons.confirmation_number_outlined,
-          Icons.person,
-        ],
-        selected: _index,
-        onSelect: _selectFromDrawer,
-        onLogout: _logout,
+        actions: const [ProfileAvatar()],
       ),
       body: CenteredBody(
         child: IndexedStack(
@@ -158,7 +140,7 @@ class _AttendeeMainScreenState extends State<AttendeeMainScreen> {
         onTap: (i) => setState(() => _index = i),
         items: const [
           BottomNavigationBarItem(
-            icon: Icon(Icons.event_available),
+            icon: Icon(Icons.calendar_month_outlined),
             label: 'Eventos',
           ),
           BottomNavigationBarItem(
@@ -166,7 +148,7 @@ class _AttendeeMainScreenState extends State<AttendeeMainScreen> {
             label: 'Inscripciones',
           ),
           BottomNavigationBarItem(
-            icon: Icon(Icons.person),
+            icon: Icon(Icons.person_outline),
             label: 'Perfil',
           ),
         ],

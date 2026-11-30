@@ -1,6 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:proyecto_seminario_alvaro/components/empty_message.dart';
+import 'package:proyecto_seminario_alvaro/components/info_banner.dart';
+import 'package:proyecto_seminario_alvaro/components/page_header.dart';
 import 'package:proyecto_seminario_alvaro/components/registration_card.dart';
+import 'package:proyecto_seminario_alvaro/components/tag.dart';
 import 'package:proyecto_seminario_alvaro/logic/dates.dart';
 import 'package:proyecto_seminario_alvaro/models/app_user.dart';
 import 'package:proyecto_seminario_alvaro/models/edition.dart';
@@ -50,18 +53,55 @@ class MyRegistrationsPage extends StatelessWidget {
     upcoming.sort((a, b) => a.$2.dateTime.compareTo(b.$2.dateTime));
     past.sort((a, b) => b.$2.dateTime.compareTo(a.$2.dateTime));
 
-    final all = [...upcoming, ...past];
+    final textTheme = Theme.of(context).textTheme;
+
+    Widget card((EventSeries, Edition, Registration) item) {
+      return RegistrationCard(
+        event: '${item.$1.name} · Edición ${item.$2.number}',
+        date: '${formatDate(item.$2.dateTime)} · ${formatTime(item.$2.dateTime)}',
+        place: item.$2.place,
+        code: item.$3.code,
+        status: _statusLabel(item.$2.dateTime, item.$3.attended, todayDay),
+      );
+    }
+
+    Widget sectionTitle(String text, int count) {
+      return Padding(
+        padding: const EdgeInsets.only(top: 8, bottom: 12),
+        child: Row(
+          spacing: 8,
+          children: [
+            Text(text, style: textTheme.titleMedium),
+            Tag(text: '$count'),
+          ],
+        ),
+      );
+    }
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        for (final item in all)
-          RegistrationCard(
-            event: '${item.$1.name} · Edición ${item.$2.number}',
-            date: formatDate(item.$2.dateTime),
-            code: item.$3.code,
-            status: _statusLabel(item.$2.dateTime, item.$3.attended, todayDay),
+        PageHeader(
+          title: 'Mis inscripciones',
+          badge: Tag(
+            text: '${upcoming.length} activas · ${past.length} completadas',
           ),
+          subtitle: 'Tus acreditaciones y códigos de acceso a los eventos.',
+        ),
+        const InfoBanner(
+          icon: Icons.verified_user_outlined,
+          title: 'Acreditación automática',
+          text: 'Muestra tu código al ingresar para registrar tu asistencia.',
+          warm: false,
+        ),
+        if (upcoming.isNotEmpty) ...[
+          sectionTitle('Próximas', upcoming.length),
+          for (final item in upcoming) card(item),
+        ],
+        if (past.isNotEmpty) ...[
+          sectionTitle('Ediciones anteriores', past.length),
+          for (final item in past) card(item),
+        ],
       ],
     );
   }

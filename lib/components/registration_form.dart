@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:proyecto_seminario_alvaro/components/choice_buttons.dart';
+import 'package:proyecto_seminario_alvaro/components/labeled_field.dart';
 import 'package:proyecto_seminario_alvaro/logic/registrations.dart';
 import 'package:proyecto_seminario_alvaro/models/registration_field.dart';
 import 'package:proyecto_seminario_alvaro/theme/app_theme.dart';
@@ -71,27 +72,35 @@ class _RegistrationFormState extends State<RegistrationForm> {
     if (field.type == 'yesNo') {
       final current = _yesNoAnswers[field.id];
       final selected = current == 'Sí' ? 0 : (current == 'No' ? 1 : -1);
-      return Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: 8,
-        children: [
-          Text(label, style: Theme.of(context).textTheme.bodyMedium),
-          ChoiceButtons(
+      return LabeledField(
+        label: label,
+        child: ChoiceButtons(
             labels: const ['Sí', 'No'],
             selected: selected,
-            onSelect: (i) => setState(() {
-              _yesNoAnswers[field.id] = i == 0 ? 'Sí' : 'No';
-            }),
-          ),
-        ],
+          onSelect: (i) => setState(() {
+            _yesNoAnswers[field.id] = i == 0 ? 'Sí' : 'No';
+          }),
+        ),
       );
     }
-    return TextField(
-      controller: _controllers[field.id],
-      keyboardType:
-          field.type == 'number' ? TextInputType.number : TextInputType.text,
-      decoration: InputDecoration(
-        labelText: label,
+    return LabeledField(
+      label: label,
+      trailing: field.isRequired
+          ? null
+          : Text(
+              'Opcional',
+              style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                    color: AppColors.mutedText,
+                  ),
+            ),
+      child: TextField(
+        controller: _controllers[field.id],
+        keyboardType:
+            field.type == 'number' ? TextInputType.number : TextInputType.text,
+        decoration: InputDecoration(
+          hintText: field.type == 'number' ? 'Escribe un número' : 'Tu respuesta',
+          fillColor: AppColors.surface,
+        ),
       ),
     );
   }
@@ -106,20 +115,28 @@ class _RegistrationFormState extends State<RegistrationForm> {
       spacing: 12,
       children: [
         for (final field in fields) _input(field),
-        Text(
-          'Tu nombre y correo se toman de tu cuenta.',
-          style: textTheme.bodySmall?.copyWith(color: AppColors.mutedText),
-        ),
         if (_error != null)
-          Text(
-            _error!,
-            style: textTheme.bodyMedium?.copyWith(
-              color: Theme.of(context).colorScheme.error,
-            ),
+          Row(
+            spacing: 6,
+            children: [
+              const Icon(Icons.error_outline, size: 18, color: AppColors.late),
+              Expanded(
+                child: Text(
+                  _error!,
+                  style: textTheme.bodyMedium?.copyWith(color: AppColors.late),
+                ),
+              ),
+            ],
           ),
-        FilledButton(
+        FilledButton.icon(
           onPressed: () => _submit(),
-          child: const Text('Confirmar inscripción'),
+          icon: const Icon(Icons.check_circle_outline),
+          label: const Text('Confirmar inscripción'),
+        ),
+        Text(
+          'Al inscribirte aceptas el registro oficial de asistencia del evento.',
+          textAlign: TextAlign.center,
+          style: textTheme.bodySmall?.copyWith(color: AppColors.mutedText),
         ),
       ],
     );

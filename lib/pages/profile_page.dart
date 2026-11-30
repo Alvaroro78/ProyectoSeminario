@@ -1,5 +1,8 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:proyecto_seminario_alvaro/components/page_header.dart';
+import 'package:proyecto_seminario_alvaro/components/tag.dart';
 import 'package:proyecto_seminario_alvaro/models/app_user.dart';
+import 'package:proyecto_seminario_alvaro/theme/app_theme.dart';
 
 /// A tab page displaying the user's profile and logout action.
 class ProfilePage extends StatelessWidget {
@@ -15,71 +18,141 @@ class ProfilePage extends StatelessWidget {
   String get _roleLabel =>
       user.role == 'organizer' ? 'Organizador' : 'Invitado';
 
+  String get _initials {
+    final parts = user.name.trim().split(' ').where((p) => p.isNotEmpty).toList();
+    if (parts.isEmpty) return '?';
+    if (parts.length == 1) return parts.first[0].toUpperCase();
+    return '${parts[0][0]}${parts[1][0]}'.toUpperCase();
+  }
+
+  Widget _optionRow(BuildContext context, IconData icon, String title, String detail) {
+    final textTheme = Theme.of(context).textTheme;
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+      child: Row(
+        spacing: 12,
+        children: [
+          Container(
+            width: 40,
+            height: 40,
+            decoration: BoxDecoration(
+              color: AppColors.primarySoft,
+              borderRadius: BorderRadius.circular(10),
+            ),
+            child: Icon(icon, color: AppColors.primary),
+          ),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              spacing: 2,
+              children: [
+                Text(title, style: textTheme.titleSmall),
+                Text(
+                  detail,
+                  style: textTheme.bodySmall?.copyWith(color: AppColors.mutedText),
+                ),
+              ],
+            ),
+          ),
+          const Icon(Icons.chevron_right, color: AppColors.mutedText),
+        ],
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
+    final textTheme = Theme.of(context).textTheme;
+    final organizer = user.role == 'organizer';
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        const PageHeader(
+          eyebrow: 'Cuenta',
+          title: 'Mi perfil',
+          badge: Tag(text: 'Activa', foreground: AppColors.primary),
+        ),
         Card(
           child: Padding(
-            padding: const EdgeInsets.all(20),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+            padding: const EdgeInsets.all(16),
+            child: Row(
+              spacing: 16,
               children: [
                 CircleAvatar(
                   radius: 32,
-                  backgroundColor: Theme.of(context).colorScheme.primaryContainer,
+                  backgroundColor: AppColors.primary,
                   child: Text(
-                    user.name.isNotEmpty ? user.name[0].toUpperCase() : '?',
-                    style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                          color: Theme.of(context)
-                              .colorScheme
-                              .onPrimaryContainer,
-                        ),
+                    _initials,
+                    style: textTheme.titleLarge?.copyWith(color: AppColors.surface),
                   ),
                 ),
-                const SizedBox(height: 16),
-                Text(
-                  user.name,
-                  style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                        fontWeight: FontWeight.bold,
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    spacing: 4,
+                    children: [
+                      Wrap(
+                        spacing: 6,
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        children: [
+                          Text(user.name, style: textTheme.titleMedium),
+                          Tag(text: _roleLabel, foreground: AppColors.primary),
+                        ],
                       ),
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  user.email,
-                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                        color: Theme.of(context).colorScheme.onSurfaceVariant,
+                      Text(
+                        user.email,
+                        style: textTheme.bodyMedium?.copyWith(color: AppColors.mutedText),
                       ),
-                ),
-                const SizedBox(height: 12),
-                Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                  decoration: BoxDecoration(
-                    color: Theme.of(context).colorScheme.surfaceContainerHighest,
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                  child: Text(
-                    _roleLabel,
-                    style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                          fontWeight: FontWeight.bold,
-                        ),
+                    ],
                   ),
                 ),
               ],
             ),
           ),
         ),
-        const SizedBox(height: 24),
-        OutlinedButton.icon(
+        const SizedBox(height: 16),
+        Text(
+          'OPCIONES Y CONFIGURACIÓN',
+          style: textTheme.labelSmall?.copyWith(color: AppColors.mutedText),
+        ),
+        const SizedBox(height: 8),
+        Card(
+          child: Column(
+            children: [
+              _optionRow(
+                context,
+                organizer ? Icons.view_agenda_outlined : Icons.workspace_premium_outlined,
+                organizer ? 'Mis series' : 'Mis certificados',
+                organizer
+                    ? 'Ciclos que organizas y sus ediciones'
+                    : 'Constancias de los eventos a los que asististe',
+              ),
+              const Divider(height: 1),
+              _optionRow(
+                context,
+                Icons.tune,
+                'Preferencias',
+                'Recordatorios y datos de contacto',
+              ),
+              const Divider(height: 1),
+              _optionRow(
+                context,
+                Icons.help_outline,
+                'Ayuda y soporte',
+                'Mesa de ayuda para eventos',
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 16),
+        FilledButton.icon(
           onPressed: () => onLogout(),
           icon: const Icon(Icons.logout),
           label: const Text('Cerrar sesión'),
-          style: OutlinedButton.styleFrom(
-            padding: const EdgeInsets.symmetric(vertical: 14),
-            foregroundColor: Theme.of(context).colorScheme.error,
-            side: BorderSide(color: Theme.of(context).colorScheme.error),
+          style: FilledButton.styleFrom(
+            backgroundColor: AppColors.surface,
+            foregroundColor: AppColors.late,
+            side: const BorderSide(color: AppColors.border),
           ),
         ),
       ],

@@ -1,3 +1,4 @@
+import 'package:image_picker/image_picker.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:proyecto_seminario_alvaro/components/centered_body.dart';
 import 'package:proyecto_seminario_alvaro/components/load_error.dart';
@@ -9,6 +10,7 @@ import 'package:proyecto_seminario_alvaro/pages/profile_page.dart';
 import 'package:proyecto_seminario_alvaro/pages/series_page.dart';
 import 'package:proyecto_seminario_alvaro/services/auth_service.dart';
 import 'package:proyecto_seminario_alvaro/services/repository.dart';
+import 'package:proyecto_seminario_alvaro/services/storage_service.dart';
 
 /// The main dashboard for organizers, containing series and profile tabs.
 class OrganizerMainScreen extends StatefulWidget {
@@ -22,6 +24,7 @@ class _OrganizerMainScreenState extends State<OrganizerMainScreen> {
   late AppUser _user;
   List<EventSeries> _series = [];
   bool _initialized = false;
+  bool _uploadingPhoto = false;
   bool _loading = true;
   String? _loadError;
   bool _canSeed = false;
@@ -81,6 +84,35 @@ class _OrganizerMainScreenState extends State<OrganizerMainScreen> {
       _seeding = false;
     });
     _load();
+  }
+
+  Future<void> _changePhoto() async {
+    final picked = await ImagePicker().pickImage(
+      source: ImageSource.gallery,
+      maxWidth: 800,
+    );
+    if (picked == null || !mounted) return;
+    setState(() {
+      _uploadingPhoto = true;
+    });
+    try {
+      final bytes = await picked.readAsBytes();
+      final ext = picked.name.contains('.') ? picked.name.split('.').last : 'jpg';
+      final url = await StorageService.uploadProfilePhoto(_user.id, bytes, ext);
+      if (!mounted) return;
+      setState(() {
+        _user = _user.copyWith(photoUrl: url);
+        _uploadingPhoto = false;
+      });
+    } catch (e) {
+      if (!mounted) return;
+      setState(() {
+        _uploadingPhoto = false;
+      });
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('No se pudo subir la foto: ${friendlyError(e)}')),
+      );
+    }
   }
 
   Future<void> _logout() async {
@@ -159,7 +191,7 @@ class _OrganizerMainScreenState extends State<OrganizerMainScreen> {
     return Scaffold(
       appBar: AppBar(
         title: Text(_index == 0 ? 'Series' : 'Perfil'),
-        actions: const [ProfileAvatar()],
+        actions: [ProfileAvatar(photoUrl: _user.photoUrl)],
       ),
       body: CenteredBody(
         child: IndexedStack(
@@ -169,6 +201,8 @@ class _OrganizerMainScreenState extends State<OrganizerMainScreen> {
             ProfilePage(
               user: _user,
               onLogout: _logout,
+              onChangePhoto: _changePhoto,
+              uploadingPhoto: _uploadingPhoto,
             ),
           ],
         ),

@@ -8,11 +8,15 @@ import 'package:proyecto_seminario_alvaro/theme/app_theme.dart';
 class ProfilePage extends StatelessWidget {
   final AppUser user;
   final Function() onLogout;
+  final Function() onChangePhoto;
+  final bool uploadingPhoto;
 
   const ProfilePage({
     super.key,
     required this.user,
     required this.onLogout,
+    required this.onChangePhoto,
+    this.uploadingPhoto = false,
   });
 
   String get _roleLabel =>
@@ -78,13 +82,31 @@ class ProfilePage extends StatelessWidget {
             child: Row(
               spacing: 16,
               children: [
-                CircleAvatar(
-                  radius: 32,
-                  backgroundColor: AppColors.primary,
-                  child: Text(
-                    _initials,
-                    style: textTheme.titleLarge?.copyWith(color: AppColors.surface),
-                  ),
+                Column(
+                  spacing: 4,
+                  children: [
+                    CircleAvatar(
+                      radius: 32,
+                      backgroundColor: AppColors.primary,
+                      foregroundImage: user.photoUrl == null
+                          ? null
+                          : NetworkImage(user.photoUrl!),
+                      child: uploadingPhoto
+                          ? const CircularProgressIndicator(
+                              color: AppColors.surface,
+                            )
+                          : Text(
+                              _initials,
+                              style: textTheme.titleLarge?.copyWith(
+                                color: AppColors.surface,
+                              ),
+                            ),
+                    ),
+                    TextButton(
+                      onPressed: uploadingPhoto ? null : () => onChangePhoto(),
+                      child: const Text('Cambiar foto'),
+                    ),
+                  ],
                 ),
                 Expanded(
                   child: Column(

@@ -1,3 +1,4 @@
+import 'package:image_picker/image_picker.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:proyecto_seminario_alvaro/components/centered_body.dart';
 import 'package:proyecto_seminario_alvaro/components/load_error.dart';
@@ -14,6 +15,7 @@ import 'package:proyecto_seminario_alvaro/pages/my_registrations_page.dart';
 import 'package:proyecto_seminario_alvaro/pages/profile_page.dart';
 import 'package:proyecto_seminario_alvaro/services/auth_service.dart';
 import 'package:proyecto_seminario_alvaro/services/repository.dart';
+import 'package:proyecto_seminario_alvaro/services/storage_service.dart';
 
 /// The main dashboard for attendees, containing events, registrations and profile tabs.
 class AttendeeMainScreen extends StatefulWidget {
@@ -27,6 +29,7 @@ class _AttendeeMainScreenState extends State<AttendeeMainScreen> {
   late AppUser _user;
   List<EventSeries> _series = [];
   bool _initialized = false;
+  bool _uploadingPhoto = false;
   bool _loading = true;
   String? _loadError;
   int _index = 0;
@@ -59,6 +62,35 @@ class _AttendeeMainScreenState extends State<AttendeeMainScreen> {
         _loading = false;
         _loadError = friendlyError(e);
       });
+    }
+  }
+
+  Future<void> _changePhoto() async {
+    final picked = await ImagePicker().pickImage(
+      source: ImageSource.gallery,
+      maxWidth: 800,
+    );
+    if (picked == null || !mounted) return;
+    setState(() {
+      _uploadingPhoto = true;
+    });
+    try {
+      final bytes = await picked.readAsBytes();
+      final ext = picked.name.contains('.') ? picked.name.split('.').last : 'jpg';
+      final url = await StorageService.uploadProfilePhoto(_user.id, bytes, ext);
+      if (!mounted) return;
+      setState(() {
+        _user = _user.copyWith(photoUrl: url);
+        _uploadingPhoto = false;
+      });
+    } catch (e) {
+      if (!mounted) return;
+      setState(() {
+        _uploadingPhoto = false;
+      });
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('No se pudo subir la foto: ${friendlyError(e)}')),
+      );
     }
   }
 
@@ -150,7 +182,7 @@ class _AttendeeMainScreenState extends State<AttendeeMainScreen> {
     return Scaffold(
       appBar: AppBar(
         title: Text(_title),
-        actions: const [ProfileAvatar()],
+        actions: [ProfileAvatar(photoUrl: _user.photoUrl)],
       ),
       body: CenteredBody(
         child: _index < 2 && _loading
@@ -176,6 +208,8 @@ class _AttendeeMainScreenState extends State<AttendeeMainScreen> {
             ProfilePage(
               user: _user,
               onLogout: _logout,
+              onChangePhoto: _changePhoto,
+              uploadingPhoto: _uploadingPhoto,
             ),
           ],
         ),

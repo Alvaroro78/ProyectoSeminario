@@ -116,7 +116,7 @@ class _AttendeeMainScreenState extends State<AttendeeMainScreen> {
     String seriesId,
     String editionId,
     Map<String, String> answers,
-  ) {
+  ) async {
     final seriesIndex = _series.indexWhere((s) => s.id == seriesId);
     if (seriesIndex < 0) return;
     final series = _series[seriesIndex];

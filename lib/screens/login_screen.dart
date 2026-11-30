@@ -1,8 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:proyecto_seminario_alvaro/components/centered_body.dart';
 import 'package:proyecto_seminario_alvaro/components/labeled_field.dart';
-import 'package:proyecto_seminario_alvaro/data/mock_data.dart';
-import 'package:proyecto_seminario_alvaro/models/app_user.dart';
+import 'package:proyecto_seminario_alvaro/services/auth_service.dart';
 import 'package:proyecto_seminario_alvaro/theme/app_theme.dart';
 
 /// The authentication screen where users log in or navigate to registration.
@@ -14,7 +13,6 @@ class LoginScreen extends StatefulWidget {
 }
 
 class _LoginScreenState extends State<LoginScreen> {
-  late final List<AppUser> _users;
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
   String? _error;
@@ -23,31 +21,18 @@ class _LoginScreenState extends State<LoginScreen> {
   bool _remember = true;
 
   @override
-  void initState() {
-    super.initState();
-    _users = buildMockUsers();
-  }
-
-  @override
   void dispose() {
     _emailController.dispose();
     _passwordController.dispose();
     super.dispose();
   }
 
-  void _login() {
+  Future<void> _login() async {
     final email = _emailController.text.trim();
     final password = _passwordController.text;
-
-    final user = _users
-        .where((u) =>
-            u.email.toLowerCase() == email.toLowerCase() &&
-            u.password == password)
-        .firstOrNull;
-
-    if (user == null) {
+    if (email.isEmpty || password.isEmpty) {
       setState(() {
-        _error = 'Correo o contraseña incorrectos';
+        _error = 'Escribe tu correo y tu contraseña';
       });
       return;
     }
@@ -57,30 +42,26 @@ class _LoginScreenState extends State<LoginScreen> {
       _error = null;
     });
 
-    Navigator.pushNamedAndRemoveUntil(
-      context,
-      user.role == 'organizer' ? '/organizer' : '/attendee',
-      (route) => false,
-      arguments: user,
-    );
-  }
-
-  Future<void> _goToRegister() async {
-    final existingEmails = _users.map((u) => u.email).toList();
-    final result = await Navigator.pushNamed(
-      context,
-      '/register',
-      arguments: existingEmails,
-    );
-
-    if (result is AppUser && mounted) {
+    try {
+      final user = await AuthService.signIn(email, password);
+      if (!mounted) return;
+      Navigator.pushNamedAndRemoveUntil(
+        context,
+        user.role == 'organizer' ? '/organizer' : '/attendee',
+        (route) => false,
+        arguments: user,
+      );
+    } catch (e) {
+      if (!mounted) return;
       setState(() {
-        _users.add(result);
-        _emailController.text = result.email;
-        _passwordController.clear();
-        _error = null;
+        _isLoading = false;
+        _error = friendlyError(e);
       });
     }
+  }
+
+  void _goToRegister() {
+    Navigator.pushNamed(context, '/register');
   }
 
   @override
@@ -158,7 +139,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       child: TextField(
                         controller: _passwordController,
                         obscureText: _obscure,
-                        onSubmitted: (_) => _login(),
+                        onSubmitted: (_) => _isLoading ? null : _login(),
                         decoration: InputDecoration(
                           hintText: 'Mínimo 6 caracteres',
                           suffixIcon: IconButton(

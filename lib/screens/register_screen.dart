@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:proyecto_seminario_alvaro/components/centered_body.dart';
 import 'package:proyecto_seminario_alvaro/components/labeled_field.dart';
-import 'package:proyecto_seminario_alvaro/models/app_user.dart';
+import 'package:proyecto_seminario_alvaro/services/auth_service.dart';
 import 'package:proyecto_seminario_alvaro/theme/app_theme.dart';
 
 /// The registration screen for creating a new user account.
@@ -19,6 +19,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
   String _role = 'attendee';
   String? _error;
   bool _obscure = true;
+  bool _isLoading = false;
 
   @override
   void dispose() {
@@ -35,7 +36,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
     return dotIndex > atIndex + 1 && dotIndex < email.length - 1;
   }
 
-  void _register(List<String> existingEmails) {
+  Future<void> _register() async {
     final name = _nameController.text.trim();
     final email = _emailController.text.trim();
     final password = _passwordController.text;
@@ -54,15 +55,6 @@ class _RegisterScreenState extends State<RegisterScreen> {
       return;
     }
 
-    final emailExists =
-        existingEmails.any((e) => e.toLowerCase() == email.toLowerCase());
-    if (emailExists) {
-      setState(() {
-        _error = 'Ese correo ya tiene una cuenta';
-      });
-      return;
-    }
-
     if (password.length < 6) {
       setState(() {
         _error = 'La contraseña debe tener al menos 6 caracteres';
@@ -70,15 +62,32 @@ class _RegisterScreenState extends State<RegisterScreen> {
       return;
     }
 
-    final newUser = AppUser(
-      id: 'u-${DateTime.now().millisecondsSinceEpoch}',
-      name: name,
-      email: email,
-      password: password,
-      role: _role,
-    );
+    setState(() {
+      _isLoading = true;
+      _error = null;
+    });
 
-    Navigator.pop(context, newUser);
+    try {
+      final user = await AuthService.signUp(
+        name: name,
+        email: email,
+        password: password,
+        role: _role,
+      );
+      if (!mounted) return;
+      Navigator.pushNamedAndRemoveUntil(
+        context,
+        user.role == 'organizer' ? '/organizer' : '/attendee',
+        (route) => false,
+        arguments: user,
+      );
+    } catch (e) {
+      if (!mounted) return;
+      setState(() {
+        _isLoading = false;
+        _error = friendlyError(e);
+      });
+    }
   }
 
   Widget _roleButton(String value, String label, IconData icon) {
@@ -103,8 +112,6 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final existingEmails =
-        (ModalRoute.of(context)?.settings.arguments as List<String>?) ?? [];
     final textTheme = Theme.of(context).textTheme;
 
     return Scaffold(
@@ -218,12 +225,12 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     ),
                     const SizedBox(height: 4),
                     FilledButton(
-                      onPressed: () => _register(existingEmails),
+                      onPressed: _isLoading ? null : _register,
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         spacing: 6,
                         children: [
-                          Text('Crear cuenta'),
+                          Text(_isLoading ? 'Creando…' : 'Crear cuenta'),
                           const Icon(Icons.arrow_forward, size: 20),
                         ],
                       ),

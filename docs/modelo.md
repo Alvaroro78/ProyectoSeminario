@@ -6,6 +6,7 @@
 - nombre
 - correo
 - rol
+- foto_url (URL pública de la foto en el bucket `fotos` de Storage)
 
 ## series
 

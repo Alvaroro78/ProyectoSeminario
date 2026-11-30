@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 /// A centered, max-width layout container with scrolling and safe area padding.
+// Componente. Lo usa: el body de las Screens (centra y limita el ancho).
 class CenteredBody extends StatelessWidget {
   final Widget child;
 

@@ -4,6 +4,7 @@ import 'package:proyecto_seminario_alvaro/models/registration.dart';
 import 'package:proyecto_seminario_alvaro/services/mappers.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+// Servicio de datos (spec F-15). Única puerta a las tablas. Lo usan las Screens; nunca las Pages ni los componentes.
 /// Reads and writes the app data in the Supabase tables (spec F-15).
 abstract final class Repository {
   static SupabaseClient get _db => Supabase.instance.client;
@@ -41,6 +42,7 @@ abstract final class Repository {
   /// Saves an edition and what hangs from it: upserts the edition, its
   /// questions, messages, tasks and registrations, deletes the questions,
   /// messages and tasks that were removed, and rewrites its decisions.
+  // upsert de la edición; _sync de campos, mensajes y tareas; reescribe decisiones; upsert de inscripciones.
   static Future<void> saveEdition(Edition e) async {
     await _db.from('ediciones').upsert(editionToRow(e));
 
@@ -63,6 +65,7 @@ abstract final class Repository {
   }
 
   /// Inserts new registrations with their answers.
+  // Inserta inscripciones y luego sus respuestas.
   static Future<void> insertRegistrations(
     String editionId,
     List<Registration> registrations,
@@ -81,6 +84,7 @@ abstract final class Repository {
     }
   }
 
+  // Borra las filas de esta edición que ya no están en la lista y hace upsert de las que sí.
   static Future<void> _sync(
     String table,
     String editionId,

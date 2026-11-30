@@ -15,6 +15,7 @@ import 'package:proyecto_seminario_alvaro/services/repository.dart';
 import 'package:proyecto_seminario_alvaro/theme/app_theme.dart';
 
 /// Screen with the checklist of an edition and its relative due dates.
+// Ruta '/editions/tasks'. La abre EditionScreen (SectionButton Tareas). Spec F-06.
 class TasksScreen extends StatefulWidget {
   const TasksScreen({super.key});
 
@@ -27,9 +28,11 @@ class _TasksScreenState extends State<TasksScreen> {
   bool _initialized = false;
 
   @override
+  // Flutter lo llama al entrar a la pantalla; aquí ya se puede leer la ruta (en initState no).
   void didChangeDependencies() {
     super.didChangeDependencies();
     if (!_initialized) {
+      // Lee lo que mandó quien abrió esta pantalla (arguments del pushNamed).
       final args = ModalRoute.of(context)!.settings.arguments as EditionArgs;
       _edition = args.edition;
       _initialized = true;
@@ -38,9 +41,11 @@ class _TasksScreenState extends State<TasksScreen> {
 
   bool get _canEdit => _edition.status != 'closed';
 
+  // Lo llama: TaskCard.onToggleDone.
   void _toggleDone(EventTask task) {
     final now = DateTime.now();
     final today = DateTime(now.year, now.month, now.day);
+    // Cambia el estado y Flutter vuelve a ejecutar build.
     setState(() {
       _edition = _edition.copyWith(
         tasks: [
@@ -54,9 +59,11 @@ class _TasksScreenState extends State<TasksScreen> {
         ],
       );
     });
+    // Guarda en Supabase: Repository.saveEdition (abajo, en _persist).
     _persist(_edition);
   }
 
+  // Lo llama: TaskCard.onDelete.
   void _deleteTask(EventTask task) {
     setState(() {
       _edition = _edition.copyWith(
@@ -73,10 +80,13 @@ class _TasksScreenState extends State<TasksScreen> {
     _persist(_edition);
   }
 
+  // Guarda la edición completa; si falla, avisa con un SnackBar.
   Future<void> _persist(Edition edition) async {
     try {
+      // Repository.saveEdition: Supabase: upsert de la edición y sus campos, mensajes, tareas, decisiones.
       await Repository.saveEdition(edition);
     } catch (e) {
+      // Hubo await: si la pantalla ya no está, no sigue.
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text('No se guardó: ${friendlyError(e)}')),
@@ -94,12 +104,14 @@ class _TasksScreenState extends State<TasksScreen> {
 
     final textTheme = Theme.of(context).textTheme;
     final today = DateTime.now();
+    // sortedTasks → logic/tasks.dart: ordena por fecha.
     final tasks = sortedTasks(_edition.tasks);
 
     return Scaffold(
       appBar: AppBar(
         title: Text('Tareas · Edición ${_edition.number}'),
         leading: BackButton(
+          // Cierra esta pantalla y devuelve el valor al await de quien la abrió.
           onPressed: () => Navigator.pop(context, _edition),
         ),
         actions: const [ProfileAvatar()],
@@ -110,6 +122,7 @@ class _TasksScreenState extends State<TasksScreen> {
           children: [
             PageHeader(
               title: 'Plan operativo y tareas',
+              // tasksSummary → logic/tasks.dart: «2 de 7 hechas · 1 atrasada».
               badge: Tag(text: tasksSummary(_edition, today)),
               subtitle:
                   'Seguimiento de la preparación de la Edición ${_edition.number}.',
@@ -141,11 +154,16 @@ class _TasksScreenState extends State<TasksScreen> {
               for (final task in tasks)
                 TaskCard(
                   task: task,
+                  // taskDueText → logic/tasks.dart: fecha límite = evento + dias_offset.
                   dueText: taskDueText(task, _edition.dateTime),
+                  // taskStatusText → logic/tasks.dart: Hecha / Pendiente / Atrasada N días.
                   statusText: taskStatusText(task, _edition.dateTime, today),
+                  // overdueDays → logic/tasks.dart: días de atraso.
                   isOverdue: overdueDays(task, _edition.dateTime, today) > 0,
                   canEdit: _canEdit,
+                  // Cuando el componente llama onToggleDone, corre _toggleDone de esta Screen.
                   onToggleDone: () => _toggleDone(task),
+                  // Cuando el componente llama onDelete, corre _deleteTask de esta Screen.
                   onDelete: () => _deleteTask(task),
                 ),
             if (_canEdit) ...[

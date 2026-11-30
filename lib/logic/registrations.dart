@@ -2,10 +2,13 @@ import 'package:proyecto_seminario_alvaro/models/edition.dart';
 import 'package:proyecto_seminario_alvaro/models/registration.dart';
 import 'package:proyecto_seminario_alvaro/models/registration_field.dart';
 
+// Lógica pura de inscripciones y asistencia (F-10, F-11, F-13).
+// Cupo − inscritos.
 int freeSpots(Edition edition) {
   return edition.quota - edition.registrations.length;
 }
 
+// R<número de edición>-<consecutivo de 3 dígitos>.
 String nextRegistrationCode(Edition edition) {
   final consecutive = edition.registrations.length + 1;
   return 'R${edition.number}-${consecutive.toString().padLeft(3, '0')}';

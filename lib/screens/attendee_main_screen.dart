@@ -18,6 +18,7 @@ import 'package:proyecto_seminario_alvaro/services/repository.dart';
 import 'package:proyecto_seminario_alvaro/services/storage_service.dart';
 
 /// The main dashboard for attendees, containing events, registrations and profile tabs.
+// Ruta '/attendee'. Llega del login con el AppUser. Pestañas: EventsPage, MyRegistrationsPage, ProfilePage. Specs F-10, F-11, F-12.
 class AttendeeMainScreen extends StatefulWidget {
   const AttendeeMainScreen({super.key});
 
@@ -35,9 +36,11 @@ class _AttendeeMainScreenState extends State<AttendeeMainScreen> {
   int _index = 0;
 
   @override
+  // Flutter lo llama al entrar a la pantalla; aquí ya se puede leer la ruta (en initState no).
   void didChangeDependencies() {
     super.didChangeDependencies();
     if (!_initialized) {
+      // Lee lo que mandó quien abrió esta pantalla (arguments del pushNamed).
       _user = ModalRoute.of(context)!.settings.arguments as AppUser;
       _initialized = true;
       _load();
@@ -45,12 +48,15 @@ class _AttendeeMainScreenState extends State<AttendeeMainScreen> {
   }
 
   Future<void> _load() async {
+    // Cambia el estado y Flutter vuelve a ejecutar build.
     setState(() {
       _loading = true;
       _loadError = null;
     });
     try {
+      // Repository.loadSeries: Supabase: lee series con todo lo de adentro en una petición.
       final series = await Repository.loadSeries();
+      // Hubo await: si la pantalla ya no está, no sigue.
       if (!mounted) return;
       setState(() {
         _series = series;
@@ -65,6 +71,7 @@ class _AttendeeMainScreenState extends State<AttendeeMainScreen> {
     }
   }
 
+  // Lo llama: ProfilePage.onChangePhoto.
   Future<void> _changePhoto() async {
     final picked = await ImagePicker().pickImage(
       source: ImageSource.gallery,
@@ -77,6 +84,7 @@ class _AttendeeMainScreenState extends State<AttendeeMainScreen> {
     try {
       final bytes = await picked.readAsBytes();
       final ext = picked.name.contains('.') ? picked.name.split('.').last : 'jpg';
+      // StorageService.uploadProfilePhoto: Supabase Storage: sube a fotos/<id>/ y guarda foto_url.
       final url = await StorageService.uploadProfilePhoto(_user.id, bytes, ext);
       if (!mounted) return;
       setState(() {
@@ -94,13 +102,18 @@ class _AttendeeMainScreenState extends State<AttendeeMainScreen> {
     }
   }
 
+  // Lo llama: ProfilePage.onLogout.
   Future<void> _logout() async {
+    // AuthService.signOut: borra la sesión guardada.
     await AuthService.signOut();
     if (!mounted) return;
+    // Va a otra ruta y borra toda la pila: atrás no regresa.
     Navigator.pushNamedAndRemoveUntil(context, '/login', (route) => false);
   }
 
+  // Lo llama: EventsPage.onOpen.
   Future<void> _openEvent(EventSeries series, Edition edition) async {
+    // Abre EventDetailScreen ('/events/detail') encima; el await espera lo que devuelva con pop.
     final result = await Navigator.pushNamed(
       context,
       '/events/detail',
@@ -123,13 +136,16 @@ class _AttendeeMainScreenState extends State<AttendeeMainScreen> {
     final editionIndex = series.editions.indexWhere((e) => e.id == editionId);
     if (editionIndex < 0) return;
     final edition = series.editions[editionIndex];
+    // freeSpots → logic/registrations.dart: cupo − inscritos.
     if (isRegistered(edition, _user.id) || freeSpots(edition) <= 0) return;
 
     final registration = Registration(
+      // generateId → logic/ids.dart: UUID v4 para Supabase.
       id: generateId(),
       userId: _user.id,
       userName: _user.name,
       userEmail: _user.email,
+      // nextRegistrationCode → logic/registrations.dart: código R<edición>-<consecutivo>.
       code: nextRegistrationCode(edition),
       registeredAt: DateTime.now(),
       attended: false,
@@ -149,6 +165,7 @@ class _AttendeeMainScreenState extends State<AttendeeMainScreen> {
     });
 
     try {
+      // Repository.insertRegistrations: Supabase: inserta en inscripciones y respuestas.
       await Repository.insertRegistrations(editionId, [registration]);
     } catch (e) {
       if (!mounted) return;
@@ -199,6 +216,7 @@ class _AttendeeMainScreenState extends State<AttendeeMainScreen> {
               userName: _user.name,
               series: _series,
               userId: _user.id,
+              // Cuando el componente llama onOpen, corre _openEvent de esta Screen.
               onOpen: (s, e) => _openEvent(s, e),
             ),
             MyRegistrationsPage(
@@ -207,7 +225,9 @@ class _AttendeeMainScreenState extends State<AttendeeMainScreen> {
             ),
             ProfilePage(
               user: _user,
+              // onLogout → _logout de esta Screen.
               onLogout: _logout,
+              // onChangePhoto → _changePhoto de esta Screen.
               onChangePhoto: _changePhoto,
               uploadingPhoto: _uploadingPhoto,
             ),

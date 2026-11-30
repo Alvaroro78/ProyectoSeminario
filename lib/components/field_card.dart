@@ -4,10 +4,12 @@ import 'package:proyecto_seminario_alvaro/models/registration_field.dart';
 import 'package:proyecto_seminario_alvaro/theme/app_theme.dart';
 
 /// Card for a registration question: label, type and tags.
+// Componente. Lo usa: FormBuilderScreen.
 class FieldCard extends StatelessWidget {
   final RegistrationField field;
   final int answersCount;
   final bool canEdit;
+  // Avisa hacia arriba: la Screen le pasa su propia función en onDelete.
   final Function() onDelete;
 
   const FieldCard({

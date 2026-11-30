@@ -4,9 +4,11 @@ import 'package:proyecto_seminario_alvaro/models/registration.dart';
 import 'package:proyecto_seminario_alvaro/theme/app_theme.dart';
 
 /// Card for a registered person with their code and attendance.
+// Componente. Lo usa: AttendanceScreen.
 class AttendeeCard extends StatelessWidget {
   final Registration registration;
   final bool canEdit;
+  // Avisa hacia arriba: la Screen le pasa su propia función en onToggleAttended.
   final Function() onToggleAttended;
 
   const AttendeeCard({

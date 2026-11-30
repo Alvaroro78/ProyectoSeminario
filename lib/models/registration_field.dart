@@ -1,3 +1,4 @@
+// Modelo inmutable (models/). Se cambia con copyWith, que devuelve una copia. mappers.dart lo arma desde su tabla.
 /// A question in an edition's registration form.
 class RegistrationField {
   final String id;

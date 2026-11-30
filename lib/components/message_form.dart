@@ -5,7 +5,9 @@ import 'package:proyecto_seminario_alvaro/models/event_message.dart';
 import 'package:proyecto_seminario_alvaro/theme/app_theme.dart';
 
 /// Form that builds a message and hands it to whoever uses it.
+// Componente. Lo usa: MessagesScreen.
 class MessageForm extends StatefulWidget {
+  // Avisa hacia arriba: la Screen le pasa su propia función en onAdd.
   final Function(EventMessage) onAdd;
 
   const MessageForm({super.key, required this.onAdd});
@@ -27,6 +29,7 @@ class _MessageFormState extends State<MessageForm> {
     final subject = _subjectController.text.trim();
     final body = _bodyController.text.trim();
     if (subject.isEmpty || body.isEmpty) {
+      // Cambia el estado y Flutter vuelve a ejecutar build.
       setState(() {
         _error = 'Escribe el asunto y el cuerpo';
       });
@@ -40,6 +43,7 @@ class _MessageFormState extends State<MessageForm> {
       return;
     }
     widget.onAdd(EventMessage(
+      // generateId → logic/ids.dart: UUID v4 para Supabase.
       id: generateId(),
       type: _types[_typeIndex],
       subject: subject,

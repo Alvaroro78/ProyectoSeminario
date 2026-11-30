@@ -1,5 +1,6 @@
 import 'package:proyecto_seminario_alvaro/models/edition.dart';
 
+// % reutilizado = heredados ÷ (campos + mensajes + tareas) × 100 (F-07, O-01).
 int reusedPercent(Edition edition) {
   final total =
       edition.fields.length + edition.messages.length + edition.tasks.length;

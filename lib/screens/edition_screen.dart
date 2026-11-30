@@ -25,6 +25,7 @@ import 'package:proyecto_seminario_alvaro/services/repository.dart';
 import 'package:proyecto_seminario_alvaro/theme/app_theme.dart';
 
 /// The screen managing an edition with recommendations, lifecycle, and section buttons.
+// Ruta '/editions'. La abre SeriesScreen._openEdition con EditionArgs. Specs F-07, F-08, F-09.
 class EditionScreen extends StatefulWidget {
   const EditionScreen({super.key});
 
@@ -41,9 +42,11 @@ class _EditionScreenState extends State<EditionScreen> {
   String? _error;
 
   @override
+  // Flutter lo llama al entrar a la pantalla; aquí ya se puede leer la ruta (en initState no).
   void didChangeDependencies() {
     super.didChangeDependencies();
     if (!_initialized) {
+      // Lee lo que mandó quien abrió esta pantalla (arguments del pushNamed).
       final args = ModalRoute.of(context)!.settings.arguments as EditionArgs;
       _series = args.series;
       _edition = args.edition;
@@ -51,8 +54,11 @@ class _EditionScreenState extends State<EditionScreen> {
     }
   }
 
+  // Lo llama: un botón.
   void _publish() {
+    // canPublish → logic/cloning.dart: solo con fecha futura.
     if (!canPublish(_edition, DateTime.now())) {
+      // Cambia el estado y Flutter vuelve a ejecutar build.
       setState(() {
         _error = 'Para publicar, la fecha debe ser posterior a hoy';
       });
@@ -63,9 +69,11 @@ class _EditionScreenState extends State<EditionScreen> {
       _edition = _edition.copyWith(status: 'published');
       _error = null;
     });
+    // Guarda en Supabase: Repository.saveEdition (abajo, en _persist).
     _persist(_edition);
   }
 
+  // Lo llama: un botón.
   void _close() {
     setState(() {
       _edition = _edition.copyWith(status: 'closed');
@@ -74,13 +82,16 @@ class _EditionScreenState extends State<EditionScreen> {
     _persist(_edition);
   }
 
+  // Lo llama: RecommendationCard.onAccept.
   void _acceptRecommendation(Recommendation rec) {
     if (rec.rule == 'R4') {
       final inv = _edition.messages
           .where((m) => m.type == 'invitation')
           .firstOrNull;
       if (inv != null) {
+        // messageValues → logic/templates.dart: valores de las variables.
         final values = messageValues(_series, _edition);
+        // fillTemplate → logic/templates.dart: reemplaza {nombre}, {fecha}….
         _shownInvitation = fillTemplate(inv.body, values);
       } else {
         _shownInvitation =
@@ -90,18 +101,22 @@ class _EditionScreenState extends State<EditionScreen> {
     }
 
     setState(() {
+      // acceptRecommendation → logic/recommendations.dart: aplica el cambio + Decision aceptada.
       _edition = acceptRecommendation(_edition, rec, DateTime.now());
     });
     _persist(_edition);
   }
 
+  // Lo llama: RecommendationCard.onDiscard.
   void _discardRecommendation(Recommendation rec) {
     setState(() {
+      // discardRecommendation → logic/recommendations.dart: solo Decision descartada.
       _edition = discardRecommendation(_edition, rec, DateTime.now());
     });
     _persist(_edition);
   }
 
+  // Lo llama: InvitationBox.onClose.
   void _hideInvitation() {
     setState(() {
       _shownInvitation = null;
@@ -109,7 +124,9 @@ class _EditionScreenState extends State<EditionScreen> {
     });
   }
 
+  // Lo llama: SectionButton.onTap.
   Future<void> _openSection(String route) async {
+    // Abre ? ('?') encima; el await espera lo que devuelva con pop.
     final updated = await Navigator.pushNamed(
       context,
       route,
@@ -123,10 +140,13 @@ class _EditionScreenState extends State<EditionScreen> {
     }
   }
 
+  // Guarda la edición completa; si falla, avisa con un SnackBar.
   Future<void> _persist(Edition edition) async {
     try {
+      // Repository.saveEdition: Supabase: upsert de la edición y sus campos, mensajes, tareas, decisiones.
       await Repository.saveEdition(edition);
     } catch (e) {
+      // Hubo await: si la pantalla ya no está, no sigue.
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text('No se guardó: ${friendlyError(e)}')),
@@ -144,15 +164,18 @@ class _EditionScreenState extends State<EditionScreen> {
 
     final textTheme = Theme.of(context).textTheme;
     final today = DateTime.now();
+    // historyFor → logic/recommendations.dart: hasta 3 ediciones cerradas anteriores.
     final history = historyFor(_series, _edition);
     final recs = _edition.status == 'closed'
         ? <Recommendation>[]
+        // buildRecommendations → logic/recommendations.dart: reglas R1…R5.
         : buildRecommendations(_series, _edition);
 
     return Scaffold(
       appBar: AppBar(
         title: Text('Edición ${_edition.number}'),
         leading: BackButton(
+          // Cierra esta pantalla y devuelve el valor al await de quien la abrió.
           onPressed: () => Navigator.pop(context, _edition),
         ),
         actions: const [ProfileAvatar()],
@@ -170,6 +193,7 @@ class _EditionScreenState extends State<EditionScreen> {
               inscritos: _edition.registrations.length,
               cupo: _edition.quota,
               capacidad: _edition.capacity,
+              // reusedPercent → logic/savings.dart: heredados ÷ total × 100.
               reusedPercent: reusedPercent(_edition),
             ),
             const SizedBox(height: 24),
@@ -177,6 +201,7 @@ class _EditionScreenState extends State<EditionScreen> {
               InvitationBox(
                 text: _shownInvitation!,
                 emails: _shownEmails ?? [],
+                // onClose → _hideInvitation de esta Screen.
                 onClose: _hideInvitation,
               ),
               const SizedBox(height: 16),
@@ -224,7 +249,9 @@ class _EditionScreenState extends State<EditionScreen> {
                 for (final r in recs)
                   RecommendationCard(
                     recommendation: r,
+                    // Cuando el componente llama onAccept, corre _acceptRecommendation de esta Screen.
                     onAccept: () => _acceptRecommendation(r),
+                    // Cuando el componente llama onDiscard, corre _discardRecommendation de esta Screen.
                     onDiscard: () => _discardRecommendation(r),
                   ),
               const SizedBox(height: 20),
@@ -235,31 +262,39 @@ class _EditionScreenState extends State<EditionScreen> {
               icon: Icons.description_outlined,
               title: 'Formulario',
               detail: '${_edition.fields.length} preguntas',
+              // Cuando el componente llama onTap, corre _openSection de esta Screen.
               onTap: () => _openSection('/editions/form'),
             ),
             SectionButton(
               icon: Icons.mail_outline,
               title: 'Mensajes',
               detail:
+                  // sentCount → logic/messages.dart: cuántos enviados.
                   '${sentCount(_edition)} de ${_edition.messages.length} enviados',
+              // Cuando el componente llama onTap, corre _openSection de esta Screen.
               onTap: () => _openSection('/editions/messages'),
             ),
             SectionButton(
               icon: Icons.checklist_outlined,
               title: 'Tareas',
+              // tasksSummary → logic/tasks.dart: «2 de 7 hechas · 1 atrasada».
               detail: tasksSummary(_edition, today),
+              // Cuando el componente llama onTap, corre _openSection de esta Screen.
               onTap: () => _openSection('/editions/tasks'),
             ),
             SectionButton(
               icon: Icons.how_to_reg_outlined,
               title: 'Asistencia',
               detail:
+                  // attendedCount → logic/registrations.dart: cuántos asistieron.
                   '${attendedCount(_edition)} de ${_edition.registrations.length} asistieron',
+              // Cuando el componente llama onTap, corre _openSection de esta Screen.
               onTap: () => _openSection('/editions/attendance'),
             ),
             const SizedBox(height: 24),
             if (_edition.status == 'draft') ...[
               FilledButton.icon(
+                // onPressed → _publish de esta Screen.
                 onPressed: _publish,
                 icon: const Icon(Icons.publish),
                 label: const Text('Publicar edición'),
@@ -277,6 +312,7 @@ class _EditionScreenState extends State<EditionScreen> {
               const SizedBox(height: 16),
             ] else if (_edition.status == 'published') ...[
               FilledButton.icon(
+                // onPressed → _close de esta Screen.
                 onPressed: _close,
                 icon: const Icon(Icons.lock_outline),
                 label: const Text('Cerrar edición'),

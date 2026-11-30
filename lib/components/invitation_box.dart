@@ -2,9 +2,11 @@ import 'package:material_ui/material_ui.dart';
 import 'package:proyecto_seminario_alvaro/theme/app_theme.dart';
 
 /// Box with the invitation text and the emails to send it to.
+// Componente. Lo usa: EditionScreen.
 class InvitationBox extends StatelessWidget {
   final String text;
   final List<String> emails;
+  // Avisa hacia arriba: la Screen le pasa su propia función en onClose.
   final Function() onClose;
 
   const InvitationBox({

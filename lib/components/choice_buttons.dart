@@ -2,10 +2,12 @@ import 'package:material_ui/material_ui.dart';
 import 'package:proyecto_seminario_alvaro/theme/app_theme.dart';
 
 /// Buttons where one option is selected; reports the chosen index.
+// Componente. Lo usa: FieldForm, MessageForm, RegistrationForm.
 class ChoiceButtons extends StatelessWidget {
   final List<String> labels;
   final int selected;
   final int perRow;
+  // Avisa hacia arriba: la Screen le pasa su propia función en onSelect.
   final Function(int) onSelect;
 
   const ChoiceButtons({

@@ -13,6 +13,7 @@ import 'package:proyecto_seminario_alvaro/services/repository.dart';
 import 'package:proyecto_seminario_alvaro/theme/app_theme.dart';
 
 /// Screen to find registered people by name or code and mark attendance.
+// Ruta '/editions/attendance'. La abre EditionScreen (SectionButton Asistencia). Spec F-13.
 class AttendanceScreen extends StatefulWidget {
   const AttendanceScreen({super.key});
 
@@ -27,9 +28,11 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
   String _query = '';
 
   @override
+  // Flutter lo llama al entrar a la pantalla; aquí ya se puede leer la ruta (en initState no).
   void didChangeDependencies() {
     super.didChangeDependencies();
     if (!_initialized) {
+      // Lee lo que mandó quien abrió esta pantalla (arguments del pushNamed).
       final args = ModalRoute.of(context)!.settings.arguments as EditionArgs;
       _edition = args.edition;
       _initialized = true;
@@ -38,7 +41,9 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
 
   bool get _canEdit => _edition.status == 'published';
 
+  // Lo llama: AttendeeCard.onToggleAttended.
   void _toggleAttended(Registration registration) {
+    // Cambia el estado y Flutter vuelve a ejecutar build.
     setState(() {
       _edition = _edition.copyWith(
         registrations: [
@@ -47,6 +52,7 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
         ],
       );
     });
+    // Guarda en Supabase: Repository.saveEdition (abajo, en _persist).
     _persist(_edition);
   }
 
@@ -67,10 +73,13 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
     );
   }
 
+  // Guarda la edición completa; si falla, avisa con un SnackBar.
   Future<void> _persist(Edition edition) async {
     try {
+      // Repository.saveEdition: Supabase: upsert de la edición y sus campos, mensajes, tareas, decisiones.
       await Repository.saveEdition(edition);
     } catch (e) {
+      // Hubo await: si la pantalla ya no está, no sigue.
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text('No se guardó: ${friendlyError(e)}')),
@@ -87,12 +96,14 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
     }
 
     final textTheme = Theme.of(context).textTheme;
+    // searchRegistrations → logic/registrations.dart: filtra por nombre o código.
     final results = searchRegistrations(_edition.registrations, _query);
 
     return Scaffold(
       appBar: AppBar(
         title: Text('Asistencia · Edición ${_edition.number}'),
         leading: BackButton(
+          // Cierra esta pantalla y devuelve el valor al await de quien la abrió.
           onPressed: () => Navigator.pop(context, _edition),
         ),
         actions: const [ProfileAvatar()],
@@ -120,6 +131,7 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
                       style: textTheme.labelSmall?.copyWith(color: AppColors.mutedText),
                     ),
                     Text(
+                      // attendedCount → logic/registrations.dart: cuántos asistieron.
                       '${attendedCount(_edition)} de ${_edition.registrations.length} asistieron',
                       style: textTheme.titleLarge,
                     ),
@@ -128,6 +140,7 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
                       child: LinearProgressIndicator(
                         value: _edition.registrations.isEmpty
                             ? 0
+                            // attendedCount → logic/registrations.dart: cuántos asistieron.
                             : attendedCount(_edition) / _edition.registrations.length,
                         minHeight: 8,
                         color: AppColors.primary,
@@ -139,12 +152,14 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
                       children: [
                         Expanded(
                           child: _counter(
+                            // attendedCount → logic/registrations.dart: cuántos asistieron.
                             '${attendedCount(_edition)} presentes',
                             AppColors.published,
                           ),
                         ),
                         Expanded(
                           child: _counter(
+                            // attendedCount → logic/registrations.dart: cuántos asistieron.
                             '${_edition.registrations.length - attendedCount(_edition)} pendientes',
                             AppColors.mutedText,
                           ),
@@ -184,6 +199,7 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
                 AttendeeCard(
                   registration: registration,
                   canEdit: _canEdit,
+                  // Cuando el componente llama onToggleAttended, corre _toggleAttended de esta Screen.
                   onToggleAttended: () => _toggleAttended(registration),
                 ),
           ],

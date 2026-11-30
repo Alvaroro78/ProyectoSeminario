@@ -5,9 +5,11 @@ import 'package:proyecto_seminario_alvaro/models/edition.dart';
 import 'package:proyecto_seminario_alvaro/theme/app_theme.dart';
 
 /// A card displaying an edition summary in the series view.
+// Componente. Lo usa: SeriesScreen.
 class EditionCard extends StatelessWidget {
   final Edition edition;
   final int reusedPercent;
+  // Avisa hacia arriba: la Screen le pasa su propia función en onTap.
   final Function() onTap;
 
   const EditionCard({

@@ -6,8 +6,10 @@ import 'package:proyecto_seminario_alvaro/models/registration_field.dart';
 import 'package:proyecto_seminario_alvaro/theme/app_theme.dart';
 
 /// Form with the edition's questions; hands the answers to whoever uses it.
+// Componente. Lo usa: EventDetailScreen.
 class RegistrationForm extends StatefulWidget {
   final List<RegistrationField> fields;
+  // Avisa hacia arriba: la Screen le pasa su propia función en onSubmit.
   final Function(Map<String, String>) onSubmit;
 
   const RegistrationForm({
@@ -48,12 +50,15 @@ class _RegistrationFormState extends State<RegistrationForm> {
 
   void _submit() {
     final answers = _answers();
+    // missingRequiredLabels → logic/registrations.dart: obligatorias sin responder.
     if (missingRequiredLabels(widget.fields, answers).isNotEmpty) {
+      // Cambia el estado y Flutter vuelve a ejecutar build.
       setState(() {
         _error = 'Responde las preguntas marcadas con *';
       });
       return;
     }
+    // invalidNumberLabel → logic/registrations.dart: respuesta numérica inválida.
     final badNumber = invalidNumberLabel(widget.fields, answers);
     if (badNumber != null) {
       setState(() {

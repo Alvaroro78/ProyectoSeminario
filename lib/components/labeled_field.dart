@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:proyecto_seminario_alvaro/theme/app_theme.dart';
 
 /// A form field with its label above it, as in the Figma gallery.
+// Componente. Lo usa: login, registro, nueva edición, RegistrationForm.
 class LabeledField extends StatelessWidget {
   final String label;
   final Widget child;

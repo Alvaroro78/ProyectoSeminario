@@ -2,10 +2,12 @@ import 'package:material_ui/material_ui.dart';
 import 'package:proyecto_seminario_alvaro/theme/app_theme.dart';
 
 /// A button representing a major section with an icon, title, detail and tap action.
+// Componente. Lo usa: EditionScreen.
 class SectionButton extends StatelessWidget {
   final IconData icon;
   final String title;
   final String detail;
+  // Avisa hacia arriba: la Screen le pasa su propia función en onTap.
   final Function() onTap;
 
   const SectionButton({

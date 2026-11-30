@@ -2,7 +2,9 @@ import 'package:proyecto_seminario_alvaro/models/app_user.dart';
 import 'package:proyecto_seminario_alvaro/services/mappers.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+// Servicio de cuentas (spec F-14). Única puerta a Supabase Auth. Lo usan StartScreen, LoginScreen, RegisterScreen y las Screens principales (signOut).
 /// Turns any Supabase or network error into a message for the user.
+// Convierte cualquier error en un texto para el usuario. La usan todas las Screens.
 String friendlyError(Object error) {
   const offline = 'No se pudo conectar. Revisa tu internet e intenta de nuevo.';
   if (error is AuthException) {
@@ -32,12 +34,14 @@ abstract final class AuthService {
   static SupabaseClient get _db => Supabase.instance.client;
 
   /// The user of the remembered session, or null if nobody is signed in.
+  // Lee la sesión guardada (sin internet); si hay, trae su fila de usuarios.
   static Future<AppUser?> currentUser() async {
     final authUser = _db.auth.currentUser;
     if (authUser == null) return null;
     return _loadProfile(authUser.id);
   }
 
+  // Valida la clave en Auth y lee la fila de usuarios.
   static Future<AppUser> signIn(String email, String password) async {
     final res = await _db.auth.signInWithPassword(
       email: email,
@@ -48,6 +52,7 @@ abstract final class AuthService {
 
   /// Creates the Auth account; the `al_crear_cuenta` trigger creates the
   /// `usuarios` row from the name and role sent in [data].
+  // Crea la cuenta con nombre y rol en metadatos; el trigger crea la fila en usuarios.
   static Future<AppUser> signUp({
     required String name,
     required String email,

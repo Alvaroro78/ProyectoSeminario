@@ -16,6 +16,7 @@ import 'package:proyecto_seminario_alvaro/services/repository.dart';
 import 'package:proyecto_seminario_alvaro/theme/app_theme.dart';
 
 /// Screen to add and remove the questions of an edition's registration form.
+// Ruta '/editions/form'. La abre EditionScreen (SectionButton Formulario). Spec F-04.
 class FormBuilderScreen extends StatefulWidget {
   const FormBuilderScreen({super.key});
 
@@ -29,9 +30,11 @@ class _FormBuilderScreenState extends State<FormBuilderScreen> {
   String? _error;
 
   @override
+  // Flutter lo llama al entrar a la pantalla; aquí ya se puede leer la ruta (en initState no).
   void didChangeDependencies() {
     super.didChangeDependencies();
     if (!_initialized) {
+      // Lee lo que mandó quien abrió esta pantalla (arguments del pushNamed).
       final args = ModalRoute.of(context)!.settings.arguments as EditionArgs;
       _edition = args.edition;
       _initialized = true;
@@ -40,7 +43,9 @@ class _FormBuilderScreenState extends State<FormBuilderScreen> {
 
   bool get _canEdit => _edition.status != 'closed';
 
+  // Lo llama: FieldForm.onAdd.
   void _addField(RegistrationField field) {
+    // Cambia el estado y Flutter vuelve a ejecutar build.
     setState(() {
       _edition = _edition.copyWith(
         fields: [
@@ -50,10 +55,13 @@ class _FormBuilderScreenState extends State<FormBuilderScreen> {
       );
       _error = null;
     });
+    // Guarda en Supabase: Repository.saveEdition (abajo, en _persist).
     _persist(_edition);
   }
 
+  // Lo llama: FieldCard.onDelete.
   void _deleteField(RegistrationField field) {
+    // answersCount → logic/registrations.dart: cuántos respondieron la pregunta.
     if (answersCount(_edition, field.id) > 0) {
       setState(() {
         _error = 'Esta pregunta ya tiene respuestas y no se puede quitar';
@@ -74,10 +82,13 @@ class _FormBuilderScreenState extends State<FormBuilderScreen> {
     _persist(_edition);
   }
 
+  // Guarda la edición completa; si falla, avisa con un SnackBar.
   Future<void> _persist(Edition edition) async {
     try {
+      // Repository.saveEdition: Supabase: upsert de la edición y sus campos, mensajes, tareas, decisiones.
       await Repository.saveEdition(edition);
     } catch (e) {
+      // Hubo await: si la pantalla ya no está, no sigue.
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text('No se guardó: ${friendlyError(e)}')),
@@ -101,6 +112,7 @@ class _FormBuilderScreenState extends State<FormBuilderScreen> {
       appBar: AppBar(
         title: Text('Formulario · Edición ${_edition.number}'),
         leading: BackButton(
+          // Cierra esta pantalla y devuelve el valor al await de quien la abrió.
           onPressed: () => Navigator.pop(context, _edition),
         ),
         actions: const [ProfileAvatar()],
@@ -113,6 +125,7 @@ class _FormBuilderScreenState extends State<FormBuilderScreen> {
               title: 'Preguntas de inscripción (${fields.length})',
               badge: Tag(
                 text: '${fields.where((f) => f.inherited).length} heredadas · '
+                    // reusedPercent → logic/savings.dart: heredados ÷ total × 100.
                     '${reusedPercent(_edition)}% reutilizado',
               ),
               subtitle:
@@ -146,14 +159,17 @@ class _FormBuilderScreenState extends State<FormBuilderScreen> {
               for (final field in fields)
                 FieldCard(
                   field: field,
+                  // answersCount → logic/registrations.dart: cuántos respondieron la pregunta.
                   answersCount: answersCount(_edition, field.id),
                   canEdit: _canEdit,
+                  // Cuando el componente llama onDelete, corre _deleteField de esta Screen.
                   onDelete: () => _deleteField(field),
                 ),
             if (_canEdit) ...[
               const SizedBox(height: 16),
               FieldForm(
                 existingLabels: _edition.fields.map((f) => f.label).toList(),
+                // Cuando el componente llama onAdd, corre _addField de esta Screen.
                 onAdd: (field) => _addField(field),
               ),
             ],

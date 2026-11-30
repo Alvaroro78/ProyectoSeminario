@@ -2,6 +2,7 @@ import 'package:proyecto_seminario_alvaro/logic/dates.dart';
 import 'package:proyecto_seminario_alvaro/models/edition.dart';
 import 'package:proyecto_seminario_alvaro/models/event_task.dart';
 
+// Lógica pura de tareas (F-06). La usa TasksScreen.
 String taskDueText(EventTask task, DateTime eventDate) {
   final due = dueDate(eventDate, task.offsetDays);
   return '${formatOffset(task.offsetDays)} · ${formatShortDate(due)}';

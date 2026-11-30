@@ -5,8 +5,10 @@ import 'package:proyecto_seminario_alvaro/models/registration_field.dart';
 import 'package:proyecto_seminario_alvaro/theme/app_theme.dart';
 
 /// Form that builds a registration question and hands it to whoever uses it.
+// Componente. Lo usa: FormBuilderScreen.
 class FieldForm extends StatefulWidget {
   final List<String> existingLabels;
+  // Avisa hacia arriba: la Screen le pasa su propia función en onAdd.
   final Function(RegistrationField) onAdd;
 
   const FieldForm({
@@ -30,6 +32,7 @@ class _FieldFormState extends State<FieldForm> {
   void _submit() {
     final label = _labelController.text.trim();
     if (label.isEmpty) {
+      // Cambia el estado y Flutter vuelve a ejecutar build.
       setState(() {
         _error = 'Escribe la pregunta';
       });
@@ -44,6 +47,7 @@ class _FieldFormState extends State<FieldForm> {
       return;
     }
     widget.onAdd(RegistrationField(
+      // generateId → logic/ids.dart: UUID v4 para Supabase.
       id: generateId(),
       label: label,
       type: _types[_typeIndex],

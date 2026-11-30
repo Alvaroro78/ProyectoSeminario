@@ -4,6 +4,7 @@ import 'package:proyecto_seminario_alvaro/models/event_message.dart';
 import 'package:proyecto_seminario_alvaro/theme/app_theme.dart';
 
 /// Card for a message: type, send date, subject, preview and status.
+// Componente. Lo usa: MessagesScreen.
 class MessageCard extends StatelessWidget {
   final EventMessage message;
   final String typeLabel;
@@ -12,7 +13,9 @@ class MessageCard extends StatelessWidget {
   final String subject;
   final String preview;
   final bool canEdit;
+  // Avisa hacia arriba: la Screen le pasa su propia función en onToggleSent.
   final Function() onToggleSent;
+  // Avisa hacia arriba: la Screen le pasa su propia función en onDelete.
   final Function() onDelete;
 
   const MessageCard({

@@ -13,6 +13,7 @@ import 'package:proyecto_seminario_alvaro/services/repository.dart';
 import 'package:proyecto_seminario_alvaro/services/storage_service.dart';
 
 /// The main dashboard for organizers, containing series and profile tabs.
+// Ruta '/organizer'. Llega del login con el AppUser en arguments. Pestañas: SeriesPage y ProfilePage. Spec F-02.
 class OrganizerMainScreen extends StatefulWidget {
   const OrganizerMainScreen({super.key});
 
@@ -32,9 +33,11 @@ class _OrganizerMainScreenState extends State<OrganizerMainScreen> {
   int _index = 0;
 
   @override
+  // Flutter lo llama al entrar a la pantalla; aquí ya se puede leer la ruta (en initState no).
   void didChangeDependencies() {
     super.didChangeDependencies();
     if (!_initialized) {
+      // Lee lo que mandó quien abrió esta pantalla (arguments del pushNamed).
       _user = ModalRoute.of(context)!.settings.arguments as AppUser;
       _initialized = true;
       _load();
@@ -42,13 +45,17 @@ class _OrganizerMainScreenState extends State<OrganizerMainScreen> {
   }
 
   Future<void> _load() async {
+    // Cambia el estado y Flutter vuelve a ejecutar build.
     setState(() {
       _loading = true;
       _loadError = null;
     });
     try {
+      // Repository.loadSeries: Supabase: lee series con todo lo de adentro en una petición.
       final series = await Repository.loadSeries(organizerId: _user.id);
+      // Repository.isEmpty: Supabase: ¿la tabla series está vacía? (botón de demo).
       final canSeed = series.isEmpty && await Repository.isEmpty();
+      // Hubo await: si la pantalla ya no está, no sigue.
       if (!mounted) return;
       setState(() {
         _series = series;
@@ -70,11 +77,13 @@ class _OrganizerMainScreenState extends State<OrganizerMainScreen> {
     );
   }
 
+  // Lo llama: SeriesPage.onSeed.
   Future<void> _seed() async {
     setState(() {
       _seeding = true;
     });
     try {
+      // seedDemoData: data/seed.dart: carga los datos de práctica a Supabase.
       await seedDemoData();
     } catch (e) {
       if (mounted) _showError(e);
@@ -86,6 +95,7 @@ class _OrganizerMainScreenState extends State<OrganizerMainScreen> {
     _load();
   }
 
+  // Lo llama: ProfilePage.onChangePhoto.
   Future<void> _changePhoto() async {
     final picked = await ImagePicker().pickImage(
       source: ImageSource.gallery,
@@ -98,6 +108,7 @@ class _OrganizerMainScreenState extends State<OrganizerMainScreen> {
     try {
       final bytes = await picked.readAsBytes();
       final ext = picked.name.contains('.') ? picked.name.split('.').last : 'jpg';
+      // StorageService.uploadProfilePhoto: Supabase Storage: sube a fotos/<id>/ y guarda foto_url.
       final url = await StorageService.uploadProfilePhoto(_user.id, bytes, ext);
       if (!mounted) return;
       setState(() {
@@ -115,14 +126,19 @@ class _OrganizerMainScreenState extends State<OrganizerMainScreen> {
     }
   }
 
+  // Lo llama: ProfilePage.onLogout.
   Future<void> _logout() async {
+    // AuthService.signOut: borra la sesión guardada.
     await AuthService.signOut();
     if (!mounted) return;
+    // Va a otra ruta y borra toda la pila: atrás no regresa.
     Navigator.pushNamedAndRemoveUntil(context, '/login', (route) => false);
   }
 
+  // Lo llama: un botón.
   Future<void> _newSeries() async {
     final names = _series.map((s) => s.name).toList();
+    // Abre NewSeriesScreen ('/series/new') encima; el await espera lo que devuelva con pop.
     final created = await Navigator.pushNamed(
       context,
       '/series/new',
@@ -135,6 +151,7 @@ class _OrganizerMainScreenState extends State<OrganizerMainScreen> {
         _series = [..._series, series];
       });
       try {
+        // Repository.insertSeries: Supabase: inserta en series.
         await Repository.insertSeries(series);
       } catch (e) {
         if (!mounted) return;
@@ -144,7 +161,9 @@ class _OrganizerMainScreenState extends State<OrganizerMainScreen> {
     }
   }
 
+  // Lo llama: SeriesPage.onOpen.
   Future<void> _openSeries(EventSeries series) async {
+    // Abre SeriesScreen ('/series') encima; el await espera lo que devuelva con pop.
     final updated = await Navigator.pushNamed(
       context,
       '/series',
@@ -174,6 +193,7 @@ class _OrganizerMainScreenState extends State<OrganizerMainScreen> {
     return SeriesPage(
       userName: _user.name,
       series: _series,
+      // onOpen → _openSeries de esta Screen.
       onOpen: _openSeries,
       onSeed: _canSeed ? _seed : null,
       seeding: _seeding,
@@ -200,7 +220,9 @@ class _OrganizerMainScreenState extends State<OrganizerMainScreen> {
             _seriesTab(),
             ProfilePage(
               user: _user,
+              // onLogout → _logout de esta Screen.
               onLogout: _logout,
+              // onChangePhoto → _changePhoto de esta Screen.
               onChangePhoto: _changePhoto,
               uploadingPhoto: _uploadingPhoto,
             ),
@@ -223,6 +245,7 @@ class _OrganizerMainScreenState extends State<OrganizerMainScreen> {
       ),
       floatingActionButton: _index == 0
           ? FloatingActionButton.extended(
+              // onPressed → _newSeries de esta Screen.
               onPressed: _newSeries,
               icon: const Icon(Icons.add),
               label: const Text('Nueva serie'),

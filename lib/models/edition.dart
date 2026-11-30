@@ -4,6 +4,7 @@ import 'package:proyecto_seminario_alvaro/models/event_task.dart';
 import 'package:proyecto_seminario_alvaro/models/registration.dart';
 import 'package:proyecto_seminario_alvaro/models/registration_field.dart';
 
+// Modelo inmutable (models/). Se cambia con copyWith, que devuelve una copia. mappers.dart lo arma desde su tabla.
 /// One occurrence of a recurring event series.
 class Edition {
   final String id;

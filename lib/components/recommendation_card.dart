@@ -3,9 +3,12 @@ import 'package:proyecto_seminario_alvaro/models/recommendation.dart';
 import 'package:proyecto_seminario_alvaro/theme/app_theme.dart';
 
 /// A card presenting a data-backed recommendation with accept and discard actions.
+// Componente. Lo usa: EditionScreen.
 class RecommendationCard extends StatelessWidget {
   final Recommendation recommendation;
+  // Avisa hacia arriba: la Screen le pasa su propia función en onAccept.
   final Function() onAccept;
+  // Avisa hacia arriba: la Screen le pasa su propia función en onDiscard.
   final Function() onDiscard;
 
   const RecommendationCard({

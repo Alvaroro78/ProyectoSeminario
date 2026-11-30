@@ -4,6 +4,7 @@ import 'package:proyecto_seminario_alvaro/theme/app_theme.dart';
 
 /// A card displaying an attendee registration: upcoming with its access code,
 /// or past with the attendance result.
+// Componente. Lo usa: MyRegistrationsPage.
 class RegistrationCard extends StatelessWidget {
   final String event;
   final String date;

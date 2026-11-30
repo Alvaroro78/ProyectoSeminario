@@ -9,10 +9,12 @@ import 'package:proyecto_seminario_alvaro/models/event_series.dart';
 import 'package:proyecto_seminario_alvaro/theme/app_theme.dart';
 
 /// A tab page listing published events open for registration.
+// Pestaña 0 de AttendeeMainScreen. Sin estado: muestra ediciones publicadas futuras y avisa con onOpen.
 class EventsPage extends StatelessWidget {
   final String userName;
   final List<EventSeries> series;
   final String userId;
+  // Avisa hacia arriba: la Screen le pasa su propia función en onOpen.
   final Function(EventSeries, Edition) onOpen;
 
   const EventsPage({
@@ -24,7 +26,9 @@ class EventsPage extends StatelessWidget {
   });
 
   String _spotsText(Edition edition) {
+    // isRegistered → logic/registrations.dart: ¿ya está inscrito?.
     if (isRegistered(edition, userId)) return 'Ya estás inscrito';
+    // freeSpots → logic/registrations.dart: cupo − inscritos.
     final spots = freeSpots(edition);
     if (spots <= 0) return 'Sin cupos';
     return 'Quedan $spots cupos';

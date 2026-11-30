@@ -12,6 +12,7 @@ import 'package:proyecto_seminario_alvaro/services/repository.dart';
 import 'package:proyecto_seminario_alvaro/theme/app_theme.dart';
 
 /// The screen displaying a series and its editions from newest to oldest.
+// Ruta '/series'. La abre OrganizerMainScreen._openSeries con la serie. Spec F-03.
 class SeriesScreen extends StatefulWidget {
   const SeriesScreen({super.key});
 
@@ -24,15 +25,19 @@ class _SeriesScreenState extends State<SeriesScreen> {
   bool _initialized = false;
 
   @override
+  // Flutter lo llama al entrar a la pantalla; aquí ya se puede leer la ruta (en initState no).
   void didChangeDependencies() {
     super.didChangeDependencies();
     if (!_initialized) {
+      // Lee lo que mandó quien abrió esta pantalla (arguments del pushNamed).
       _series = ModalRoute.of(context)!.settings.arguments as EventSeries;
       _initialized = true;
     }
   }
 
+  // Lo llama: un botón.
   Future<void> _newEdition() async {
+    // Abre NewEditionScreen ('/editions/new') encima; el await espera lo que devuelva con pop.
     final created = await Navigator.pushNamed(
       context,
       '/editions/new',
@@ -40,14 +45,17 @@ class _SeriesScreenState extends State<SeriesScreen> {
     );
 
     if (created is Edition && mounted) {
+      // Cambia el estado y Flutter vuelve a ejecutar build.
       setState(() {
         _series = _series.copyWith(
           editions: [..._series.editions, created],
         );
       });
       try {
+        // Repository.saveEdition: Supabase: upsert de la edición y sus campos, mensajes, tareas, decisiones.
         await Repository.saveEdition(created);
       } catch (e) {
+        // Hubo await: si la pantalla ya no está, no sigue.
         if (!mounted) return;
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(content: Text('No se guardó: ${friendlyError(e)}')),
@@ -56,7 +64,9 @@ class _SeriesScreenState extends State<SeriesScreen> {
     }
   }
 
+  // Lo llama: EditionCard.onTap.
   Future<void> _openEdition(Edition edition) async {
+    // Abre EditionScreen ('/editions') encima; el await espera lo que devuelva con pop.
     final updated = await Navigator.pushNamed(
       context,
       '/editions',
@@ -90,6 +100,7 @@ class _SeriesScreenState extends State<SeriesScreen> {
       appBar: AppBar(
         title: Text(_series.name),
         leading: BackButton(
+          // Cierra esta pantalla y devuelve el valor al await de quien la abrió.
           onPressed: () => Navigator.pop(context, _series),
         ),
         actions: const [ProfileAvatar()],
@@ -108,6 +119,7 @@ class _SeriesScreenState extends State<SeriesScreen> {
               const SizedBox(height: 16),
             ],
             FilledButton(
+              // onPressed → _newEdition de esta Screen.
               onPressed: _newEdition,
               child: const Row(
                 mainAxisSize: MainAxisSize.min,
@@ -127,7 +139,9 @@ class _SeriesScreenState extends State<SeriesScreen> {
               for (final ed in sortedEditions)
                 EditionCard(
                   edition: ed,
+                  // reusedPercent → logic/savings.dart: heredados ÷ total × 100.
                   reusedPercent: reusedPercent(ed),
+                  // Cuando el componente llama onTap, corre _openEdition de esta Screen.
                   onTap: () => _openEdition(ed),
                 ),
           ],

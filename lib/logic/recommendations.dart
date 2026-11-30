@@ -6,6 +6,8 @@ import 'package:proyecto_seminario_alvaro/models/event_series.dart';
 import 'package:proyecto_seminario_alvaro/models/event_task.dart';
 import 'package:proyecto_seminario_alvaro/models/recommendation.dart';
 
+// Lógica pura de recomendaciones (specs F-08, F-09). La usa EditionScreen. Probada en test/logic_test.dart.
+// Historial: ediciones cerradas anteriores, máximo 3.
 List<Edition> historyFor(EventSeries series, Edition edition) {
   final closed = series.editions
       .where((e) => e.status == 'closed' && e.number < edition.number)
@@ -15,6 +17,7 @@ List<Edition> historyFor(EventSeries series, Edition edition) {
   return closed.sublist(closed.length - 3);
 }
 
+// Tasa = asistieron ÷ inscritos en el historial.
 double attendanceRate(List<Edition> history) {
   final totalRegistered =
       history.fold<int>(0, (s, e) => s + e.registrations.length);
@@ -26,6 +29,7 @@ double attendanceRate(List<Edition> history) {
   return totalAttended / totalRegistered;
 }
 
+// Con 2 o más cerradas: R1 cupo, R2 adelantar tarea, R3 quitar pregunta, R4 invitar frecuentes, R5 asistencia esperada.
 List<Recommendation> buildRecommendations(
   EventSeries series,
   Edition edition,
@@ -214,6 +218,7 @@ List<String> _frequentAttendees(List<Edition> history, Edition edition) {
   return frequent;
 }
 
+// Aplica el cambio de la regla y agrega la Decision aceptada.
 Edition acceptRecommendation(
   Edition edition,
   Recommendation rec,
@@ -281,6 +286,7 @@ Edition acceptRecommendation(
   return updated;
 }
 
+// No cambia nada; solo agrega la Decision descartada (para no repetirla).
 Edition discardRecommendation(
   Edition edition,
   Recommendation rec,

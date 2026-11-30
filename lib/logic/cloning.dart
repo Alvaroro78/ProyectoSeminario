@@ -6,6 +6,8 @@ import 'package:proyecto_seminario_alvaro/models/event_series.dart';
 import 'package:proyecto_seminario_alvaro/models/event_task.dart';
 import 'package:proyecto_seminario_alvaro/models/registration_field.dart';
 
+// Lógica pura de ediciones (spec F-03, F-07). La usan NewEditionScreen y EditionScreen. Probada en test/logic_test.dart.
+// Fecha sugerida: misma distancia que entre las dos últimas; con una sola, +30 días; nunca en el pasado.
 DateTime proposeDate(EventSeries series, DateTime today) {
   final sorted = [...series.editions]
     ..sort((a, b) => a.dateTime.compareTo(b.dateTime));
@@ -46,6 +48,7 @@ DateTime proposeDate(EventSeries series, DateTime today) {
   return candidate;
 }
 
+// Copia campos, mensajes y tareas con id nuevo, heredado = true y el mismo dias_offset.
 Edition cloneEdition(
   Edition base,
   String newId,
@@ -106,6 +109,7 @@ Edition cloneEdition(
   );
 }
 
+// Edición 1 vacía, en borrador.
 Edition firstEdition(
   String seriesId,
   String newId,
@@ -132,6 +136,7 @@ Edition firstEdition(
   );
 }
 
+// Solo se publica con fecha futura.
 bool canPublish(Edition edition, DateTime today) {
   final todayOnly = DateTime(today.year, today.month, today.day);
   final editionDate = DateTime(

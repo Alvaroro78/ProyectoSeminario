@@ -4,6 +4,7 @@ import 'package:proyecto_seminario_alvaro/logic/ids.dart';
 import 'package:proyecto_seminario_alvaro/models/event_series.dart';
 
 /// The screen for creating a new recurring event series.
+// Ruta '/series/new'. La abre OrganizerMainScreen._newSeries; devuelve la serie con pop. Spec F-02.
 class NewSeriesScreen extends StatefulWidget {
   const NewSeriesScreen({super.key});
 
@@ -23,11 +24,13 @@ class _NewSeriesScreenState extends State<NewSeriesScreen> {
     super.dispose();
   }
 
+  // Lo llama: un botón.
   void _save(List<String> existingNames) {
     final name = _nameController.text.trim();
     final description = _descriptionController.text.trim();
 
     if (name.isEmpty) {
+      // Cambia el estado y Flutter vuelve a ejecutar build.
       setState(() {
         _error = 'Escribe el nombre de la serie';
       });
@@ -44,6 +47,7 @@ class _NewSeriesScreenState extends State<NewSeriesScreen> {
     }
 
     final newSeries = EventSeries(
+      // generateId → logic/ids.dart: UUID v4 para Supabase.
       id: generateId(),
       organizerId: '',
       name: name,
@@ -51,12 +55,14 @@ class _NewSeriesScreenState extends State<NewSeriesScreen> {
       editions: const [],
     );
 
+    // Cierra esta pantalla y devuelve el valor al await de quien la abrió.
     Navigator.pop(context, newSeries);
   }
 
   @override
   Widget build(BuildContext context) {
     final existingNames =
+        // Lee lo que mandó quien abrió esta pantalla (arguments del pushNamed).
         (ModalRoute.of(context)?.settings.arguments as List<String>?) ?? [];
 
     return Scaffold(
@@ -110,6 +116,7 @@ class _NewSeriesScreenState extends State<NewSeriesScreen> {
             ],
             const SizedBox(height: 24),
             FilledButton(
+              // Cuando el componente llama onPressed, corre _save de esta Screen.
               onPressed: () => _save(existingNames),
               style: FilledButton.styleFrom(
                 padding: const EdgeInsets.symmetric(vertical: 14),

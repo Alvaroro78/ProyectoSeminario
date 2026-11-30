@@ -1,5 +1,6 @@
 import 'package:proyecto_seminario_alvaro/models/edition.dart';
 
+// Modelo inmutable (models/). Se cambia con copyWith, que devuelve una copia. mappers.dart lo arma desde su tabla.
 /// A recurring event series owned by one organizer.
 class EventSeries {
   final String id;

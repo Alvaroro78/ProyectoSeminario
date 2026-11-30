@@ -2,6 +2,7 @@ import 'package:proyecto_seminario_alvaro/logic/dates.dart';
 import 'package:proyecto_seminario_alvaro/models/edition.dart';
 import 'package:proyecto_seminario_alvaro/models/event_series.dart';
 
+// Variables de los mensajes: {evento}, {fecha}, {hora}, {lugar}, {nombre} (F-05).
 String fillTemplate(String text, Map<String, String> values) {
   var result = text;
   for (final entry in values.entries) {

@@ -2,6 +2,7 @@ import 'package:proyecto_seminario_alvaro/models/app_user.dart';
 import 'package:proyecto_seminario_alvaro/models/edition.dart';
 import 'package:proyecto_seminario_alvaro/models/event_series.dart';
 
+// Paquetes para arguments al navegar: EditionArgs (serie + edición) y EventArgs (serie + edición + usuario).
 /// Navigation arguments for an edition screen.
 class EditionArgs {
   final EventSeries series;

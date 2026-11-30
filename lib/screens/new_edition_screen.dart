@@ -12,6 +12,7 @@ import 'package:proyecto_seminario_alvaro/models/event_series.dart';
 import 'package:proyecto_seminario_alvaro/theme/app_theme.dart';
 
 /// The screen for creating a new edition from scratch or by cloning the latest one.
+// Ruta '/editions/new'. La abre SeriesScreen._newEdition; devuelve la edición nueva con pop. Spec F-03.
 class NewEditionScreen extends StatefulWidget {
   const NewEditionScreen({super.key});
 
@@ -33,20 +34,24 @@ class _NewEditionScreenState extends State<NewEditionScreen> {
   int? _cadenceDays;
 
   @override
+  // Flutter lo llama al entrar a la pantalla; aquí ya se puede leer la ruta (en initState no).
   void didChangeDependencies() {
     super.didChangeDependencies();
     if (!_initialized) {
+      // Lee lo que mandó quien abrió esta pantalla (arguments del pushNamed).
       _series = ModalRoute.of(context)!.settings.arguments as EventSeries;
       final sorted = [..._series.editions]
         ..sort((a, b) => a.number.compareTo(b.number));
       _base = sorted.lastOrNull;
 
+      // proposeDate → logic/cloning.dart: fecha sugerida (misma distancia que entre las dos últimas).
       final proposedDate = proposeDate(_series, DateTime.now());
       final y = proposedDate.year.toString();
       final m = proposedDate.month.toString().padLeft(2, '0');
       final d = proposedDate.day.toString().padLeft(2, '0');
       _dateController.text = '$y-$m-$d';
       if (_base != null) {
+        // daysBetween → logic/dates.dart.
         _cadenceDays = daysBetween(_base!.dateTime, proposedDate);
       }
 
@@ -73,9 +78,12 @@ class _NewEditionScreenState extends State<NewEditionScreen> {
     super.dispose();
   }
 
+  // Lo llama: un botón.
   void _save() {
+    // parseDate → logic/dates.dart: texto → fecha.
     final parsedDate = parseDate(_dateController.text.trim());
     if (parsedDate == null) {
+      // Cambia el estado y Flutter vuelve a ejecutar build.
       setState(() {
         _error = 'La fecha debe ser posterior a hoy';
       });
@@ -91,6 +99,7 @@ class _NewEditionScreenState extends State<NewEditionScreen> {
       return;
     }
 
+    // parseTime → logic/dates.dart: texto → hora.
     final parsedTime = parseTime(_timeController.text.trim());
     final hour = parsedTime?.hour ?? 18;
     final minute = parsedTime?.minute ?? 0;
@@ -119,9 +128,11 @@ class _NewEditionScreenState extends State<NewEditionScreen> {
       return;
     }
 
+    // generateId → logic/ids.dart: UUID v4 para Supabase.
     final newId = generateId();
     Edition newEdition;
     if (_base != null) {
+      // cloneEdition → logic/cloning.dart: copia campos, mensajes y tareas como heredados.
       newEdition = cloneEdition(
         _base!,
         newId,
@@ -131,6 +142,7 @@ class _NewEditionScreenState extends State<NewEditionScreen> {
         quota,
       );
     } else {
+      // firstEdition → logic/cloning.dart: edición 1 vacía.
       newEdition = firstEdition(
         _series.id,
         newId,
@@ -141,6 +153,7 @@ class _NewEditionScreenState extends State<NewEditionScreen> {
       );
     }
 
+    // Cierra esta pantalla y devuelve el valor al await de quien la abrió.
     Navigator.pop(context, newEdition);
   }
 
@@ -400,6 +413,7 @@ class _NewEditionScreenState extends State<NewEditionScreen> {
                 ],
               ),
             FilledButton.icon(
+              // onPressed → _save de esta Screen.
               onPressed: _save,
               icon: const Icon(Icons.check),
               label: const Text('Crear edición'),

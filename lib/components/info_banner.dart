@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:proyecto_seminario_alvaro/theme/app_theme.dart';
 
 /// A notice box with an icon, a bold title and a short text.
+// Componente. Lo usa: SeriesPage, EventsPage, MyRegistrationsPage.
 class InfoBanner extends StatelessWidget {
   final IconData icon;
   final String title;

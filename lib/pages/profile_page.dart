@@ -5,9 +5,12 @@ import 'package:proyecto_seminario_alvaro/models/app_user.dart';
 import 'package:proyecto_seminario_alvaro/theme/app_theme.dart';
 
 /// A tab page displaying the user's profile and logout action.
+// Última pestaña de las dos Screens principales. Sin estado: avisa con onLogout / onChangePhoto.
 class ProfilePage extends StatelessWidget {
   final AppUser user;
+  // Avisa hacia arriba: la Screen le pasa su propia función en onLogout.
   final Function() onLogout;
+  // Avisa hacia arriba: la Screen le pasa su propia función en onChangePhoto.
   final Function() onChangePhoto;
   final bool uploadingPhoto;
 

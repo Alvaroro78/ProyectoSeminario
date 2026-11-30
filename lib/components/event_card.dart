@@ -6,10 +6,12 @@ import 'package:proyecto_seminario_alvaro/models/event_series.dart';
 import 'package:proyecto_seminario_alvaro/theme/app_theme.dart';
 
 /// A card displaying a published event for attendees with an action on tap.
+// Componente. Lo usa: EventsPage.
 class EventCard extends StatelessWidget {
   final EventSeries series;
   final Edition edition;
   final String spotsText;
+  // Avisa hacia arriba: la Screen le pasa su propia función en onTap.
   final Function() onTap;
 
   const EventCard({

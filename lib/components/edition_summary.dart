@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:proyecto_seminario_alvaro/theme/app_theme.dart';
 
 /// A summary banner showing the key metrics and status of an edition.
+// Componente. Lo usa: EditionScreen.
 class EditionSummary extends StatelessWidget {
   final int inscritos;
   final int cupo;

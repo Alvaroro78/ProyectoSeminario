@@ -16,6 +16,7 @@ import 'package:proyecto_seminario_alvaro/screens/tasks_screen.dart';
 import 'package:proyecto_seminario_alvaro/theme/app_theme.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+// Arranque: inicializa Supabase con env.json y declara la tabla de rutas (nombre → Screen).
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   // Values come from env.json: flutter run --dart-define-from-file=env.json

@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:proyecto_seminario_alvaro/theme/app_theme.dart';
 
 /// The header at the top of a page: eyebrow, big title, badge and subtitle.
+// Componente. Lo usa: casi todas las Screens y Pages.
 class PageHeader extends StatelessWidget {
   final String title;
   final String? eyebrow;

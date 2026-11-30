@@ -3,6 +3,7 @@ import 'package:proyecto_seminario_alvaro/theme/app_theme.dart';
 
 /// The round profile icon shown at the right of every app bar; shows the
 /// user's photo from Supabase Storage when there is one.
+// Componente. Lo usa: la barra superior de las Screens.
 class ProfileAvatar extends StatelessWidget {
   final String? photoUrl;
 

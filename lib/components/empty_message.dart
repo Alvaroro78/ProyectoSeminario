@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 /// An empty state indicator with a message.
+// Componente. Lo usa: listas vacías.
 class EmptyMessage extends StatelessWidget {
   final String text;
 

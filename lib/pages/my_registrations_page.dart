@@ -11,6 +11,7 @@ import 'package:proyecto_seminario_alvaro/models/event_series.dart';
 import 'package:proyecto_seminario_alvaro/models/registration.dart';
 
 /// A tab page displaying the attendee's upcoming and past registrations.
+// Pestaña 1 de AttendeeMainScreen. Sin estado: filtra las inscripciones del usuario en las series ya cargadas.
 class MyRegistrationsPage extends StatelessWidget {
   final List<EventSeries> series;
   final AppUser user;

@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:proyecto_seminario_alvaro/theme/app_theme.dart';
 
 /// A small rounded label such as "Edición 5" or "3 activas".
+// Componente. Lo usa: varias tarjetas y encabezados.
 class Tag extends StatelessWidget {
   final String text;
   final Color background;

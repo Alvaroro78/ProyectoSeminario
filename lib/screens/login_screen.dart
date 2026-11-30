@@ -5,6 +5,7 @@ import 'package:proyecto_seminario_alvaro/services/auth_service.dart';
 import 'package:proyecto_seminario_alvaro/theme/app_theme.dart';
 
 /// The authentication screen where users log in or navigate to registration.
+// Ruta '/login'. Llega desde StartScreen o al cerrar sesión. Spec F-01 / F-14.
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
 
@@ -31,6 +32,7 @@ class _LoginScreenState extends State<LoginScreen> {
     final email = _emailController.text.trim();
     final password = _passwordController.text;
     if (email.isEmpty || password.isEmpty) {
+      // Cambia el estado y Flutter vuelve a ejecutar build.
       setState(() {
         _error = 'Escribe tu correo y tu contraseña';
       });
@@ -43,8 +45,11 @@ class _LoginScreenState extends State<LoginScreen> {
     });
 
     try {
+      // AuthService.signIn: Supabase Auth valida la clave y lee la fila de usuarios.
       final user = await AuthService.signIn(email, password);
+      // Hubo await: si la pantalla ya no está, no sigue.
       if (!mounted) return;
+      // Va a otra ruta y borra toda la pila: atrás no regresa.
       Navigator.pushNamedAndRemoveUntil(
         context,
         user.role == 'organizer' ? '/organizer' : '/attendee',
@@ -61,6 +66,7 @@ class _LoginScreenState extends State<LoginScreen> {
   }
 
   void _goToRegister() {
+    // Abre RegisterScreen ('/register') encima; el await espera lo que devuelva con pop.
     Navigator.pushNamed(context, '/register');
   }
 

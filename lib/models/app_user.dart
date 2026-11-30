@@ -1,3 +1,4 @@
+// Modelo inmutable (models/). Se cambia con copyWith, que devuelve una copia. mappers.dart lo arma desde su tabla.
 /// A user account, read from the `usuarios` table.
 class AppUser {
   final String id;

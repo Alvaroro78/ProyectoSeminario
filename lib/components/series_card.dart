@@ -5,8 +5,10 @@ import 'package:proyecto_seminario_alvaro/models/event_series.dart';
 import 'package:proyecto_seminario_alvaro/theme/app_theme.dart';
 
 /// A card displaying a series summary with an action on tap.
+// Componente. Lo usa: SeriesPage.
 class SeriesCard extends StatelessWidget {
   final EventSeries series;
+  // Avisa hacia arriba: la Screen le pasa su propia función en onTap.
   final Function() onTap;
 
   const SeriesCard({

@@ -7,12 +7,15 @@ import 'package:proyecto_seminario_alvaro/components/tag.dart';
 import 'package:proyecto_seminario_alvaro/models/event_series.dart';
 
 /// A tab page listing an organizer's series.
+// Pestaña 0 de OrganizerMainScreen. Sin estado: pinta la lista y avisa con onOpen / onSeed.
 class SeriesPage extends StatelessWidget {
   final String userName;
   final List<EventSeries> series;
+  // Avisa hacia arriba: la Screen le pasa su propia función en onOpen.
   final Function(EventSeries) onOpen;
 
   /// When not null, the database is empty and the demo data can be loaded.
+  // Avisa hacia arriba: la Screen le pasa su propia función en onSeed.
   final Function()? onSeed;
   final bool seeding;
 

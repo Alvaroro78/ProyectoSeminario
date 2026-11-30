@@ -4,7 +4,9 @@ import 'package:proyecto_seminario_alvaro/models/event_task.dart';
 import 'package:proyecto_seminario_alvaro/theme/app_theme.dart';
 
 /// Form that builds a task and hands it to whoever uses it.
+// Componente. Lo usa: TasksScreen.
 class TaskForm extends StatefulWidget {
+  // Avisa hacia arriba: la Screen le pasa su propia función en onAdd.
   final Function(EventTask) onAdd;
 
   const TaskForm({super.key, required this.onAdd});
@@ -22,6 +24,7 @@ class _TaskFormState extends State<TaskForm> {
   void _submit() {
     final title = _titleController.text.trim();
     if (title.isEmpty) {
+      // Cambia el estado y Flutter vuelve a ejecutar build.
       setState(() {
         _error = 'Escribe la tarea';
       });
@@ -36,6 +39,7 @@ class _TaskFormState extends State<TaskForm> {
     }
     final owner = _ownerController.text.trim();
     widget.onAdd(EventTask(
+      // generateId → logic/ids.dart: UUID v4 para Supabase.
       id: generateId(),
       title: title,
       owner: owner.isEmpty ? 'Sin responsable' : owner,

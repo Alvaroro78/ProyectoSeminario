@@ -1,3 +1,4 @@
+// Recomendación calculada (no se guarda); al aceptarla o descartarla se guarda una Decision.
 /// A calculated recommendation for an edition.
 class Recommendation {
   final String rule;

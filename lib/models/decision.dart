@@ -1,3 +1,4 @@
+// Modelo inmutable (models/). Se cambia con copyWith, que devuelve una copia. mappers.dart lo arma desde su tabla.
 /// A decision on a recommendation for an edition.
 class Decision {
   final String rule;

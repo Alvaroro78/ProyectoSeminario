@@ -1,3 +1,5 @@
+// Fechas: vence = día del evento + dias_offset; formatos para mostrar.
+// Fecha real = día del evento + offset (negativo = antes).
 DateTime dueDate(DateTime eventDate, int offsetDays) {
   return DateTime(
     eventDate.year,

@@ -6,6 +6,7 @@ import 'package:proyecto_seminario_alvaro/models/event_task.dart';
 import 'package:proyecto_seminario_alvaro/models/registration.dart';
 import 'package:proyecto_seminario_alvaro/models/registration_field.dart';
 
+// DATOS DE PRÁCTICA. Eran la fuente del prototipo (entrega 2). Desde la entrega 3 solo los usa seed.dart para el botón «Cargar datos de demostración»; ninguna pantalla los lee (F-15, CA-6).
 List<AppUser> buildMockUsers() {
   return [
     const AppUser(

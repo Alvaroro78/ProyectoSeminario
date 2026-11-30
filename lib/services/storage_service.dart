@@ -2,6 +2,7 @@ import 'dart:typed_data';
 
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+// Servicio de archivos (spec F-16). Lo usan OrganizerMainScreen y AttendeeMainScreen en _changePhoto.
 /// Profile photos in the `fotos` bucket of Supabase Storage (spec F-16).
 abstract final class StorageService {
   static SupabaseClient get _db => Supabase.instance.client;
@@ -11,6 +12,7 @@ abstract final class StorageService {
 
   /// Uploads (or replaces) the user's photo, saves its URL in
   /// `usuarios.foto_url` and returns that URL.
+  // Valida tipo y tamaño, sube con upsert, arma la URL con ?v= y la guarda en usuarios.foto_url.
   static Future<String> uploadProfilePhoto(
     String userId,
     Uint8List bytes,

@@ -2,6 +2,7 @@ import 'package:proyecto_seminario_alvaro/logic/dates.dart';
 import 'package:proyecto_seminario_alvaro/models/edition.dart';
 import 'package:proyecto_seminario_alvaro/models/event_message.dart';
 
+// Lógica pura de mensajes (F-05). La usa MessagesScreen.
 String messageTypeLabel(String type) {
   switch (type) {
     case 'invitation':

@@ -5,6 +5,7 @@ import 'package:proyecto_seminario_alvaro/services/auth_service.dart';
 import 'package:proyecto_seminario_alvaro/theme/app_theme.dart';
 
 /// The registration screen for creating a new user account.
+// Ruta '/register'. La abre LoginScreen._goToRegister. Spec F-01 / F-14.
 class RegisterScreen extends StatefulWidget {
   const RegisterScreen({super.key});
 
@@ -42,6 +43,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
     final password = _passwordController.text;
 
     if (name.isEmpty) {
+      // Cambia el estado y Flutter vuelve a ejecutar build.
       setState(() {
         _error = 'Escribe tu nombre';
       });
@@ -68,13 +70,16 @@ class _RegisterScreenState extends State<RegisterScreen> {
     });
 
     try {
+      // AuthService.signUp: crea la cuenta; el trigger al_crear_cuenta crea la fila en usuarios.
       final user = await AuthService.signUp(
         name: name,
         email: email,
         password: password,
         role: _role,
       );
+      // Hubo await: si la pantalla ya no está, no sigue.
       if (!mounted) return;
+      // Va a otra ruta y borra toda la pila: atrás no regresa.
       Navigator.pushNamedAndRemoveUntil(
         context,
         user.role == 'organizer' ? '/organizer' : '/attendee',

@@ -4,13 +4,16 @@ import 'package:proyecto_seminario_alvaro/models/event_task.dart';
 import 'package:proyecto_seminario_alvaro/theme/app_theme.dart';
 
 /// Card for a task: title, owner, due date and status.
+// Componente. Lo usa: TasksScreen.
 class TaskCard extends StatelessWidget {
   final EventTask task;
   final String dueText;
   final String statusText;
   final bool isOverdue;
   final bool canEdit;
+  // Avisa hacia arriba: la Screen le pasa su propia función en onToggleDone.
   final Function() onToggleDone;
+  // Avisa hacia arriba: la Screen le pasa su propia función en onDelete.
   final Function() onDelete;
 
   const TaskCard({

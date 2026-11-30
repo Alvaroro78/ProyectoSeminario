@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:proyecto_seminario_alvaro/theme/app_theme.dart';
 
 /// A chip displaying the status of an edition (draft, published, or closed).
+// Componente. Lo usa: SeriesCard, EditionCard, EditionScreen.
 class StatusChip extends StatelessWidget {
   final String status;
 

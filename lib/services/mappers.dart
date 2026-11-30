@@ -10,6 +10,7 @@ import 'package:proyecto_seminario_alvaro/models/registration_field.dart';
 // The database stores values in Spanish (see supabase/schema.sql);
 // the app keeps the English values used by lib/logic.
 
+// Traductor: fila de Supabase (español) ⇄ modelo de Dart (inglés). Solo lo usan los servicios.
 const _roles = {'organizer': 'organizador', 'attendee': 'invitado'};
 const _statuses = {'draft': 'borrador', 'published': 'publicada', 'closed': 'cerrada'};
 const _fieldTypes = {'text': 'texto', 'number': 'numero', 'yesNo': 'si_no'};

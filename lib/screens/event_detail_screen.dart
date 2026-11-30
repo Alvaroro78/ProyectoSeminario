@@ -9,6 +9,7 @@ import 'package:proyecto_seminario_alvaro/models/nav_args.dart';
 import 'package:proyecto_seminario_alvaro/theme/app_theme.dart';
 
 /// Screen with an event's details and its registration form.
+// Ruta '/events/detail'. La abre AttendeeMainScreen con EventArgs; devuelve las respuestas con pop. Spec F-11.
 class EventDetailScreen extends StatelessWidget {
   const EventDetailScreen({super.key});
 
@@ -49,6 +50,7 @@ class EventDetailScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Lee lo que mandó quien abrió esta pantalla (arguments del pushNamed).
     final args = ModalRoute.of(context)!.settings.arguments as EventArgs;
     final series = args.series;
     final edition = args.edition;
@@ -57,6 +59,7 @@ class EventDetailScreen extends StatelessWidget {
     final registration = edition.registrations
         .where((r) => r.userId == user.id)
         .firstOrNull;
+    // freeSpots → logic/registrations.dart: cupo − inscritos.
     final spots = freeSpots(edition);
     final spotsColor = spots > 0 ? AppColors.published : AppColors.mutedText;
 
@@ -140,6 +143,7 @@ class EventDetailScreen extends StatelessWidget {
           ),
           RegistrationForm(
             fields: edition.fields,
+            // Cierra esta pantalla y devuelve el valor al await de quien la abrió.
             onSubmit: (answers) => Navigator.pop(context, answers),
           ),
         ],

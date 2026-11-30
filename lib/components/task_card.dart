@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:proyecto_seminario_alvaro/components/tag.dart';
 import 'package:proyecto_seminario_alvaro/models/event_task.dart';
 import 'package:proyecto_seminario_alvaro/theme/app_theme.dart';
 
@@ -30,52 +31,98 @@ class TaskCard extends StatelessWidget {
     final statusColor = isOverdue
         ? AppColors.late
         : (done ? AppColors.published : AppColors.mutedText);
-    final newTag = task.inherited ? '' : ' · Nueva';
+
+    Widget leading;
+    if (done) {
+      leading = const CircleAvatar(
+        radius: 13,
+        backgroundColor: AppColors.primary,
+        child: Icon(Icons.check, size: 16, color: AppColors.surface),
+      );
+    } else if (isOverdue) {
+      leading = const CircleAvatar(
+        radius: 13,
+        backgroundColor: Color(0xFFFDE0E0),
+        child: Icon(Icons.priority_high, size: 16, color: AppColors.late),
+      );
+    } else {
+      leading = const CircleAvatar(
+        radius: 13,
+        backgroundColor: AppColors.primarySoft,
+      );
+    }
 
     return Card(
       margin: const EdgeInsets.only(bottom: 8),
-      child: Padding(
-        padding: const EdgeInsets.all(8),
-        child: Row(
-          children: [
-            IconButton(
-              onPressed: canEdit ? () => onToggleDone() : null,
-              icon: Icon(
-                done ? Icons.check_circle : Icons.radio_button_unchecked,
-                color: done ? AppColors.published : AppColors.mutedText,
-              ),
-            ),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                spacing: 2,
-                children: [
-                  Text(
-                    task.title,
-                    style: textTheme.titleSmall?.copyWith(
-                      decoration: done ? TextDecoration.lineThrough : null,
-                      color: done ? AppColors.mutedText : null,
+      child: InkWell(
+        onTap: canEdit ? () => onToggleDone() : null,
+        borderRadius: BorderRadius.circular(16),
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(16, 12, 4, 12),
+          child: Row(
+            spacing: 12,
+            children: [
+              leading,
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  spacing: 4,
+                  children: [
+                    Row(
+                      spacing: 6,
+                      children: [
+                        Flexible(
+                          child: Text(
+                            task.title,
+                            style: textTheme.titleSmall?.copyWith(
+                              decoration: done ? TextDecoration.lineThrough : null,
+                              color: done ? AppColors.mutedText : null,
+                            ),
+                          ),
+                        ),
+                        if (!task.inherited)
+                          const Tag(text: 'NUEVA', background: Color(0xFF8EEBD8)),
+                      ],
                     ),
-                  ),
-                  Text(
-                    '${task.owner} · $dueText$newTag',
-                    style: textTheme.bodySmall?.copyWith(
-                      color: AppColors.mutedText,
+                    Row(
+                      spacing: 4,
+                      children: [
+                        const Icon(Icons.person_outline, size: 14, color: AppColors.mutedText),
+                        Text(
+                          task.owner,
+                          style: textTheme.bodySmall?.copyWith(color: AppColors.mutedText),
+                        ),
+                        const SizedBox(width: 6),
+                        Icon(
+                          Icons.event_outlined,
+                          size: 14,
+                          color: isOverdue ? AppColors.late : AppColors.mutedText,
+                        ),
+                        Flexible(
+                          child: Text(
+                            dueText,
+                            style: textTheme.bodySmall?.copyWith(
+                              color: isOverdue ? AppColors.late : AppColors.mutedText,
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
-                  ),
-                  Text(
-                    statusText,
-                    style: textTheme.labelMedium?.copyWith(color: statusColor),
-                  ),
-                ],
+                  ],
+                ),
               ),
-            ),
-            if (canEdit)
-              IconButton(
-                onPressed: () => onDelete(),
-                icon: const Icon(Icons.delete_outline),
+              Tag(
+                text: statusText,
+                background: statusColor.withValues(alpha: 0.12),
+                foreground: statusColor,
               ),
-          ],
+              if (canEdit)
+                IconButton(
+                  onPressed: () => onDelete(),
+                  icon: const Icon(Icons.delete_outline, size: 20, color: AppColors.mutedText),
+                ),
+            ],
+          ),
         ),
       ),
     );

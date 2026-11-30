@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:proyecto_seminario_alvaro/components/attendee_card.dart';
 import 'package:proyecto_seminario_alvaro/components/centered_body.dart';
+import 'package:proyecto_seminario_alvaro/components/page_header.dart';
+import 'package:proyecto_seminario_alvaro/components/profile_avatar.dart';
 import 'package:proyecto_seminario_alvaro/components/empty_message.dart';
 import 'package:proyecto_seminario_alvaro/logic/registrations.dart';
 import 'package:proyecto_seminario_alvaro/models/edition.dart';
@@ -45,6 +47,23 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
     });
   }
 
+  Widget _counter(String text, Color dot) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+      decoration: BoxDecoration(
+        color: AppColors.primarySoft,
+        borderRadius: BorderRadius.circular(10),
+      ),
+      child: Row(
+        spacing: 6,
+        children: [
+          CircleAvatar(radius: 4, backgroundColor: dot),
+          Text(text, style: Theme.of(context).textTheme.bodyMedium),
+        ],
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     if (!_initialized) {
@@ -62,16 +81,66 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
         leading: BackButton(
           onPressed: () => Navigator.pop(context, _edition),
         ),
+        actions: const [ProfileAvatar()],
       ),
       body: CenteredBody(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(
-              '${attendedCount(_edition)} de ${_edition.registrations.length} asistieron',
-              style: textTheme.titleSmall?.copyWith(color: AppColors.primary),
+            PageHeader(
+              eyebrow: 'Edición ${_edition.number}',
+              eyebrowIcon: Icons.event_available,
+              title: 'Control de asistencia',
+              subtitle: 'Registro en puerta de la Edición ${_edition.number}.',
             ),
-            const SizedBox(height: 12),
+            Card(
+              margin: const EdgeInsets.only(bottom: 16),
+              child: Padding(
+                padding: const EdgeInsets.all(16),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  spacing: 10,
+                  children: [
+                    Text(
+                      'PROGRESO ACTUAL',
+                      style: textTheme.labelSmall?.copyWith(color: AppColors.mutedText),
+                    ),
+                    Text(
+                      '${attendedCount(_edition)} de ${_edition.registrations.length} asistieron',
+                      style: textTheme.titleLarge,
+                    ),
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(4),
+                      child: LinearProgressIndicator(
+                        value: _edition.registrations.isEmpty
+                            ? 0
+                            : attendedCount(_edition) / _edition.registrations.length,
+                        minHeight: 8,
+                        color: AppColors.primary,
+                        backgroundColor: AppColors.primarySoft,
+                      ),
+                    ),
+                    Row(
+                      spacing: 8,
+                      children: [
+                        Expanded(
+                          child: _counter(
+                            '${attendedCount(_edition)} presentes',
+                            AppColors.published,
+                          ),
+                        ),
+                        Expanded(
+                          child: _counter(
+                            '${_edition.registrations.length - attendedCount(_edition)} pendientes',
+                            AppColors.mutedText,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            ),
             if (!_canEdit) ...[
               Text(
                 _edition.status == 'closed'

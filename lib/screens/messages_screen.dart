@@ -1,5 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:proyecto_seminario_alvaro/components/centered_body.dart';
+import 'package:proyecto_seminario_alvaro/components/page_header.dart';
+import 'package:proyecto_seminario_alvaro/components/profile_avatar.dart';
+import 'package:proyecto_seminario_alvaro/components/tag.dart';
 import 'package:proyecto_seminario_alvaro/components/empty_message.dart';
 import 'package:proyecto_seminario_alvaro/components/message_card.dart';
 import 'package:proyecto_seminario_alvaro/components/message_form.dart';
@@ -83,21 +86,20 @@ class _MessagesScreenState extends State<MessagesScreen> {
         leading: BackButton(
           onPressed: () => Navigator.pop(context, _edition),
         ),
+        actions: const [ProfileAvatar()],
       ),
       body: CenteredBody(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(
-              '${sentCount(_edition)} de ${_edition.messages.length} enviados',
-              style: textTheme.titleSmall?.copyWith(color: AppColors.primary),
+            PageHeader(
+              title: 'Mensajes programados',
+              badge: Tag(
+                text: '${_edition.messages.length} mensajes · ${sentCount(_edition)} enviados',
+              ),
+              subtitle:
+                  'La app no envía mensajes: copia el texto a tu canal y márcalo como enviado.',
             ),
-            const SizedBox(height: 4),
-            Text(
-              'La app no envía mensajes: copia el texto a tu canal y márcalo como enviado.',
-              style: textTheme.bodySmall?.copyWith(color: AppColors.mutedText),
-            ),
-            const SizedBox(height: 12),
             if (!_canEdit) ...[
               Text(
                 'Edición cerrada: solo lectura.',

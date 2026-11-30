@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:proyecto_seminario_alvaro/components/tag.dart';
 import 'package:proyecto_seminario_alvaro/models/event_message.dart';
 import 'package:proyecto_seminario_alvaro/theme/app_theme.dart';
 
@@ -33,57 +34,72 @@ class MessageCard extends StatelessWidget {
     return AppColors.mutedText;
   }
 
+  IconData _typeIcon() {
+    switch (message.type) {
+      case 'invitation':
+        return Icons.mail_outline;
+      case 'reminder':
+        return Icons.schedule;
+      case 'thanks':
+        return Icons.check_circle_outline;
+      default:
+        return Icons.campaign_outlined;
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
+    final color = _statusColor();
     return Card(
       margin: const EdgeInsets.only(bottom: 12),
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-          spacing: 6,
+          spacing: 8,
           children: [
             Row(
+              spacing: 6,
               children: [
-                Expanded(
-                  child: Text(
-                    '$typeLabel · $sendDateText',
-                    style: textTheme.labelLarge?.copyWith(
-                      color: AppColors.primary,
-                    ),
-                  ),
-                ),
-                Text(
-                  statusText,
-                  style: textTheme.labelMedium?.copyWith(
-                    color: _statusColor(),
-                  ),
+                Icon(_typeIcon(), size: 18, color: AppColors.primary),
+                Text(typeLabel, style: textTheme.titleSmall),
+                Tag(text: sendDateText),
+                const Spacer(),
+                Tag(
+                  text: statusText,
+                  background: color.withValues(alpha: 0.15),
+                  foreground: color,
                 ),
               ],
             ),
-            Text(subject, style: textTheme.titleSmall),
-            Text(preview, style: textTheme.bodyMedium),
+            Text(subject, style: textTheme.titleMedium),
+            Text(
+              preview,
+              maxLines: 3,
+              overflow: TextOverflow.ellipsis,
+              style: textTheme.bodyMedium?.copyWith(color: AppColors.mutedText),
+            ),
             if (canEdit)
               Row(
                 mainAxisAlignment: MainAxisAlignment.end,
                 spacing: 8,
                 children: [
-                  TextButton.icon(
+                  IconButton(
                     onPressed: () => onDelete(),
-                    icon: const Icon(Icons.delete_outline),
-                    label: const Text('Quitar'),
+                    tooltip: 'Quitar',
+                    icon: const Icon(Icons.delete_outline, color: AppColors.mutedText),
                   ),
-                  if (message.sent)
-                    OutlinedButton(
-                      onPressed: () => onToggleSent(),
-                      child: const Text('Marcar sin enviar'),
-                    )
-                  else
-                    FilledButton(
-                      onPressed: () => onToggleSent(),
-                      child: const Text('Marcar enviado'),
+                  FilledButton.icon(
+                    onPressed: () => onToggleSent(),
+                    style: FilledButton.styleFrom(
+                      minimumSize: const Size(0, 44),
+                      backgroundColor: AppColors.primarySoft,
+                      foregroundColor: AppColors.text,
                     ),
+                    icon: Icon(message.sent ? Icons.undo : Icons.check, size: 18),
+                    label: Text(message.sent ? 'Marcar sin enviar' : 'Marcar enviado'),
+                  ),
                 ],
               ),
           ],

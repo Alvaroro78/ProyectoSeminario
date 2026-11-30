@@ -1,5 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:proyecto_seminario_alvaro/components/centered_body.dart';
+import 'package:proyecto_seminario_alvaro/components/page_header.dart';
+import 'package:proyecto_seminario_alvaro/components/profile_avatar.dart';
+import 'package:proyecto_seminario_alvaro/components/tag.dart';
 import 'package:proyecto_seminario_alvaro/components/empty_message.dart';
 import 'package:proyecto_seminario_alvaro/components/field_card.dart';
 import 'package:proyecto_seminario_alvaro/components/field_form.dart';
@@ -85,16 +88,21 @@ class _FormBuilderScreenState extends State<FormBuilderScreen> {
         leading: BackButton(
           onPressed: () => Navigator.pop(context, _edition),
         ),
+        actions: const [ProfileAvatar()],
       ),
       body: CenteredBody(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(
-              '${reusedPercent(_edition)} % reutilizado',
-              style: textTheme.titleSmall?.copyWith(color: AppColors.primary),
+            PageHeader(
+              title: 'Preguntas de inscripción (${fields.length})',
+              badge: Tag(
+                text: '${fields.where((f) => f.inherited).length} heredadas · '
+                    '${reusedPercent(_edition)}% reutilizado',
+              ),
+              subtitle:
+                  'Personaliza los datos requeridos a los asistentes para esta edición.',
             ),
-            const SizedBox(height: 12),
             if (!_canEdit) ...[
               Text(
                 'Edición cerrada: solo lectura.',

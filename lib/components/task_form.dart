@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:proyecto_seminario_alvaro/theme/app_theme.dart';
 import 'package:proyecto_seminario_alvaro/models/event_task.dart';
 
 /// Form that builds a task and hands it to whoever uses it.
@@ -58,7 +59,13 @@ class _TaskFormState extends State<TaskForm> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           spacing: 12,
           children: [
-            Text('Agregar tarea', style: textTheme.titleMedium),
+            Row(
+              spacing: 8,
+              children: [
+                const Icon(Icons.add_circle_outline, color: AppColors.primary),
+                Text('Agregar tarea', style: textTheme.titleMedium),
+              ],
+            ),
             TextField(
               controller: _titleController,
               decoration: const InputDecoration(
@@ -89,7 +96,11 @@ class _TaskFormState extends State<TaskForm> {
               ),
             FilledButton(
               onPressed: () => _submit(),
-              child: const Text('Agregar'),
+              child: const Row(
+                mainAxisSize: MainAxisSize.min,
+                spacing: 6,
+                children: [Icon(Icons.add), Text('Agregar tarea')],
+              ),
             ),
           ],
         ),

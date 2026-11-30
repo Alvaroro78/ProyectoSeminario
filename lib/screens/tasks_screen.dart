@@ -1,5 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:proyecto_seminario_alvaro/components/centered_body.dart';
+import 'package:proyecto_seminario_alvaro/components/page_header.dart';
+import 'package:proyecto_seminario_alvaro/components/profile_avatar.dart';
+import 'package:proyecto_seminario_alvaro/components/tag.dart';
 import 'package:proyecto_seminario_alvaro/components/empty_message.dart';
 import 'package:proyecto_seminario_alvaro/components/task_card.dart';
 import 'package:proyecto_seminario_alvaro/components/task_form.dart';
@@ -83,16 +86,30 @@ class _TasksScreenState extends State<TasksScreen> {
         leading: BackButton(
           onPressed: () => Navigator.pop(context, _edition),
         ),
+        actions: const [ProfileAvatar()],
       ),
       body: CenteredBody(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(
-              tasksSummary(_edition, today),
-              style: textTheme.titleSmall?.copyWith(color: AppColors.primary),
+            PageHeader(
+              title: 'Plan operativo y tareas',
+              badge: Tag(text: tasksSummary(_edition, today)),
+              subtitle:
+                  'Seguimiento de la preparación de la Edición ${_edition.number}.',
             ),
-            const SizedBox(height: 12),
+            ClipRRect(
+              borderRadius: BorderRadius.circular(4),
+              child: LinearProgressIndicator(
+                value: tasks.isEmpty
+                    ? 0
+                    : tasks.where((t) => t.doneAt != null).length / tasks.length,
+                minHeight: 6,
+                color: AppColors.primary,
+                backgroundColor: AppColors.primarySoft,
+              ),
+            ),
+            const SizedBox(height: 16),
             if (!_canEdit) ...[
               Text(
                 'Edición cerrada: solo lectura.',

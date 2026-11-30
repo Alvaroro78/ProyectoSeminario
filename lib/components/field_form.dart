@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:proyecto_seminario_alvaro/theme/app_theme.dart';
 import 'package:proyecto_seminario_alvaro/components/choice_buttons.dart';
 import 'package:proyecto_seminario_alvaro/models/registration_field.dart';
 
@@ -67,18 +68,27 @@ class _FieldFormState extends State<FieldForm> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           spacing: 12,
           children: [
-            Text('Agregar pregunta', style: textTheme.titleMedium),
+            Row(
+              spacing: 8,
+              children: [
+                const Icon(Icons.add_circle_outline, color: AppColors.primary),
+                Text('Agregar pregunta', style: textTheme.titleMedium),
+              ],
+            ),
             TextField(
               controller: _labelController,
               decoration: const InputDecoration(
-                labelText: 'Pregunta',
+                labelText: 'Etiqueta de la pregunta',
+                hintText: 'Ej. Teléfono de emergencia o Alergias',
               ),
             ),
+            Text('Tipo de campo', style: textTheme.titleSmall),
             ChoiceButtons(
               labels: const ['Texto', 'Número', 'Sí/No'],
               selected: _typeIndex,
               onSelect: (i) => setState(() => _typeIndex = i),
             ),
+            Text('Obligatoriedad', style: textTheme.titleSmall),
             ChoiceButtons(
               labels: const ['Opcional', 'Obligatoria'],
               selected: _isRequired ? 1 : 0,
@@ -93,7 +103,11 @@ class _FieldFormState extends State<FieldForm> {
               ),
             FilledButton(
               onPressed: () => _submit(),
-              child: const Text('Agregar'),
+              child: const Row(
+                mainAxisSize: MainAxisSize.min,
+                spacing: 6,
+                children: [Icon(Icons.add), Text('Agregar pregunta')],
+              ),
             ),
           ],
         ),

@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:proyecto_seminario_alvaro/theme/app_theme.dart';
 
 /// Buttons where one option is selected; reports the chosen index.
 class ChoiceButtons extends StatelessWidget {
@@ -25,7 +26,9 @@ class ChoiceButtons extends StatelessWidget {
       return FilledButton(
         onPressed: () => onSelect(index),
         style: FilledButton.styleFrom(
+          minimumSize: const Size(0, 44),
           padding: const EdgeInsets.symmetric(horizontal: 8),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
         ),
         child: child,
       );
@@ -33,7 +36,10 @@ class ChoiceButtons extends StatelessWidget {
     return OutlinedButton(
       onPressed: () => onSelect(index),
       style: OutlinedButton.styleFrom(
+        minimumSize: const Size(0, 44),
         padding: const EdgeInsets.symmetric(horizontal: 8),
+        foregroundColor: AppColors.text,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
       ),
       child: child,
     );

@@ -101,4 +101,4 @@ flowchart LR
 ## Historial
 
 - 0.1.0 · 2026-11-30 · Primera versión extraída del PRD 0.1.0 y requisitos 0.1.0.
-- 0.2.0 · 2026-11-30 · Entrega 3: Storage pasa de diferido a usado (foto de perfil, F-12); trigger de usuarios; RLS básica activa y la fina queda diferida.
+- 0.2.0 · 2026-11-30 · Entrega 3: Storage pasa de diferido a usado (foto de perfil, F-16); trigger de usuarios; RLS básica activa y la fina queda diferida.

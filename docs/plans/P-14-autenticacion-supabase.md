@@ -1,10 +1,10 @@
 ---
-id: P-10
-spec: F-10
+id: P-14
+spec: F-14
 estado: ejecutado
 ---
 
-# P-10 · Plan técnico de F-10 (Auth)
+# P-14 · Plan técnico de F-14 (Auth)
 
 ## Decisiones
 

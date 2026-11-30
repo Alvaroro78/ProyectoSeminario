@@ -1,5 +1,5 @@
 ---
-id: F-10
+id: F-14
 titulo: Autenticación con Supabase Auth
 version: 0.1.0
 fecha: 2026-11-30
@@ -9,7 +9,7 @@ requisitos: [RF-18]
 depende_de: [F-01]
 ---
 
-# F-10 · Autenticación con Supabase Auth
+# F-14 · Autenticación con Supabase Auth
 
 ## Objetivo
 

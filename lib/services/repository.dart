@@ -4,7 +4,7 @@ import 'package:proyecto_seminario_alvaro/models/registration.dart';
 import 'package:proyecto_seminario_alvaro/services/mappers.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
-/// Reads and writes the app data in the Supabase tables (spec F-11).
+/// Reads and writes the app data in the Supabase tables (spec F-15).
 abstract final class Repository {
   static SupabaseClient get _db => Supabase.instance.client;
 

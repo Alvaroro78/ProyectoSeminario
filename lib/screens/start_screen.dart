@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:proyecto_seminario_alvaro/services/auth_service.dart';
 
 /// First screen: if a session is remembered, goes straight to the user's
-/// area; otherwise to the login (spec F-10, CA-3).
+/// area; otherwise to the login (spec F-14, CA-3).
 class StartScreen extends StatefulWidget {
   const StartScreen({super.key});
 

@@ -1,15 +1,15 @@
 ---
-id: F-12
+id: F-16
 titulo: Foto de perfil con Supabase Storage
 version: 0.1.0
 fecha: 2026-11-30
 estado: implementada
 autores: [Álvaro José Roa Álvarez]
 requisitos: [RF-18]
-depende_de: [F-10]
+depende_de: [F-14]
 ---
 
-# F-12 · Foto de perfil con Supabase Storage
+# F-16 · Foto de perfil con Supabase Storage
 
 ## Objetivo
 

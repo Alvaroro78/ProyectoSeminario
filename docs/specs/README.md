@@ -16,7 +16,15 @@ Actualizado: 2026-11-30
 - [F-12 · Consulta de inscripciones del invitado (Mis inscripciones)](F-12-mis-inscripciones.md) · v0.1.0 · borrador · RF-21
 - [F-13 · Control de asistencia y búsqueda de participantes](F-13-asistencia-busqueda.md) · v0.1.0 · borrador · RF-22, RF-23
 
+### Entrega 3 · Supabase
+
+- [F-14 · Autenticación con Supabase Auth](F-14-autenticacion-supabase.md) · v0.1.0 · implementada · RF-18 · plan [P-14](../plans/P-14-autenticacion-supabase.md)
+- [F-15 · Persistencia en Supabase](F-15-persistencia-supabase.md) · v0.2.0 · implementada · RF-01…RF-23 · plan [P-15](../plans/P-15-persistencia-supabase.md)
+- [F-16 · Foto de perfil con Supabase Storage](F-16-foto-perfil-storage.md) · v0.1.0 · implementada · RF-18 · plan [P-16](../plans/P-16-foto-perfil-storage.md)
+
+Tareas de la entrega 3: [docs/tasks/T-entrega-3.md](../tasks/T-entrega-3.md).
+
 ## Avance
 
-- Implementadas: 0 de 13.
-- Aprobadas: 0 de 13.
+- F-01 a F-13: implementadas en el prototipo (entrega 2) y conectadas a Supabase por F-15.
+- F-14 a F-16: implementadas en la entrega 3.

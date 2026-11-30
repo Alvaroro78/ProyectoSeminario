@@ -2,7 +2,7 @@ import 'package:proyecto_seminario_alvaro/data/mock_data.dart';
 import 'package:proyecto_seminario_alvaro/logic/ids.dart';
 import 'package:proyecto_seminario_alvaro/services/repository.dart';
 
-/// Loads the example series of the prototype into Supabase (spec F-11, point 6).
+/// Loads the example series of the prototype into Supabase (spec F-15, point 6).
 ///
 /// The example ids ('seriesA', 'edA1', 'fA1'…) become UUIDs, and people are
 /// linked by email to the demo accounts of supabase/03_cuentas_demo.sql.

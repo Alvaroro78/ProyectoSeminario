@@ -2,7 +2,7 @@ import 'dart:typed_data';
 
 import 'package:supabase_flutter/supabase_flutter.dart';
 
-/// Profile photos in the `fotos` bucket of Supabase Storage (spec F-12).
+/// Profile photos in the `fotos` bucket of Supabase Storage (spec F-16).
 abstract final class StorageService {
   static SupabaseClient get _db => Supabase.instance.client;
 

@@ -1,15 +1,15 @@
 ---
-id: F-11
+id: F-15
 titulo: Persistencia de series, ediciones e inscripciones en Supabase
 version: 0.2.0
 fecha: 2026-11-30
 estado: implementada
 autores: [Álvaro José Roa Álvarez]
-requisitos: [RF-01, RF-02, RF-03, RF-04, RF-05, RF-06, RF-07, RF-08, RF-09, RF-10, RF-11, RF-12, RF-13, RF-14, RF-15, RF-16, RF-17, RNF-03]
-depende_de: [F-02, F-03, F-04, F-05, F-06, F-07, F-08, F-09, F-10]
+requisitos: [RF-01, RF-02, RF-03, RF-04, RF-05, RF-06, RF-07, RF-08, RF-09, RF-10, RF-11, RF-12, RF-13, RF-14, RF-15, RF-16, RF-17, RF-19, RF-20, RF-21, RF-22, RF-23, RNF-03]
+depende_de: [F-02, F-03, F-04, F-05, F-06, F-07, F-08, F-09, F-10, F-11, F-12, F-13, F-14]
 ---
 
-# F-11 · Persistencia en Supabase
+# F-15 · Persistencia en Supabase
 
 ## Objetivo
 

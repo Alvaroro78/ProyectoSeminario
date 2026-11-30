@@ -53,7 +53,7 @@ Las organizaciones que hacen eventos recurrentes (charlas mensuales, talleres tr
 
 ## Restricciones
 
-- Equipo de estudiantes de quinto semestre. El prototipo se presenta en la sesión 9 del curso y la app final en las sesiones 15 y 16.
+- Un estudiante de quinto semestre (trabajo individual). El prototipo se presenta en la sesión 9 del curso y la app final en las sesiones 15 y 16.
 - Funciona en el navegador del computador y en celulares Android.
 - El prototipo trabaja con datos simulados; la versión final guarda los datos en la nube.
 - Sin servidor propio y sin modelos de inteligencia artificial dentro de la app.

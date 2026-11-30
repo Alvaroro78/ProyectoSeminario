@@ -18,7 +18,7 @@ String friendlyError(Object error) {
   return 'No se pudo conectar. Revisa tu internet e intenta de nuevo.';
 }
 
-/// Sign up, sign in and sign out with Supabase Auth (spec F-10).
+/// Sign up, sign in and sign out with Supabase Auth (spec F-14).
 abstract final class AuthService {
   static SupabaseClient get _db => Supabase.instance.client;
 

@@ -1,10 +1,10 @@
 ---
-id: P-12
-spec: F-12
+id: P-16
+spec: F-16
 estado: ejecutado
 ---
 
-# P-12 · Plan técnico de F-12 (Storage)
+# P-16 · Plan técnico de F-16 (Storage)
 
 ## Decisiones
 

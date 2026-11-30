@@ -3,7 +3,7 @@ id: F-12
 titulo: Foto de perfil con Supabase Storage
 version: 0.1.0
 fecha: 2026-11-30
-estado: aprobada
+estado: implementada
 autores: [Álvaro José Roa Álvarez]
 requisitos: [RF-18]
 depende_de: [F-10]
@@ -25,7 +25,7 @@ Que cada usuario pueda subir una foto de perfil, que se guarde en el bucket `fot
 
 ## Criterios de aceptación
 
-- [ ] CA-1 · Después de subir, el archivo aparece en Storage → `fotos/<id>/`.
-- [ ] CA-2 · `usuarios.foto_url` tiene la URL y al recargar la foto sigue.
-- [ ] CA-3 · Subir otra foto reemplaza la anterior (un solo archivo por usuario).
-- [ ] CA-4 · Solo se aceptan imágenes (jpg, png, webp) de hasta 5 MB.
+- [x] CA-1 · Después de subir, el archivo aparece en Storage → `fotos/<id>/`.
+- [x] CA-2 · `usuarios.foto_url` tiene la URL y al recargar la foto sigue.
+- [x] CA-3 · Subir otra foto reemplaza la anterior (un solo archivo por usuario).
+- [x] CA-4 · Solo se aceptan imágenes (jpg, png, webp) de hasta 5 MB.

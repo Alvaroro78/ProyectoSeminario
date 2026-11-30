@@ -3,7 +3,7 @@ id: F-10
 titulo: Autenticación con Supabase Auth
 version: 0.1.0
 fecha: 2026-11-30
-estado: aprobada
+estado: implementada
 autores: [Álvaro José Roa Álvarez]
 requisitos: [RF-18]
 depende_de: [F-01]
@@ -31,8 +31,8 @@ Reemplazar las cuentas simuladas de F-01 por cuentas reales de Supabase Auth, de
 
 ## Criterios de aceptación
 
-- [ ] CA-1 · Una cuenta creada en la app aparece en Auth → Users y en la tabla `usuarios` con su rol.
-- [ ] CA-2 · `laura@eventos.co` / `123456` entra como organizadora; `valentina.rios@correo.co` / `123456` entra como invitada.
-- [ ] CA-3 · Cerrar la pestaña y abrir de nuevo mantiene la sesión.
-- [ ] CA-4 · Cerrar sesión lleva al login y la sesión ya no existe.
-- [ ] CA-5 · Ninguna clave aparece en el repositorio: URL y anon key llegan por `--dart-define-from-file=env.json`.
+- [x] CA-1 · Una cuenta creada en la app aparece en Auth → Users y en la tabla `usuarios` con su rol.
+- [x] CA-2 · `laura@eventos.co` / `123456` entra como organizadora; `valentina.rios@correo.co` / `123456` entra como invitada.
+- [x] CA-3 · Cerrar la pestaña y abrir de nuevo mantiene la sesión.
+- [x] CA-4 · Cerrar sesión lleva al login y la sesión ya no existe.
+- [x] CA-5 · Ninguna clave aparece en el repositorio: URL y anon key llegan por `--dart-define-from-file=env.json`.

@@ -23,6 +23,25 @@ Que cada usuario pueda subir una foto de perfil, que se guarde en el bucket `fot
 4. El perfil y el avatar de la barra muestran la foto; sin foto, muestran las iniciales.
 5. Mientras sube, el avatar muestra un indicador de carga. Si falla, aviso «No se pudo subir la foto».
 
+## Escenarios (Gherkin)
+
+```gherkin
+Escenario: subir foto
+  Dado un usuario con sesión en Perfil
+  Cuando pulsa «Cambiar foto» y elige un PNG de 1 MB
+  Entonces el archivo está en fotos/<id>/perfil.png y el avatar lo muestra
+
+Escenario: reemplazar foto
+  Dado un usuario que ya tiene foto
+  Cuando sube otra
+  Entonces sigue habiendo un solo archivo en fotos/<id>/ y se ve la nueva
+
+Escenario: archivo no permitido
+  Dado un usuario en Perfil
+  Cuando elige una imagen de más de 5 MB
+  Entonces ve «No se pudo subir la foto: …» y la foto anterior no cambia
+```
+
 ## Criterios de aceptación
 
 - [x] CA-1 · Después de subir, el archivo aparece en Storage → `fotos/<id>/`.

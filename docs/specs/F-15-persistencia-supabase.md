@@ -24,6 +24,30 @@ Que toda la información de la app (series, ediciones, preguntas, mensajes, tare
 5. **Error:** si una lectura falla se muestra el mensaje con un botón «Reintentar»; si una escritura falla se avisa con un aviso inferior (SnackBar); en las pantallas principales además se recarga desde la base.
 6. **Datos de demostración:** si la base no tiene series, el organizador ve el botón «Cargar datos de demostración», que inserta las series de ejemplo (para que haya historial y recomendaciones).
 
+## Escenarios (Gherkin)
+
+```gherkin
+Escenario: crear una serie persiste
+  Dado el organizador en la pestaña Series
+  Cuando crea la serie «Club de lectura» y recarga la página
+  Entonces la serie sigue en la lista y existe en la tabla series
+
+Escenario: guardar sin internet
+  Dado el organizador sin conexión
+  Cuando crea una serie
+  Entonces ve un aviso de error y la serie no queda en la lista
+
+Escenario: aceptar una recomendación
+  Dado una edición con 2 o más ediciones cerradas antes y la recomendación «Abrir más cupos»
+  Cuando pulsa «Aceptar»
+  Entonces el cupo cambia en ediciones, hay una fila en decisiones y la recomendación no vuelve a aparecer
+
+Escenario: inscripción
+  Dado una invitada con sesión y un evento con cupos
+  Cuando llena el formulario y confirma
+  Entonces hay una fila en inscripciones con sus respuestas y el organizador la ve en Asistencia
+```
+
 ## Criterios de aceptación
 
 - [x] CA-1 · Crear una serie y recargar la página: la serie sigue ahí y está en la tabla `series`.

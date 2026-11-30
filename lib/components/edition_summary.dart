@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:proyecto_seminario_alvaro/components/status_chip.dart';
 import 'package:proyecto_seminario_alvaro/theme/app_theme.dart';
 
 /// A summary banner showing the key metrics and status of an edition.
@@ -8,7 +7,6 @@ class EditionSummary extends StatelessWidget {
   final int cupo;
   final int capacidad;
   final int reusedPercent;
-  final String estado;
 
   const EditionSummary({
     super.key,
@@ -16,7 +14,6 @@ class EditionSummary extends StatelessWidget {
     required this.cupo,
     required this.capacidad,
     required this.reusedPercent,
-    required this.estado,
   });
 
   Widget _metric(TextTheme textTheme, String value, String label, Color color) {
@@ -51,17 +48,9 @@ class EditionSummary extends StatelessWidget {
     return Card(
       margin: EdgeInsets.zero,
       child: Padding(
-        padding: const EdgeInsets.all(20),
+        padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 8),
         child: Column(
-          spacing: 16,
           children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text('Resumen de la edición', style: textTheme.titleSmall),
-                StatusChip(status: estado),
-              ],
-            ),
             Row(
               children: [
                 _metric(textTheme, '$inscritos / $cupo', 'Inscritos', AppColors.primary),

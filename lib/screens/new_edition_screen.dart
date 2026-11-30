@@ -1,9 +1,14 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:proyecto_seminario_alvaro/components/centered_body.dart';
+import 'package:proyecto_seminario_alvaro/components/labeled_field.dart';
+import 'package:proyecto_seminario_alvaro/components/page_header.dart';
+import 'package:proyecto_seminario_alvaro/components/profile_avatar.dart';
+import 'package:proyecto_seminario_alvaro/components/tag.dart';
 import 'package:proyecto_seminario_alvaro/logic/cloning.dart';
 import 'package:proyecto_seminario_alvaro/logic/dates.dart';
 import 'package:proyecto_seminario_alvaro/models/edition.dart';
 import 'package:proyecto_seminario_alvaro/models/event_series.dart';
+import 'package:proyecto_seminario_alvaro/theme/app_theme.dart';
 
 /// The screen for creating a new edition from scratch or by cloning the latest one.
 class NewEditionScreen extends StatefulWidget {
@@ -24,6 +29,7 @@ class _NewEditionScreenState extends State<NewEditionScreen> {
   final _capacityController = TextEditingController();
   final _quotaController = TextEditingController();
   String? _error;
+  int? _cadenceDays;
 
   @override
   void didChangeDependencies() {
@@ -39,6 +45,9 @@ class _NewEditionScreenState extends State<NewEditionScreen> {
       final m = proposedDate.month.toString().padLeft(2, '0');
       final d = proposedDate.day.toString().padLeft(2, '0');
       _dateController.text = '$y-$m-$d';
+      if (_base != null) {
+        _cadenceDays = daysBetween(_base!.dateTime, proposedDate);
+      }
 
       if (_base != null) {
         _timeController.text = formatTime(_base!.dateTime);
@@ -134,6 +143,25 @@ class _NewEditionScreenState extends State<NewEditionScreen> {
     Navigator.pop(context, newEdition);
   }
 
+  Widget _inheritedRow(IconData icon, String label, String count) {
+    final textTheme = Theme.of(context).textTheme;
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+      decoration: BoxDecoration(
+        color: AppColors.background,
+        borderRadius: BorderRadius.circular(10),
+      ),
+      child: Row(
+        spacing: 10,
+        children: [
+          Icon(icon, size: 20, color: AppColors.primary),
+          Expanded(child: Text(label, style: textTheme.bodyMedium)),
+          Tag(text: count),
+        ],
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     if (!_initialized) {
@@ -142,129 +170,238 @@ class _NewEditionScreenState extends State<NewEditionScreen> {
       );
     }
 
+    final textTheme = Theme.of(context).textTheme;
+    final number = _base == null ? 1 : _base!.number + 1;
+
     return Scaffold(
       appBar: AppBar(
-        title: Text(_base == null
-            ? 'Primera edición'
-            : 'Edición ${_base!.number + 1}'),
+        title: Text(_series.name),
+        actions: const [ProfileAvatar()],
       ),
       body: CenteredBody(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
+          spacing: 16,
           children: [
-            if (_base != null) ...[
+            PageHeader(
+              title: 'Nueva edición',
+              badge: Row(
+                mainAxisSize: MainAxisSize.min,
+                spacing: 6,
+                children: [
+                  Tag(text: 'Edición $number'),
+                  const Tag(
+                    text: 'Borrador automático',
+                    background: Color(0xFF8EEBD8),
+                  ),
+                ],
+              ),
+              subtitle:
+                  'Configura los parámetros clave para programar la próxima sesión.',
+            ),
+            Card(
+              margin: EdgeInsets.zero,
+              child: Padding(
+                padding: const EdgeInsets.all(16),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  spacing: 12,
+                  children: [
+                    Container(
+                      width: 44,
+                      height: 44,
+                      decoration: BoxDecoration(
+                        color: AppColors.primarySoft,
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      child: const Icon(Icons.copy_outlined, color: AppColors.primary),
+                    ),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        spacing: 2,
+                        children: [
+                          Text(
+                            _base == null ? 'Primera edición' : 'Duplicación inteligente',
+                            style: textTheme.titleSmall,
+                          ),
+                          Text(
+                            _base == null
+                                ? 'Esta será la primera edición de la serie. Ingresa los datos iniciales.'
+                                : 'Basada en la Edición ${_base!.number}. Se copian automáticamente '
+                                    '${_base!.fields.length} preguntas, ${_base!.messages.length} mensajes '
+                                    'y ${_base!.tasks.length} tareas.',
+                            style: textTheme.bodyMedium?.copyWith(
+                              color: AppColors.mutedText,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            Card(
+              margin: EdgeInsets.zero,
+              child: Padding(
+                padding: const EdgeInsets.all(16),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  spacing: 16,
+                  children: [
+                    LabeledField(
+                      label: 'Fecha de inicio (AAAA-MM-DD)',
+                      trailing: _base == null
+                          ? null
+                          : Text(
+                              'Sugerencia activa',
+                              style: textTheme.labelSmall?.copyWith(
+                                color: AppColors.primary,
+                              ),
+                            ),
+                      child: TextField(
+                        controller: _dateController,
+                        decoration: const InputDecoration(
+                          hintText: '2026-12-20',
+                        ),
+                      ),
+                    ),
+                    if (_cadenceDays != null)
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 10,
+                          vertical: 6,
+                        ),
+                        decoration: BoxDecoration(
+                          color: AppColors.primarySoft,
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                        child: Row(
+                          spacing: 6,
+                          children: [
+                            const Icon(
+                              Icons.lightbulb_outline,
+                              size: 16,
+                              color: AppColors.primary,
+                            ),
+                            Text(
+                              'Propuesta: tus ediciones van cada $_cadenceDays días',
+                              style: textTheme.bodySmall,
+                            ),
+                          ],
+                        ),
+                      ),
+                    LabeledField(
+                      label: 'Hora de inicio (HH:MM)',
+                      child: TextField(
+                        controller: _timeController,
+                        decoration: const InputDecoration(hintText: '18:00'),
+                      ),
+                    ),
+                    LabeledField(
+                      label: 'Lugar / Ubicación',
+                      child: TextField(
+                        controller: _placeController,
+                        decoration: const InputDecoration(
+                          hintText: 'Auditorio principal',
+                          suffixIcon: Icon(Icons.place_outlined),
+                        ),
+                      ),
+                    ),
+                    Row(
+                      spacing: 12,
+                      children: [
+                        Expanded(
+                          child: LabeledField(
+                            label: 'Capacidad',
+                            child: TextField(
+                              controller: _capacityController,
+                              keyboardType: TextInputType.number,
+                              decoration: const InputDecoration(suffixText: 'máx'),
+                            ),
+                          ),
+                        ),
+                        Expanded(
+                          child: LabeledField(
+                            label: 'Cupo',
+                            child: TextField(
+                              controller: _quotaController,
+                              keyboardType: TextInputType.number,
+                              decoration: const InputDecoration(suffixText: 'disp'),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            if (_base != null)
               Card(
-                color: Theme.of(context).colorScheme.primaryContainer,
+                margin: EdgeInsets.zero,
                 child: Padding(
                   padding: const EdgeInsets.all(16),
                   child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    spacing: 8,
                     children: [
-                      Text(
-                        'Copiando de Edición ${_base!.number}',
-                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                          color: Theme.of(context)
-                              .colorScheme
-                              .onPrimaryContainer,
-                          fontWeight: FontWeight.bold,
-                        ),
+                      Row(
+                        children: [
+                          Expanded(
+                            child: Text(
+                              'Elementos que se heredarán',
+                              style: textTheme.titleSmall,
+                            ),
+                          ),
+                          Text(
+                            'Listos para usar',
+                            style: textTheme.labelSmall?.copyWith(
+                              color: AppColors.mutedText,
+                            ),
+                          ),
+                        ],
                       ),
-                      const SizedBox(height: 4),
-                      Text(
-                        'Se copiarán ${_base!.fields.length} preguntas, '
-                        '${_base!.messages.length} mensajes y '
-                        '${_base!.tasks.length} tareas heredadas.',
-                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                          color: Theme.of(context)
-                              .colorScheme
-                              .onPrimaryContainer,
-                        ),
+                      _inheritedRow(
+                        Icons.assignment_outlined,
+                        'Preguntas del formulario',
+                        '${_base!.fields.length} campos',
+                      ),
+                      _inheritedRow(
+                        Icons.forward_to_inbox_outlined,
+                        'Mensajes automáticos',
+                        '${_base!.messages.length} envíos',
+                      ),
+                      _inheritedRow(
+                        Icons.checklist,
+                        'Tareas preconfiguradas',
+                        '${_base!.tasks.length} pasos',
                       ),
                     ],
                   ),
                 ),
               ),
-              const SizedBox(height: 16),
-            ] else ...[
-              Card(
-                child: Padding(
-                  padding: const EdgeInsets.all(16),
-                  child: Text(
-                    'Esta será la primera edición de la serie. Ingresa los datos iniciales.',
-                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                      color: Theme.of(context).colorScheme.onSurfaceVariant,
+            if (_error != null)
+              Row(
+                spacing: 6,
+                children: [
+                  const Icon(Icons.error_outline, size: 18, color: AppColors.late),
+                  Expanded(
+                    child: Text(
+                      _error!,
+                      style: textTheme.bodyMedium?.copyWith(
+                        color: AppColors.late,
+                        fontWeight: FontWeight.w600,
+                      ),
                     ),
                   ),
-                ),
+                ],
               ),
-              const SizedBox(height: 16),
-            ],
-            TextField(
-              controller: _dateController,
-              decoration: const InputDecoration(
-                labelText: 'Fecha del evento (AAAA-MM-DD)',
-                hintText: '2026-12-20',
-                prefixIcon: Icon(Icons.calendar_today_outlined),
-              ),
-            ),
-            const SizedBox(height: 16),
-            TextField(
-              controller: _timeController,
-              decoration: const InputDecoration(
-                labelText: 'Hora (HH:MM)',
-                hintText: '18:00',
-                prefixIcon: Icon(Icons.access_time_outlined),
-              ),
-            ),
-            const SizedBox(height: 16),
-            TextField(
-              controller: _placeController,
-              decoration: const InputDecoration(
-                labelText: 'Lugar',
-                prefixIcon: Icon(Icons.place_outlined),
-              ),
-            ),
-            const SizedBox(height: 16),
-            Row(
-              children: [
-                Expanded(
-                  child: TextField(
-                    controller: _capacityController,
-                    keyboardType: TextInputType.number,
-                    decoration: const InputDecoration(
-                      labelText: 'Capacidad',
-                    ),
-                  ),
-                ),
-                const SizedBox(width: 16),
-                Expanded(
-                  child: TextField(
-                    controller: _quotaController,
-                    keyboardType: TextInputType.number,
-                    decoration: const InputDecoration(
-                      labelText: 'Cupo',
-                    ),
-                  ),
-                ),
-              ],
-            ),
-            if (_error != null) ...[
-              const SizedBox(height: 16),
-              Text(
-                _error!,
-                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                  color: Theme.of(context).colorScheme.error,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-            ],
-            const SizedBox(height: 24),
-            FilledButton(
+            FilledButton.icon(
               onPressed: _save,
-              style: FilledButton.styleFrom(
-                padding: const EdgeInsets.symmetric(vertical: 14),
-              ),
-              child: const Text('Confirmar y crear edición'),
+              icon: const Icon(Icons.check),
+              label: const Text('Crear edición'),
             ),
           ],
         ),

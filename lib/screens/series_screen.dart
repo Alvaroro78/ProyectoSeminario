@@ -2,10 +2,12 @@ import 'package:material_ui/material_ui.dart';
 import 'package:proyecto_seminario_alvaro/components/centered_body.dart';
 import 'package:proyecto_seminario_alvaro/components/edition_card.dart';
 import 'package:proyecto_seminario_alvaro/components/empty_message.dart';
+import 'package:proyecto_seminario_alvaro/components/profile_avatar.dart';
 import 'package:proyecto_seminario_alvaro/logic/savings.dart';
 import 'package:proyecto_seminario_alvaro/models/edition.dart';
 import 'package:proyecto_seminario_alvaro/models/event_series.dart';
 import 'package:proyecto_seminario_alvaro/models/nav_args.dart';
+import 'package:proyecto_seminario_alvaro/theme/app_theme.dart';
 
 /// The screen displaying a series and its editions from newest to oldest.
 class SeriesScreen extends StatefulWidget {
@@ -80,41 +82,31 @@ class _SeriesScreenState extends State<SeriesScreen> {
         leading: BackButton(
           onPressed: () => Navigator.pop(context, _series),
         ),
+        actions: const [ProfileAvatar()],
       ),
       body: CenteredBody(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             if (_series.description.isNotEmpty) ...[
-              Card(
-                child: Padding(
-                  padding: const EdgeInsets.all(16),
-                  child: Text(
-                    _series.description,
-                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                          color:
-                              Theme.of(context).colorScheme.onSurfaceVariant,
-                        ),
-                  ),
-                ),
+              Text(
+                _series.description,
+                style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                      color: AppColors.mutedText,
+                    ),
               ),
               const SizedBox(height: 16),
             ],
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text(
-                  'Ediciones',
-                  style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                        fontWeight: FontWeight.bold,
-                      ),
-                ),
-                FilledButton.icon(
-                  onPressed: _newEdition,
-                  icon: const Icon(Icons.add),
-                  label: const Text('Nueva edición'),
-                ),
-              ],
+            FilledButton(
+              onPressed: _newEdition,
+              child: const Row(
+                mainAxisSize: MainAxisSize.min,
+                spacing: 6,
+                children: [
+                  Icon(Icons.add),
+                  Text('Nueva edición'),
+                ],
+              ),
             ),
             const SizedBox(height: 16),
             if (sortedEditions.isEmpty)

@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:proyecto_seminario_alvaro/components/app_drawer.dart';
 import 'package:proyecto_seminario_alvaro/components/centered_body.dart';
+import 'package:proyecto_seminario_alvaro/components/profile_avatar.dart';
 import 'package:proyecto_seminario_alvaro/data/mock_data.dart';
 import 'package:proyecto_seminario_alvaro/models/app_user.dart';
 import 'package:proyecto_seminario_alvaro/models/event_series.dart';
@@ -35,13 +35,6 @@ class _OrganizerMainScreenState extends State<OrganizerMainScreen> {
 
   void _logout() {
     Navigator.pushNamedAndRemoveUntil(context, '/', (route) => false);
-  }
-
-  void _selectFromDrawer(int index) {
-    Navigator.pop(context);
-    setState(() {
-      _index = index;
-    });
   }
 
   Future<void> _newSeries() async {
@@ -86,15 +79,8 @@ class _OrganizerMainScreenState extends State<OrganizerMainScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(_index == 0 ? 'Mis series' : 'Mi perfil'),
-      ),
-      drawer: AppDrawer(
-        user: _user,
-        sections: const ['Mis series', 'Mi perfil'],
-        icons: const [Icons.list_alt, Icons.person],
-        selected: _index,
-        onSelect: _selectFromDrawer,
-        onLogout: _logout,
+        title: Text(_index == 0 ? 'Series' : 'Perfil'),
+        actions: const [ProfileAvatar()],
       ),
       body: CenteredBody(
         child: IndexedStack(
@@ -117,19 +103,20 @@ class _OrganizerMainScreenState extends State<OrganizerMainScreen> {
         onTap: (i) => setState(() => _index = i),
         items: const [
           BottomNavigationBarItem(
-            icon: Icon(Icons.list_alt),
+            icon: Icon(Icons.view_agenda_outlined),
             label: 'Series',
           ),
           BottomNavigationBarItem(
-            icon: Icon(Icons.person),
+            icon: Icon(Icons.person_outline),
             label: 'Perfil',
           ),
         ],
       ),
       floatingActionButton: _index == 0
-          ? FloatingActionButton(
+          ? FloatingActionButton.extended(
               onPressed: _newSeries,
-              child: const Icon(Icons.add),
+              icon: const Icon(Icons.add),
+              label: const Text('Nueva serie'),
             )
           : null,
     );

@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:proyecto_seminario_alvaro/components/status_chip.dart';
 import 'package:proyecto_seminario_alvaro/logic/dates.dart';
 import 'package:proyecto_seminario_alvaro/models/event_series.dart';
 import 'package:proyecto_seminario_alvaro/theme/app_theme.dart';
@@ -27,12 +28,26 @@ class SeriesCard extends StatelessWidget {
     return 'Próxima: ${formatDate(upcoming.first.dateTime)}';
   }
 
+  String _latestStatus() {
+    if (series.editions.isEmpty) return 'draft';
+    final sorted = [...series.editions]
+      ..sort((a, b) => a.number.compareTo(b.number));
+    return sorted.last.status;
+  }
+
+  double _progress() {
+    if (series.editions.isEmpty) return 0;
+    final closed = series.editions.where((e) => e.status == 'closed').length;
+    return closed / series.editions.length;
+  }
+
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
     final count = series.editions.length;
     final countText = count == 1 ? '1 edición' : '$count ediciones';
     final nextText = _nextEditionText(DateTime.now());
+    final recurring = count > 1;
 
     return Card(
       margin: const EdgeInsets.only(bottom: 12),
@@ -41,47 +56,64 @@ class SeriesCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(16),
         child: Padding(
           padding: const EdgeInsets.all(16),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            spacing: 12,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            spacing: 10,
             children: [
-              Container(
-                width: 48,
-                height: 48,
-                decoration: BoxDecoration(
-                  color: AppColors.primary.withValues(alpha: 0.1),
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                child: const Icon(Icons.event_repeat, color: AppColors.primary),
-              ),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  spacing: 6,
-                  children: [
-                    Text(series.name, style: textTheme.titleMedium),
-                    if (series.description.isNotEmpty)
-                      Text(
-                        series.description,
-                        style: textTheme.bodyMedium?.copyWith(
-                          color: AppColors.mutedText,
-                        ),
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
+              Row(
+                children: [
+                  Icon(
+                    recurring ? Icons.sync : Icons.schedule,
+                    size: 16,
+                    color: recurring ? AppColors.primary : AppColors.mutedText,
+                  ),
+                  const SizedBox(width: 4),
+                  Expanded(
+                    child: Text(
+                      recurring ? 'SERIE RECURRENTE' : 'SERIE NUEVA',
+                      style: textTheme.labelSmall?.copyWith(
+                        color: recurring ? AppColors.primary : AppColors.mutedText,
+                        letterSpacing: 0.5,
                       ),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text(countText, style: textTheme.labelMedium),
-                        Text(
-                          nextText,
-                          style: textTheme.labelMedium?.copyWith(
-                            color: AppColors.primary,
-                          ),
-                        ),
-                      ],
                     ),
-                  ],
+                  ),
+                  StatusChip(status: _latestStatus()),
+                ],
+              ),
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(
+                    child: Text(series.name, style: textTheme.titleLarge),
+                  ),
+                  const Icon(Icons.chevron_right, color: AppColors.text),
+                ],
+              ),
+              Row(
+                spacing: 6,
+                children: [
+                  const Icon(Icons.layers_outlined, size: 16, color: AppColors.mutedText),
+                  Text(
+                    countText,
+                    style: textTheme.bodySmall?.copyWith(color: AppColors.mutedText),
+                  ),
+                  Text('·', style: textTheme.bodySmall),
+                  const Icon(Icons.event_available, size: 16, color: AppColors.mutedText),
+                  Flexible(
+                    child: Text(
+                      nextText,
+                      style: textTheme.bodySmall?.copyWith(color: AppColors.mutedText),
+                    ),
+                  ),
+                ],
+              ),
+              ClipRRect(
+                borderRadius: BorderRadius.circular(4),
+                child: LinearProgressIndicator(
+                  value: _progress(),
+                  minHeight: 6,
+                  color: AppColors.primary,
+                  backgroundColor: AppColors.primarySoft,
                 ),
               ),
             ],

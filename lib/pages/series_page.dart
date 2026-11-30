@@ -1,7 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:proyecto_seminario_alvaro/components/empty_message.dart';
-import 'package:proyecto_seminario_alvaro/components/greeting_header.dart';
+import 'package:proyecto_seminario_alvaro/components/info_banner.dart';
+import 'package:proyecto_seminario_alvaro/components/page_header.dart';
 import 'package:proyecto_seminario_alvaro/components/series_card.dart';
+import 'package:proyecto_seminario_alvaro/components/tag.dart';
 import 'package:proyecto_seminario_alvaro/models/event_series.dart';
 
 /// A tab page listing an organizer's series.
@@ -17,25 +19,26 @@ class SeriesPage extends StatelessWidget {
     required this.onOpen,
   });
 
-  String _summary() {
-    final published = series
-        .expand((s) => s.editions)
-        .where((e) => e.status == 'published')
-        .length;
-    final seriesText = series.length == 1 ? '1 serie' : '${series.length} series';
-    final publishedText = published == 1
-        ? '1 edición publicada'
-        : '$published ediciones publicadas';
-    return '$seriesText · $publishedText';
-  }
-
   @override
   Widget build(BuildContext context) {
     final firstName = userName.split(' ').first;
+    final countText =
+        series.length == 1 ? '1 serie registrada' : '${series.length} series registradas';
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        GreetingHeader(greeting: 'Hola, $firstName', summary: _summary()),
+        PageHeader(
+          eyebrow: 'Hola, $firstName',
+          title: 'Gestión de ciclos',
+          subtitle: '$countText en el período activo',
+          badge: const Tag(text: 'ACTIVAS'),
+        ),
+        const InfoBanner(
+          icon: Icons.lightbulb,
+          title: 'Recomendación de planificación',
+          text:
+              'Cada nueva edición copia formulario, mensajes y tareas de la anterior. Ábrela para ver qué ajustar.',
+        ),
         if (series.isEmpty)
           const EmptyMessage(
             text: 'Todavía no tienes series. Crea la primera.',
@@ -46,6 +49,7 @@ class SeriesPage extends StatelessWidget {
               series: s,
               onTap: () => onOpen(s),
             ),
+        const SizedBox(height: 72),
       ],
     );
   }

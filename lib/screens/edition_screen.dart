@@ -2,9 +2,14 @@ import 'package:material_ui/material_ui.dart';
 import 'package:proyecto_seminario_alvaro/components/centered_body.dart';
 import 'package:proyecto_seminario_alvaro/components/edition_summary.dart';
 import 'package:proyecto_seminario_alvaro/components/invitation_box.dart';
+import 'package:proyecto_seminario_alvaro/components/page_header.dart';
+import 'package:proyecto_seminario_alvaro/components/profile_avatar.dart';
 import 'package:proyecto_seminario_alvaro/components/recommendation_card.dart';
 import 'package:proyecto_seminario_alvaro/components/section_button.dart';
+import 'package:proyecto_seminario_alvaro/components/status_chip.dart';
+import 'package:proyecto_seminario_alvaro/components/tag.dart';
 import 'package:proyecto_seminario_alvaro/logic/cloning.dart';
+import 'package:proyecto_seminario_alvaro/logic/dates.dart';
 import 'package:proyecto_seminario_alvaro/logic/messages.dart';
 import 'package:proyecto_seminario_alvaro/logic/recommendations.dart';
 import 'package:proyecto_seminario_alvaro/logic/registrations.dart';
@@ -129,59 +134,28 @@ class _EditionScreenState extends State<EditionScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text('${_series.name} · Edición ${_edition.number}'),
+        title: Text('Edición ${_edition.number}'),
         leading: BackButton(
           onPressed: () => Navigator.pop(context, _edition),
         ),
+        actions: const [ProfileAvatar()],
       ),
       body: CenteredBody(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
+            PageHeader(
+              title: 'Edición ${_edition.number} · ${formatDate(_edition.dateTime)}',
+              badge: StatusChip(status: _edition.status),
+              subtitle: _series.name,
+            ),
             EditionSummary(
               inscritos: _edition.registrations.length,
               cupo: _edition.quota,
               capacidad: _edition.capacity,
               reusedPercent: reusedPercent(_edition),
-              estado: _edition.status,
             ),
-            const SizedBox(height: 16),
-            if (_edition.status == 'draft') ...[
-              FilledButton.icon(
-                onPressed: _publish,
-                icon: const Icon(Icons.publish),
-                label: const Text('Publicar edición'),
-              ),
-              if (_error != null) ...[
-                const SizedBox(height: 8),
-                Text(
-                  _error!,
-                  style: textTheme.bodyMedium?.copyWith(
-                    color: Theme.of(context).colorScheme.error,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-              ],
-              const SizedBox(height: 16),
-            ] else if (_edition.status == 'published') ...[
-              OutlinedButton.icon(
-                onPressed: _close,
-                icon: const Icon(Icons.lock_outline),
-                label: const Text('Cerrar edición'),
-                style: OutlinedButton.styleFrom(
-                  foregroundColor: AppColors.closed,
-                ),
-              ),
-              const SizedBox(height: 16),
-            ] else ...[
-              Text(
-                'Edición cerrada: solo lectura. Cuenta como historial para las recomendaciones.',
-                style: textTheme.bodyMedium?.copyWith(
-                  color: AppColors.mutedText,
-                ),
-              ),
-              const SizedBox(height: 16),
-            ],
+            const SizedBox(height: 24),
             if (_shownInvitation != null) ...[
               InvitationBox(
                 text: _shownInvitation!,
@@ -191,7 +165,19 @@ class _EditionScreenState extends State<EditionScreen> {
               const SizedBox(height: 16),
             ],
             if (_edition.status != 'closed') ...[
-              Text('Recomendaciones', style: textTheme.titleLarge),
+              Row(
+                spacing: 8,
+                children: [
+                  Text('Recomendaciones', style: textTheme.titleMedium),
+                  if (recs.isNotEmpty)
+                    Tag(
+                      text: recs.length == 1 ? '1 activa' : '${recs.length} activas',
+                      background: AppColors.recommendationBorder,
+                    ),
+                  const Spacer(),
+                  const Icon(Icons.lightbulb_outline, size: 20, color: AppColors.mutedText),
+                ],
+              ),
               const SizedBox(height: 12),
               if (history.length < 2)
                 Card(
@@ -226,16 +212,16 @@ class _EditionScreenState extends State<EditionScreen> {
                   ),
               const SizedBox(height: 20),
             ],
-            Text('Detalles de la edición', style: textTheme.titleLarge),
+            Text('Gestión operativa', style: textTheme.titleMedium),
             const SizedBox(height: 12),
             SectionButton(
               icon: Icons.description_outlined,
-              title: 'Formulario de inscripción',
+              title: 'Formulario',
               detail: '${_edition.fields.length} preguntas',
               onTap: () => _openSection('/editions/form'),
             ),
             SectionButton(
-              icon: Icons.message_outlined,
+              icon: Icons.mail_outline,
               title: 'Mensajes',
               detail:
                   '${sentCount(_edition)} de ${_edition.messages.length} enviados',
@@ -248,12 +234,56 @@ class _EditionScreenState extends State<EditionScreen> {
               onTap: () => _openSection('/editions/tasks'),
             ),
             SectionButton(
-              icon: Icons.people_outline,
-              title: 'Registro de asistencia',
+              icon: Icons.how_to_reg_outlined,
+              title: 'Asistencia',
               detail:
                   '${attendedCount(_edition)} de ${_edition.registrations.length} asistieron',
               onTap: () => _openSection('/editions/attendance'),
             ),
+            const SizedBox(height: 24),
+            if (_edition.status == 'draft') ...[
+              FilledButton.icon(
+                onPressed: _publish,
+                icon: const Icon(Icons.publish),
+                label: const Text('Publicar edición'),
+              ),
+              if (_error != null) ...[
+                const SizedBox(height: 8),
+                Text(
+                  _error!,
+                  style: textTheme.bodyMedium?.copyWith(
+                    color: Theme.of(context).colorScheme.error,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ],
+              const SizedBox(height: 16),
+            ] else if (_edition.status == 'published') ...[
+              FilledButton.icon(
+                onPressed: _close,
+                icon: const Icon(Icons.lock_outline),
+                label: const Text('Cerrar edición'),
+                style: FilledButton.styleFrom(
+                  backgroundColor: AppColors.primarySoft,
+                  foregroundColor: AppColors.text,
+                ),
+              ),
+              const SizedBox(height: 8),
+              Text(
+                'Finaliza la captación y archiva las respuestas operativas.',
+                textAlign: TextAlign.center,
+                style: textTheme.bodySmall?.copyWith(color: AppColors.mutedText),
+              ),
+              const SizedBox(height: 16),
+            ] else ...[
+              Text(
+                'Edición cerrada: solo lectura. Cuenta como historial para las recomendaciones.',
+                style: textTheme.bodyMedium?.copyWith(
+                  color: AppColors.mutedText,
+                ),
+              ),
+              const SizedBox(height: 16),
+            ],
           ],
         ),
       ),

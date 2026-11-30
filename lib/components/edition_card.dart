@@ -52,27 +52,24 @@ class EditionCard extends StatelessWidget {
           padding: const EdgeInsets.all(16),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
+            spacing: 8,
             children: [
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
-                    'Edición ${edition.number}',
-                    style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                          fontWeight: FontWeight.bold,
+                    formatDate(edition.dateTime),
+                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                          color: AppColors.mutedText,
                         ),
                   ),
                   StatusChip(status: edition.status),
                 ],
               ),
-              const SizedBox(height: 6),
               Text(
-                '${formatDate(edition.dateTime)} · ${formatTime(edition.dateTime)}',
-                style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                      color: Theme.of(context).colorScheme.onSurfaceVariant,
-                    ),
+                'Edición ${edition.number}',
+                style: Theme.of(context).textTheme.titleLarge,
               ),
-              const SizedBox(height: 12),
               Wrap(
                 spacing: 8,
                 runSpacing: 8,

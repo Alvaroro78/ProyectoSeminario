@@ -1,9 +1,9 @@
 ---
 id: F-12
 titulo: Consulta de inscripciones del invitado (Mis inscripciones)
-version: 0.1.0
+version: 0.2.0
 fecha: 2026-11-30
-estado: borrador
+estado: implementada
 autores: [Álvaro José Roa Álvarez]
 requisitos: [RF-21]
 depende_de: [F-01, F-11]
@@ -53,9 +53,9 @@ Permitir que un invitado consulte en cualquier momento el historial de sus inscr
 
 ## Criterios de aceptación
 
-- **CA-1:** Dado un invitado que se inscribió a la edición 4 recibiendo el código "R4-009", cuando accede a "Mis inscripciones", ve la tarjeta con el nombre del evento, la fecha del 15 de noviembre y el código "R4-009".
-- **CA-2:** Dado un invitado cuya asistencia fue confirmada por el organizador, cuando consulta sus inscripciones, la tarjeta exhibe la etiqueta "Asististe".
-- **CA-3:** Dado un invitado sin inscripciones previas, cuando entra a la pestaña, ve el mensaje orientador de estado vacío.
+- **CA-1:** Dado un invitado inscrito en la edición 4 con el código "R4-009", cuando abre "Mis inscripciones", entonces ve la tarjeta con el evento, la fecha 15 de noviembre y el código "R4-009".
+- **CA-2:** Dado un invitado cuya asistencia marcó el organizador, cuando abre sus inscripciones, entonces la tarjeta dice "Asististe".
+- **CA-3:** Dado un invitado sin inscripciones, cuando abre la pestaña, entonces ve el mensaje de estado vacío.
 
 ## Fuera de alcance
 
@@ -69,3 +69,4 @@ Permitir que un invitado consulte en cualquier momento el historial de sus inscr
 ## Historial
 
 - 0.1.0 · 2026-11-30 · Primera versión.
+- 0.2.0 · 2026-11-30 · Tras `sdd-critica`: estado `implementada` (ya estaba implementada desde la entrega 2); criterios reescritos con Dado / cuando / entonces.

@@ -1,9 +1,9 @@
 ---
 id: F-03
 titulo: Creación y clonación de ediciones
-version: 0.1.0
+version: 0.2.0
 fecha: 2026-11-30
-estado: borrador
+estado: implementada
 autores: [Álvaro José Roa Álvarez]
 requisitos: [RF-02, RF-03, RF-04, RF-05]
 depende_de: [F-02]
@@ -36,16 +36,16 @@ Permitir que el organizador cree la primera edición de una serie desde cero o g
 - **A2 · Fecha del evento en el pasado:**
   1. El organizador ingresa una fecha anterior al día actual.
   2. El sistema rechaza la fecha indicando que la edición debe programarse para una fecha futura.
-- **A3 · Cupo mayor a la capacidad:**
-  1. El organizador ingresa un cupo que excede la capacidad física del lugar.
-  2. El sistema muestra un mensaje indicando que el cupo no puede superar la capacidad máxima permitida.
+- **A3 · Capacidad o cupo inválidos:**
+  1. El organizador deja la capacidad o el cupo vacíos, en 0 o con texto.
+  2. El sistema muestra «Capacidad y cupo deben ser números mayores que 0» y no crea la edición.
 
 ## Reglas
 
 - Las ediciones se numeran de forma secuencial ascendente iniciando en 1.
 - La edición clonada siempre toma como base la edición más reciente de la serie.
 - La fecha del evento debe ser estrictamente posterior a la fecha actual.
-- El cupo de asistentes no puede exceder la capacidad del lugar.
+- Capacidad y cupo deben ser mayores que 0. El cupo puede superar la capacidad cuando se espera inasistencia (sobreinscripción; ver F-08, R1).
 - Toda edición nueva inicia en estado `borrador`.
 - Las tareas y mensajes heredados conservan su `dias_offset` original respecto a la nueva fecha del evento.
 
@@ -53,7 +53,7 @@ Permitir que el organizador cree la primera edición de una serie desde cero o g
 
 - **Cargando:** Se muestra un indicador de carga mientras se duplica la estructura de datos.
 - **Vacío:** No aplica (el formulario siempre se precarga con valores propuestos o campos vacíos listos para captura).
-- **Error:** Si la fecha o capacidad no cumplen las reglas, se señala el campo específico con el motivo de error.
+- **Error:** Si la fecha, la capacidad o el cupo no cumplen las reglas, se señala el campo específico con el motivo de error.
 
 ## Datos
 
@@ -67,9 +67,9 @@ Permitir que el organizador cree la primera edición de una serie desde cero o g
 
 ## Criterios de aceptación
 
-- **CA-1:** Dado un organizador en una serie con una edición previa celebrada el 15 de octubre, cuando pulsa "Nueva edición", el sistema precarga el formulario con los datos de lugar, hora y cupo de la edición previa y propone una fecha válida posterior a hoy.
-- **CA-2:** Dado que se clona una edición que tiene una tarea programada para 14 días antes del evento (offset -14), cuando se crea la nueva edición para el 20 de diciembre, la fecha de vencimiento de la tarea clonada se calcula automáticamente para el 6 de diciembre.
-- **CA-3:** Dado un organizador que ingresa una capacidad de 50 y un cupo de 60, cuando intenta guardar, entonces ve el mensaje "El cupo no puede ser mayor que la capacidad del lugar" y la edición no se crea.
+- **CA-1:** Dado un organizador en una serie con una edición previa celebrada el 15 de octubre, cuando pulsa "Nueva edición", entonces ve el formulario precargado con el lugar, la hora y el cupo de la edición previa y una fecha propuesta posterior a hoy.
+- **CA-2:** Dado que se clona una edición con una tarea a 14 días antes del evento (offset -14), cuando se crea la nueva edición para el 20 de diciembre, entonces la tarea clonada vence el 6 de diciembre.
+- **CA-3:** Dado un organizador que ingresa capacidad 20 y cupo 0, cuando intenta guardar, entonces ve el mensaje "Capacidad y cupo deben ser números mayores que 0" y la edición no se crea.
 
 ## Fuera de alcance
 
@@ -83,3 +83,4 @@ Permitir que el organizador cree la primera edición de una serie desde cero o g
 ## Historial
 
 - 0.1.0 · 2026-11-30 · Primera versión.
+- 0.2.0 · 2026-11-30 · Tras `sdd-critica`: estado `implementada` (ya estaba implementada desde la entrega 2); criterios reescritos con Dado / cuando / entonces; se quita la regla «cupo ≤ capacidad», que contradecía F-08 (R1).

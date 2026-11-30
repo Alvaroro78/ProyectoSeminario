@@ -1,9 +1,9 @@
 ---
 id: F-05
 titulo: Mensajes de comunicación con variables
-version: 0.1.0
+version: 0.2.0
 fecha: 2026-11-30
-estado: borrador
+estado: implementada
 autores: [Álvaro José Roa Álvarez]
 requisitos: [RF-07, RF-08]
 depende_de: [F-03]
@@ -58,9 +58,9 @@ Permitir que el organizador defina plantillas de mensajes (invitación, recordat
 
 ## Criterios de aceptación
 
-- **CA-1:** Dado un organizador que redacta un cuerpo de mensaje con el texto "Hola {nombre}: te esperamos en {evento} el día {fecha}", cuando visualiza la vista previa, el sistema muestra el texto con los datos reales de la edición y la palabra "invitado" en lugar de `{nombre}`.
-- **CA-2:** Dado un mensaje programado con `dias_offset` = -1 para un evento el 20 de diciembre, cuando el organizador consulta la lista, el sistema indica que la fecha prevista de envío es el 19 de diciembre.
-- **CA-3:** Dado un mensaje pendiente, cuando el organizador pulsa la acción de marcar como enviado, entonces el estado del mensaje cambia a "enviado".
+- **CA-1:** Dado un mensaje con el texto "Hola {nombre}: te esperamos en {evento} el día {fecha}", cuando el organizador abre la vista previa, entonces ve el texto con los datos reales de la edición y la palabra "invitado" en lugar de `{nombre}`.
+- **CA-2:** Dado un mensaje programado 1 día antes de un evento el 20 de diciembre, cuando el organizador consulta la lista, entonces ve como fecha prevista de envío el 19 de diciembre.
+- **CA-3:** Dado un mensaje pendiente, cuando el organizador pulsa "Marcar enviado", entonces el estado del mensaje cambia a "Enviado".
 
 ## Fuera de alcance
 
@@ -74,3 +74,4 @@ Permitir que el organizador defina plantillas de mensajes (invitación, recordat
 ## Historial
 
 - 0.1.0 · 2026-11-30 · Primera versión.
+- 0.2.0 · 2026-11-30 · Tras `sdd-critica`: estado `implementada` (ya estaba implementada desde la entrega 2); criterios reescritos con Dado / cuando / entonces.

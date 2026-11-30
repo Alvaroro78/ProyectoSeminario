@@ -1,9 +1,9 @@
 ---
 id: F-06
 titulo: Lista de tareas y fechas relativas
-version: 0.1.0
+version: 0.2.0
 fecha: 2026-11-30
-estado: borrador
+estado: implementada
 autores: [Álvaro José Roa Álvarez]
 requisitos: [RF-09]
 depende_de: [F-03]
@@ -63,9 +63,9 @@ Permitir que el organizador administre la lista de tareas preparatorias y operat
 
 ## Criterios de aceptación
 
-- **CA-1:** Dado un evento fijado para el 15 de noviembre y una tarea con `dias_offset` = -10, cuando el organizador consulta la tarea, el sistema muestra como fecha límite el 5 de noviembre y la etiqueta "D-10".
-- **CA-2:** Dado que hoy es 8 de noviembre y una tarea pendiente tenía fecha límite el 5 de noviembre, el sistema resalta la tarea con estado "Atrasada (3 días)".
-- **CA-3:** Dado un organizador que pulsa sobre una tarea pendiente, el sistema la marca como completada y guarda la fecha del día de hoy.
+- **CA-1:** Dado un evento el 15 de noviembre y una tarea a 10 días antes, cuando el organizador abre Tareas, entonces ve como fecha límite el 5 de noviembre y la etiqueta "D-10".
+- **CA-2:** Dado que hoy es 8 de noviembre y una tarea pendiente vencía el 5 de noviembre, cuando el organizador abre Tareas, entonces la ve resaltada con el estado "Atrasada 3 días".
+- **CA-3:** Dada una tarea pendiente, cuando el organizador la pulsa, entonces queda marcada como hecha con la fecha de hoy.
 
 ## Fuera de alcance
 
@@ -79,3 +79,4 @@ Permitir que el organizador administre la lista de tareas preparatorias y operat
 ## Historial
 
 - 0.1.0 · 2026-11-30 · Primera versión.
+- 0.2.0 · 2026-11-30 · Tras `sdd-critica`: estado `implementada` (ya estaba implementada desde la entrega 2); criterios reescritos con Dado / cuando / entonces.

@@ -1,9 +1,9 @@
 ---
 id: F-13
 titulo: Control de asistencia y búsqueda de participantes
-version: 0.1.0
+version: 0.2.0
 fecha: 2026-11-30
-estado: borrador
+estado: implementada
 autores: [Álvaro José Roa Álvarez]
 requisitos: [RF-22, RF-23]
 depende_de: [F-03, F-07, F-11]
@@ -64,9 +64,9 @@ Permitir que el organizador consulte la lista de todos los inscritos en una edic
 
 ## Criterios de aceptación
 
-- **CA-1:** Dado un organizador en la lista de asistencia, cuando ingresa "R4-005" en el buscador, el sistema filtra la vista mostrando únicamente al participante con ese código.
-- **CA-2:** Dado un participante en estado no asistió, cuando el organizador pulsa sobre su botón de asistencia, el participante queda marcado como "Asistió" y el contador de asistentes se incrementa en 1.
-- **CA-3:** Dado un participante marcado como "Asistió", cuando el organizador pulsa nuevamente sobre su botón de asistencia en una edición no cerrada, la asistencia se desmarca y el contador se decrementa en 1.
+- **CA-1:** Dado un organizador en Asistencia, cuando escribe "R4-005" en el buscador, entonces solo ve al participante con ese código.
+- **CA-2:** Dado un participante sin asistencia, cuando el organizador pulsa «Marcar asistencia», entonces el participante queda como "Asistió" y el contador sube en 1.
+- **CA-3:** Dado un participante marcado como "Asistió" en una edición no cerrada, cuando el organizador lo pulsa de nuevo, entonces se desmarca y el contador baja en 1.
 
 ## Fuera de alcance
 
@@ -80,3 +80,4 @@ Permitir que el organizador consulte la lista de todos los inscritos en una edic
 ## Historial
 
 - 0.1.0 · 2026-11-30 · Primera versión.
+- 0.2.0 · 2026-11-30 · Tras `sdd-critica`: estado `implementada` (ya estaba implementada desde la entrega 2); criterios reescritos con Dado / cuando / entonces.

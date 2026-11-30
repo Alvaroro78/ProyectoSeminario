@@ -1,9 +1,9 @@
 ---
 id: F-11
 titulo: Inscripción al evento y generación de código
-version: 0.1.0
+version: 0.2.0
 fecha: 2026-11-30
-estado: borrador
+estado: implementada
 autores: [Álvaro José Roa Álvarez]
 requisitos: [RF-20]
 depende_de: [F-04, F-10]
@@ -64,9 +64,9 @@ Permitir que un invitado con sesión iniciada se inscriba a un evento publicado 
 
 ## Criterios de aceptación
 
-- **CA-1:** Dado un invitado en el formulario de la edición 4 que cuenta previamente con 8 inscritos, cuando completa las preguntas obligatorias y confirma, el sistema le genera y muestra el código "R4-009".
-- **CA-2:** Dado un invitado que deja vacía una pregunta obligatoria de tipo número, cuando pulsa confirmar, el sistema le impide continuar y señala el campo requerido.
-- **CA-3:** Dado un usuario autenticado en la lista de eventos, cuando selecciona un evento, completa el formulario y confirma, llega a ver su código de inscripción en 3 pantallas o menos.
+- **CA-1:** Dada la edición 4 con 8 inscritos, cuando el invitado completa las preguntas obligatorias y confirma, entonces ve su código "R4-009".
+- **CA-2:** Dada una pregunta obligatoria de tipo número vacía, cuando el invitado pulsa confirmar, entonces no se crea la inscripción y ve qué campo falta.
+- **CA-3:** Dado un invitado con sesión en la lista de eventos, cuando elige un evento, completa el formulario y confirma, entonces ve su código en 3 pantallas o menos.
 
 ## Fuera de alcance
 
@@ -80,3 +80,4 @@ Permitir que un invitado con sesión iniciada se inscriba a un evento publicado 
 ## Historial
 
 - 0.1.0 · 2026-11-30 · Primera versión.
+- 0.2.0 · 2026-11-30 · Tras `sdd-critica`: estado `implementada` (ya estaba implementada desde la entrega 2); criterios reescritos con Dado / cuando / entonces.

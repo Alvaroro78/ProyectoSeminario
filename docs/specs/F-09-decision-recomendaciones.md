@@ -1,9 +1,9 @@
 ---
 id: F-09
 titulo: Decisión sobre recomendaciones (aceptar o descartar)
-version: 0.1.0
+version: 0.2.0
 fecha: 2026-11-30
-estado: borrador
+estado: implementada
 autores: [Álvaro José Roa Álvarez]
 requisitos: [RF-17]
 depende_de: [F-08]
@@ -57,9 +57,9 @@ Permitir que el organizador acepte o descarte individualmente cada una de las re
 
 ## Criterios de aceptación
 
-- **CA-1:** Dada la recomendación R1 sugiriendo cupo 28 en una edición con cupo 20, cuando el organizador pulsa "Aceptar", el cupo de la edición cambia a 28 y la tarjeta desaparece de las recomendaciones pendientes.
-- **CA-2:** Dada la recomendación R2 sobre la tarea "Publicar la invitación" sugiriendo adelantarla a D-13, cuando el organizador pulsa "Aceptar", la tarea queda fijada con offset -13 y su fecha límite se recalcula.
-- **CA-3:** Dada una recomendación que el organizador no desea aplicar, cuando pulsa "Descartar", la configuración de la edición se mantiene intacta y la recomendación no se vuelve a presentar.
+- **CA-1:** Dada la recomendación R1 con cupo sugerido 28 en una edición con cupo 20, cuando el organizador pulsa "Aceptar", entonces el cupo pasa a 28 y la tarjeta desaparece.
+- **CA-2:** Dada la recomendación R2 de adelantar "Publicar la invitación" a D-13, cuando el organizador pulsa "Aceptar", entonces la tarea queda en D-13 y su fecha límite se recalcula.
+- **CA-3:** Dada cualquier recomendación, cuando el organizador pulsa "Descartar", entonces la edición no cambia y esa recomendación no vuelve a aparecer.
 
 ## Fuera de alcance
 
@@ -73,3 +73,4 @@ Permitir que el organizador acepte o descarte individualmente cada una de las re
 ## Historial
 
 - 0.1.0 · 2026-11-30 · Primera versión.
+- 0.2.0 · 2026-11-30 · Tras `sdd-critica`: estado `implementada` (ya estaba implementada desde la entrega 2); criterios reescritos con Dado / cuando / entonces.

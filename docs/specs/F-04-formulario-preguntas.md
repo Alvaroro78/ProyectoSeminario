@@ -1,9 +1,9 @@
 ---
 id: F-04
 titulo: Formulario de inscripción y preguntas personalizadas
-version: 0.1.0
+version: 0.2.0
 fecha: 2026-11-30
-estado: borrador
+estado: implementada
 autores: [Álvaro José Roa Álvarez]
 requisitos: [RF-06]
 depende_de: [F-03]
@@ -77,3 +77,4 @@ Permitir que el organizador configure las preguntas que responderán los invitad
 ## Historial
 
 - 0.1.0 · 2026-11-30 · Primera versión.
+- 0.2.0 · 2026-11-30 · Tras `sdd-critica`: estado `implementada` (ya estaba implementada desde la entrega 2).

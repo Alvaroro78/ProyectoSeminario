@@ -1,15 +1,17 @@
 ---
 id: F-01
 titulo: Autenticación y roles de usuario
-version: 0.1.0
+version: 0.2.0
 fecha: 2026-11-30
-estado: borrador
+estado: implementada
 autores: [Álvaro José Roa Álvarez]
 requisitos: [RF-18]
 depende_de: []
 ---
 
 # F-01 · Autenticación y roles de usuario
+
+> Las cuentas simuladas de esta spec fueron reemplazadas por Supabase Auth en **F-14**. Los flujos y criterios siguen valiendo.
 
 ## Objetivo
 
@@ -77,3 +79,4 @@ Permitir que una persona cree una cuenta indicando su rol (organizador o invitad
 ## Historial
 
 - 0.1.0 · 2026-11-30 · Primera versión.
+- 0.2.0 · 2026-11-30 · Tras `sdd-critica`: estado `implementada` (ya estaba implementada desde la entrega 2); nota: reemplazada por F-14 en la parte técnica.

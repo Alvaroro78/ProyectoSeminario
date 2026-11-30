@@ -1,9 +1,9 @@
 ---
 id: F-08
 titulo: Recomendaciones automáticas por reglas fijas
-version: 0.1.0
+version: 0.2.0
 fecha: 2026-11-30
-estado: borrador
+estado: implementada
 autores: [Álvaro José Roa Álvarez]
 requisitos: [RF-12, RF-13, RF-14, RF-15, RF-16]
 depende_de: [F-03, F-04, F-06, F-07]
@@ -59,9 +59,9 @@ Calcular y presentar al organizador hasta cinco sugerencias de ajuste para una e
 
 ## Criterios de aceptación
 
-- **CA-1:** Dado un historial de 3 ediciones cerradas con 41 asistentes de 58 inscritos (tasa 71 %) y capacidad de 20, el sistema genera la recomendación R1 sugiriendo cupo de 28 con la evidencia "Asistieron 41 de 58 inscritos (71 %)".
-- **CA-2:** Dada una tarea "Publicar la invitación" con retrasos de 3, 2 y 4 días en las 3 ediciones anteriores (promedio 3 días) y offset actual de -10, el sistema sugiere en R2 adelantar la tarea a D-13.
-- **CA-3:** Dada una serie con una sola edición cerrada, cuando el organizador ingresa a recomendaciones, ve el mensaje "Se necesitan al menos 2 ediciones cerradas para generar recomendaciones".
+- **CA-1:** Dado un historial de 3 ediciones cerradas con 41 asistentes de 58 inscritos (71 %) y capacidad 20, cuando el organizador abre la edición siguiente, entonces ve la recomendación R1 «Abrir más cupos» con cupo 28 y la evidencia "asistieron 41 de 58 inscritos (71 %)".
+- **CA-2:** Dada la tarea "Publicar la invitación" con retrasos de 3, 2 y 4 días en las 3 ediciones anteriores y offset actual -10, cuando el organizador abre la edición, entonces ve la recomendación R2 de adelantarla a D-13.
+- **CA-3:** Dada una serie con una sola edición cerrada, cuando el organizador abre la edición siguiente, entonces ve "Se necesitan 2 ediciones cerradas para recomendar. Esta serie tiene 1." y ninguna recomendación.
 
 ## Fuera de alcance
 
@@ -75,3 +75,4 @@ Calcular y presentar al organizador hasta cinco sugerencias de ajuste para una e
 ## Historial
 
 - 0.1.0 · 2026-11-30 · Primera versión.
+- 0.2.0 · 2026-11-30 · Tras `sdd-critica`: estado `implementada` (ya estaba implementada desde la entrega 2); criterios reescritos con Dado / cuando / entonces.

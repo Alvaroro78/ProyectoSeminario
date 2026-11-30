@@ -1,9 +1,9 @@
 ---
 id: F-02
 titulo: Gestión de series de eventos
-version: 0.1.0
+version: 0.2.0
 fecha: 2026-11-30
-estado: borrador
+estado: implementada
 autores: [Álvaro José Roa Álvarez]
 requisitos: [RF-01]
 depende_de: [F-01]
@@ -69,3 +69,4 @@ Permitir que un organizador cree series para agrupar sus eventos recurrentes, co
 ## Historial
 
 - 0.1.0 · 2026-11-30 · Primera versión.
+- 0.2.0 · 2026-11-30 · Tras `sdd-critica`: estado `implementada` (ya estaba implementada desde la entrega 2).

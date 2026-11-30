@@ -1,9 +1,9 @@
 ---
 id: F-07
 titulo: Resumen, porcentaje reutilizado y ciclo de vida de la edición
-version: 0.1.0
+version: 0.2.0
 fecha: 2026-11-30
-estado: borrador
+estado: implementada
 autores: [Álvaro José Roa Álvarez]
 requisitos: [RF-10, RF-11]
 depende_de: [F-03, F-04, F-05, F-06]
@@ -65,9 +65,9 @@ Mostrar al organizador el resumen integral de la edición (inscritos, cupos, cap
 
 ## Criterios de aceptación
 
-- **CA-1:** Dado que una edición tiene 6 preguntas (5 heredadas), 3 mensajes (3 heredados) y 7 tareas (6 heredadas), totalizando 14 elementos heredados de 16, el sistema muestra exactamente "88 % de trabajo reutilizado".
-- **CA-2:** Dado un organizador en una edición en estado `borrador` con fecha futura, cuando pulsa "Publicar", el estado de la edición pasa inmediatamente a `publicada`.
-- **CA-3:** Dado un organizador en una edición en estado `publicada`, cuando confirma el cierre de la edición, el estado cambia a `cerrada` y se deshabilitan todas las acciones de edición o registro.
+- **CA-1:** Dada una edición con 6 preguntas (5 heredadas), 3 mensajes (3 heredados) y 7 tareas (6 heredadas), cuando el organizador abre la edición, entonces ve "88 % reutilizado" (14 de 16).
+- **CA-2:** Dada una edición en `borrador` con fecha futura, cuando el organizador pulsa "Publicar", entonces su estado pasa a `publicada`.
+- **CA-3:** Dada una edición `publicada`, cuando el organizador confirma el cierre, entonces su estado pasa a `cerrada` y ya no puede editarla ni registrar asistencia.
 
 ## Fuera de alcance
 
@@ -81,3 +81,4 @@ Mostrar al organizador el resumen integral de la edición (inscritos, cupos, cap
 ## Historial
 
 - 0.1.0 · 2026-11-30 · Primera versión.
+- 0.2.0 · 2026-11-30 · Tras `sdd-critica`: estado `implementada` (ya estaba implementada desde la entrega 2); criterios reescritos con Dado / cuando / entonces.

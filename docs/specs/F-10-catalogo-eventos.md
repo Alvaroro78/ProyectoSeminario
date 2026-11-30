@@ -1,9 +1,9 @@
 ---
 id: F-10
 titulo: Catálogo y detalle de eventos para invitados
-version: 0.1.0
+version: 0.2.0
 fecha: 2026-11-30
-estado: borrador
+estado: implementada
 autores: [Álvaro José Roa Álvarez]
 requisitos: [RF-19]
 depende_de: [F-01, F-07]
@@ -64,9 +64,9 @@ Permitir que un usuario con rol de invitado explore los eventos publicados de to
 
 ## Criterios de aceptación
 
-- **CA-1:** Dado un invitado en la pantalla de eventos, cuando existen dos eventos publicados para fechas futuras, el sistema los muestra indicando fecha, lugar y cantidad de cupos disponibles.
-- **CA-2:** Dado un evento con cupo de 12 personas y 12 inscritos confirmados, el sistema muestra la tarjeta del evento con el texto "0 cupos disponibles" y el botón de inscripción deshabilitado.
-- **CA-3:** Dado un evento en estado `borrador`, el sistema no lo muestra en ningún momento en la vista del invitado.
+- **CA-1:** Dados dos eventos publicados con fecha futura, cuando el invitado abre Eventos, entonces ve ambos con fecha, lugar y cupos libres.
+- **CA-2:** Dado un evento con cupo 12 y 12 inscritos, cuando el invitado abre Eventos, entonces la tarjeta muestra "Sin cupos" y no ofrece «Inscribirme».
+- **CA-3:** Dado un evento en `borrador`, cuando el invitado abre Eventos, entonces ese evento no aparece.
 
 ## Fuera de alcance
 
@@ -80,3 +80,4 @@ Permitir que un usuario con rol de invitado explore los eventos publicados de to
 ## Historial
 
 - 0.1.0 · 2026-11-30 · Primera versión.
+- 0.2.0 · 2026-11-30 · Tras `sdd-critica`: estado `implementada` (ya estaba implementada desde la entrega 2); criterios reescritos con Dado / cuando / entonces.

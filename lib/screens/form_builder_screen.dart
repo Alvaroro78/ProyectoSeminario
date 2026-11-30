@@ -1,16 +1,18 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:proyecto_seminario_alvaro/components/centered_body.dart';
-import 'package:proyecto_seminario_alvaro/components/page_header.dart';
-import 'package:proyecto_seminario_alvaro/components/profile_avatar.dart';
-import 'package:proyecto_seminario_alvaro/components/tag.dart';
 import 'package:proyecto_seminario_alvaro/components/empty_message.dart';
 import 'package:proyecto_seminario_alvaro/components/field_card.dart';
 import 'package:proyecto_seminario_alvaro/components/field_form.dart';
+import 'package:proyecto_seminario_alvaro/components/page_header.dart';
+import 'package:proyecto_seminario_alvaro/components/profile_avatar.dart';
+import 'package:proyecto_seminario_alvaro/components/tag.dart';
 import 'package:proyecto_seminario_alvaro/logic/registrations.dart';
 import 'package:proyecto_seminario_alvaro/logic/savings.dart';
 import 'package:proyecto_seminario_alvaro/models/edition.dart';
 import 'package:proyecto_seminario_alvaro/models/nav_args.dart';
 import 'package:proyecto_seminario_alvaro/models/registration_field.dart';
+import 'package:proyecto_seminario_alvaro/services/auth_service.dart';
+import 'package:proyecto_seminario_alvaro/services/repository.dart';
 import 'package:proyecto_seminario_alvaro/theme/app_theme.dart';
 
 /// Screen to add and remove the questions of an edition's registration form.
@@ -48,6 +50,7 @@ class _FormBuilderScreenState extends State<FormBuilderScreen> {
       );
       _error = null;
     });
+    _persist(_edition);
   }
 
   void _deleteField(RegistrationField field) {
@@ -68,6 +71,18 @@ class _FormBuilderScreenState extends State<FormBuilderScreen> {
       );
       _error = null;
     });
+    _persist(_edition);
+  }
+
+  Future<void> _persist(Edition edition) async {
+    try {
+      await Repository.saveEdition(edition);
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('No se guardó: ${friendlyError(e)}')),
+      );
+    }
   }
 
   @override

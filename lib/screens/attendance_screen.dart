@@ -1,13 +1,15 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:proyecto_seminario_alvaro/components/attendee_card.dart';
 import 'package:proyecto_seminario_alvaro/components/centered_body.dart';
+import 'package:proyecto_seminario_alvaro/components/empty_message.dart';
 import 'package:proyecto_seminario_alvaro/components/page_header.dart';
 import 'package:proyecto_seminario_alvaro/components/profile_avatar.dart';
-import 'package:proyecto_seminario_alvaro/components/empty_message.dart';
 import 'package:proyecto_seminario_alvaro/logic/registrations.dart';
 import 'package:proyecto_seminario_alvaro/models/edition.dart';
 import 'package:proyecto_seminario_alvaro/models/nav_args.dart';
 import 'package:proyecto_seminario_alvaro/models/registration.dart';
+import 'package:proyecto_seminario_alvaro/services/auth_service.dart';
+import 'package:proyecto_seminario_alvaro/services/repository.dart';
 import 'package:proyecto_seminario_alvaro/theme/app_theme.dart';
 
 /// Screen to find registered people by name or code and mark attendance.
@@ -45,6 +47,7 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
         ],
       );
     });
+    _persist(_edition);
   }
 
   Widget _counter(String text, Color dot) {
@@ -62,6 +65,17 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
         ],
       ),
     );
+  }
+
+  Future<void> _persist(Edition edition) async {
+    try {
+      await Repository.saveEdition(edition);
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('No se guardó: ${friendlyError(e)}')),
+      );
+    }
   }
 
   @override

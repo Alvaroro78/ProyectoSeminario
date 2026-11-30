@@ -20,6 +20,8 @@ import 'package:proyecto_seminario_alvaro/models/edition.dart';
 import 'package:proyecto_seminario_alvaro/models/event_series.dart';
 import 'package:proyecto_seminario_alvaro/models/nav_args.dart';
 import 'package:proyecto_seminario_alvaro/models/recommendation.dart';
+import 'package:proyecto_seminario_alvaro/services/auth_service.dart';
+import 'package:proyecto_seminario_alvaro/services/repository.dart';
 import 'package:proyecto_seminario_alvaro/theme/app_theme.dart';
 
 /// The screen managing an edition with recommendations, lifecycle, and section buttons.
@@ -61,6 +63,7 @@ class _EditionScreenState extends State<EditionScreen> {
       _edition = _edition.copyWith(status: 'published');
       _error = null;
     });
+    _persist(_edition);
   }
 
   void _close() {
@@ -68,6 +71,7 @@ class _EditionScreenState extends State<EditionScreen> {
       _edition = _edition.copyWith(status: 'closed');
       _error = null;
     });
+    _persist(_edition);
   }
 
   void _acceptRecommendation(Recommendation rec) {
@@ -88,12 +92,14 @@ class _EditionScreenState extends State<EditionScreen> {
     setState(() {
       _edition = acceptRecommendation(_edition, rec, DateTime.now());
     });
+    _persist(_edition);
   }
 
   void _discardRecommendation(Recommendation rec) {
     setState(() {
       _edition = discardRecommendation(_edition, rec, DateTime.now());
     });
+    _persist(_edition);
   }
 
   void _hideInvitation() {
@@ -114,6 +120,17 @@ class _EditionScreenState extends State<EditionScreen> {
       setState(() {
         _edition = updated;
       });
+    }
+  }
+
+  Future<void> _persist(Edition edition) async {
+    try {
+      await Repository.saveEdition(edition);
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('No se guardó: ${friendlyError(e)}')),
+      );
     }
   }
 

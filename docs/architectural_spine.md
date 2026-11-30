@@ -1,9 +1,9 @@
 ---
 documento: architectural_spine
 proyecto: ProyectoSeminarioAlvaro
-version: 0.1.0
+version: 0.2.0
 fecha: 2026-11-30
-estado: borrador
+estado: vigente
 basado_en: [prd 0.1.0, requisitos 0.1.0]
 ---
 
@@ -12,7 +12,7 @@ basado_en: [prd 0.1.0, requisitos 0.1.0]
 ## Resumen
 
 ProyectoSeminarioAlvaro es una app Flutter: el organizador la usa en el navegador del computador y el invitado en su celular Android, con el mismo código.
-En la entrega 2 (prototipo) trabaja con datos simulados en memoria; desde la entrega 3 guarda todo en Supabase (Auth y base de datos).
+En la entrega 2 (prototipo) trabaja con datos simulados en memoria; desde la entrega 3 guarda todo en Supabase (Auth, base de datos y Storage para la foto de perfil).
 Las recomendaciones no usan IA: son reglas fijas que la app calcula sobre el historial.
 
 ## Diagrama
@@ -28,20 +28,21 @@ flowchart LR
   data --> sdk["supabase_flutter (entrega 3)"]
   sdk --> auth["Auth (cuentas y rol)"]
   sdk --> db[("PostgREST (tablas del modelo)")]
+  sdk --> storage[("Storage (bucket fotos)")]
 ```
 
 ## Stack
 
 - Frontend: Flutter 3.x y Dart 3.x. Plataformas: web y Android.
 - Entrega 2: sin paquetes adicionales; los datos salen de `lib/data/mock_data.dart`.
-- Entrega 3: SDK `supabase_flutter`.
-- Backend: Supabase con Auth y base de datos (Postgres + PostgREST). Storage no se usa.
+- Entrega 3: SDK `supabase_flutter` e `image_picker` (elegir la foto).
+- Backend: Supabase con Auth, base de datos (Postgres + PostgREST) y Storage.
 
 ## Qué cubre cada servicio
 
-- **Auth**: registro, inicio y cierre de sesión. El rol (organizador o invitado) se guarda en la tabla `usuarios`.
+- **Auth**: registro, inicio y cierre de sesión. El trigger `al_crear_cuenta` crea la fila de `usuarios` con el rol (organizador o invitado).
 - **Base de datos**: las tablas de `docs/modelo.md`.
-- **Storage**: no se usa en esta versión.
+- **Storage**: bucket público `fotos`, un archivo por usuario en `<id>/perfil.<ext>`; la URL se guarda en `usuarios.foto_url`.
 
 ## Invariantes
 
@@ -92,8 +93,7 @@ flowchart LR
 
 ## Diferido
 
-- **Storage**: si se agrega una imagen por evento, va en un bucket y la tabla guarda solo la ruta.
-- **Seguridad por filas (RLS)**: sin ella, la app filtra por usuario (RNF-08) pero la base no lo impone. Decidir antes de usar datos reales.
+- **RLS fina**: hoy RLS está activa en todas las tablas con una sola política: cualquier usuario con sesión lee y escribe. Falta restringir por organizador (solo el dueño edita su serie) y por invitado (solo ve sus inscripciones). Decidir antes de usar datos reales.
 - **Edge Functions**: para enviar correos de verdad. Hoy los mensajes se copian.
 - **Realtime**: para que varios organizadores hagan check-in a la vez.
 - **QR con cámara** y **umbrales configurables** de las reglas.
@@ -101,3 +101,4 @@ flowchart LR
 ## Historial
 
 - 0.1.0 · 2026-11-30 · Primera versión extraída del PRD 0.1.0 y requisitos 0.1.0.
+- 0.2.0 · 2026-11-30 · Entrega 3: Storage pasa de diferido a usado (foto de perfil, F-12); trigger de usuarios; RLS básica activa y la fina queda diferida.

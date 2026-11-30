@@ -29,45 +29,9 @@ class ProfilePage extends StatelessWidget {
     return '${parts[0][0]}${parts[1][0]}'.toUpperCase();
   }
 
-  Widget _optionRow(BuildContext context, IconData icon, String title, String detail) {
-    final textTheme = Theme.of(context).textTheme;
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-      child: Row(
-        spacing: 12,
-        children: [
-          Container(
-            width: 40,
-            height: 40,
-            decoration: BoxDecoration(
-              color: AppColors.primarySoft,
-              borderRadius: BorderRadius.circular(10),
-            ),
-            child: Icon(icon, color: AppColors.primary),
-          ),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              spacing: 2,
-              children: [
-                Text(title, style: textTheme.titleSmall),
-                Text(
-                  detail,
-                  style: textTheme.bodySmall?.copyWith(color: AppColors.mutedText),
-                ),
-              ],
-            ),
-          ),
-          const Icon(Icons.chevron_right, color: AppColors.mutedText),
-        ],
-      ),
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
-    final organizer = user.role == 'organizer';
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -130,40 +94,6 @@ class ProfilePage extends StatelessWidget {
                 ),
               ],
             ),
-          ),
-        ),
-        const SizedBox(height: 16),
-        Text(
-          'OPCIONES Y CONFIGURACIÓN',
-          style: textTheme.labelSmall?.copyWith(color: AppColors.mutedText),
-        ),
-        const SizedBox(height: 8),
-        Card(
-          child: Column(
-            children: [
-              _optionRow(
-                context,
-                organizer ? Icons.view_agenda_outlined : Icons.workspace_premium_outlined,
-                organizer ? 'Mis series' : 'Mis certificados',
-                organizer
-                    ? 'Ciclos que organizas y sus ediciones'
-                    : 'Constancias de los eventos a los que asististe',
-              ),
-              const Divider(height: 1),
-              _optionRow(
-                context,
-                Icons.tune,
-                'Preferencias',
-                'Recordatorios y datos de contacto',
-              ),
-              const Divider(height: 1),
-              _optionRow(
-                context,
-                Icons.help_outline,
-                'Ayuda y soporte',
-                'Mesa de ayuda para eventos',
-              ),
-            ],
           ),
         ),
         const SizedBox(height: 16),

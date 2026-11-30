@@ -33,6 +33,7 @@ class StatusChip extends StatelessWidget {
   }
 
   @override
+  // Dibuja con los datos que recibió; no guarda nada propio.
   Widget build(BuildContext context) {
     final color = _color();
     return Container(

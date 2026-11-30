@@ -52,6 +52,7 @@ class _StartScreenState extends State<StartScreen> {
   }
 
   @override
+  // Dibuja con el estado actual; se vuelve a ejecutar en cada setState.
   Widget build(BuildContext context) {
     return Scaffold(
       body: Center(

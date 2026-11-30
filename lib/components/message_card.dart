@@ -51,6 +51,7 @@ class MessageCard extends StatelessWidget {
   }
 
   @override
+  // Dibuja con los datos que recibió; no guarda nada propio.
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
     final color = _statusColor();
@@ -89,6 +90,7 @@ class MessageCard extends StatelessWidget {
                 spacing: 8,
                 children: [
                   IconButton(
+                    // Aquí avisa a la Screen (llama la función que le pasaron).
                     onPressed: () => onDelete(),
                     tooltip: 'Quitar',
                     icon: const Icon(Icons.delete_outline, color: AppColors.mutedText),

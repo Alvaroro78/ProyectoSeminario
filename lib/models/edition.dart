@@ -7,20 +7,20 @@ import 'package:proyecto_seminario_alvaro/models/registration_field.dart';
 // Modelo inmutable (models/). Se cambia con copyWith, que devuelve una copia. mappers.dart lo arma desde su tabla.
 /// One occurrence of a recurring event series.
 class Edition {
-  final String id;
-  final String seriesId;
-  final String? sourceEditionId;
-  final int number;
-  final DateTime dateTime;
-  final String place;
-  final int capacity;
-  final int quota;
-  final String status;
-  final List<RegistrationField> fields;
-  final List<EventMessage> messages;
-  final List<EventTask> tasks;
-  final List<Registration> registrations;
-  final List<Decision> decisions;
+  final String id;  // id
+  final String seriesId;  // serie_id
+  final String? sourceEditionId;  // edicion_origen_id
+  final int number;  // numero
+  final DateTime dateTime;  // fecha_hora
+  final String place;  // lugar
+  final int capacity;  // capacidad
+  final int quota;  // cupo
+  final String status;  // estado (draft/published/closed ⇄ borrador/publicada/cerrada)
+  final List<RegistrationField> fields;  // filas de campos
+  final List<EventMessage> messages;  // filas de mensajes
+  final List<EventTask> tasks;  // filas de tareas
+  final List<Registration> registrations;  // filas de inscripciones
+  final List<Decision> decisions;  // filas de decisiones
 
   const Edition({
     required this.id,
@@ -39,6 +39,7 @@ class Edition {
     required this.decisions,
   });
 
+  // Devuelve una copia con solo lo que pases cambiado (el original no se toca).
   Edition copyWith({
     String? id,
     String? seriesId,

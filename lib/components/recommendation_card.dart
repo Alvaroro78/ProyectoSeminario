@@ -19,6 +19,7 @@ class RecommendationCard extends StatelessWidget {
   });
 
   @override
+  // Dibuja con los datos que recibió; no guarda nada propio.
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
     return Container(
@@ -100,6 +101,7 @@ class RecommendationCard extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.end,
             children: [
               TextButton(
+                // Aquí avisa a la Screen (llama la función que le pasaron).
                 onPressed: () => onDiscard(),
                 style: TextButton.styleFrom(
                   foregroundColor: AppColors.recommendationText,

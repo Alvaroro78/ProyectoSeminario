@@ -16,6 +16,7 @@ class Tag extends StatelessWidget {
   });
 
   @override
+  // Dibuja con los datos que recibió; no guarda nada propio.
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),

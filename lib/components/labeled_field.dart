@@ -16,6 +16,7 @@ class LabeledField extends StatelessWidget {
   });
 
   @override
+  // Dibuja con los datos que recibió; no guarda nada propio.
   Widget build(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,

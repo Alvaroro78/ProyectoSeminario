@@ -17,6 +17,7 @@ class InvitationBox extends StatelessWidget {
   });
 
   @override
+  // Dibuja con los datos que recibió; no guarda nada propio.
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
     return Container(
@@ -41,6 +42,7 @@ class InvitationBox extends StatelessWidget {
                 ),
               ),
               IconButton(
+                // Aquí avisa a la Screen (llama la función que le pasaron).
                 onPressed: () => onClose(),
                 icon: const Icon(Icons.close, size: 20),
               ),

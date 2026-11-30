@@ -34,6 +34,7 @@ class RegistrationCard extends StatelessWidget {
   }
 
   @override
+  // Dibuja con los datos que recibió; no guarda nada propio.
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
     final color = _statusColor();

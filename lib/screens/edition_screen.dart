@@ -155,6 +155,7 @@ class _EditionScreenState extends State<EditionScreen> {
   }
 
   @override
+  // Dibuja con el estado actual; se vuelve a ejecutar en cada setState.
   Widget build(BuildContext context) {
     if (!_initialized) {
       return const Scaffold(

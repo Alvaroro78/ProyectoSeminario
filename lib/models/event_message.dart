@@ -1,13 +1,13 @@
 // Modelo inmutable (models/). Se cambia con copyWith, que devuelve una copia. mappers.dart lo arma desde su tabla.
 /// A message template associated with an edition.
 class EventMessage {
-  final String id;
-  final String type;
-  final String subject;
-  final String body;
-  final int offsetDays;
-  final bool sent;
-  final bool inherited;
+  final String id;  // id
+  final String type;  // tipo
+  final String subject;  // asunto
+  final String body;  // cuerpo
+  final int offsetDays;  // dias_offset (días respecto al evento)
+  final bool sent;  // enviado
+  final bool inherited;  // heredado
 
   const EventMessage({
     required this.id,
@@ -19,6 +19,7 @@ class EventMessage {
     required this.inherited,
   });
 
+  // Devuelve una copia con solo lo que pases cambiado (el original no se toca).
   EventMessage copyWith({
     String? id,
     String? type,

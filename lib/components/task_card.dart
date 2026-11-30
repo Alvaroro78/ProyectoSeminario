@@ -28,6 +28,7 @@ class TaskCard extends StatelessWidget {
   });
 
   @override
+  // Dibuja con los datos que recibió; no guarda nada propio.
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
     final done = task.doneAt != null;
@@ -58,6 +59,7 @@ class TaskCard extends StatelessWidget {
     return Card(
       margin: const EdgeInsets.only(bottom: 8),
       child: InkWell(
+        // Aquí avisa a la Screen (llama la función que le pasaron).
         onTap: canEdit ? () => onToggleDone() : null,
         borderRadius: BorderRadius.circular(16),
         child: Padding(

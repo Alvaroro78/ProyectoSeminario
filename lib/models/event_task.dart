@@ -1,12 +1,12 @@
 // Modelo inmutable (models/). Se cambia con copyWith, que devuelve una copia. mappers.dart lo arma desde su tabla.
 /// A task associated with an edition.
 class EventTask {
-  final String id;
-  final String title;
-  final String owner;
-  final int offsetDays;
-  final DateTime? doneAt;
-  final bool inherited;
+  final String id;  // id
+  final String title;  // titulo
+  final String owner;  // responsable
+  final int offsetDays;  // dias_offset (días respecto al evento)
+  final DateTime? doneAt;  // completada_en
+  final bool inherited;  // heredado
 
   const EventTask({
     required this.id,
@@ -17,6 +17,7 @@ class EventTask {
     required this.inherited,
   });
 
+  // Devuelve una copia con solo lo que pases cambiado (el original no se toca).
   EventTask copyWith({
     String? id,
     String? title,

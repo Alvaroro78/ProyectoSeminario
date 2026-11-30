@@ -37,7 +37,9 @@ class App extends StatelessWidget {
       title: 'ProyectoSeminarioAlvaro',
       debugShowCheckedModeBanner: false,
       theme: buildTheme(),
+      // La app arranca en StartScreen.
       initialRoute: '/',
+      // Tabla de rutas: cada nombre construye su Screen. pushNamed('/x') busca aquí.
       routes: {
         '/': (context) => const StartScreen(),
         '/login': (context) => const LoginScreen(),

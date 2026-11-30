@@ -48,6 +48,7 @@ class ChoiceButtons extends StatelessWidget {
   }
 
   @override
+  // Dibuja con los datos que recibió; no guarda nada propio.
   Widget build(BuildContext context) {
     final rows = <Widget>[];
     for (var start = 0; start < labels.length; start += perRow) {

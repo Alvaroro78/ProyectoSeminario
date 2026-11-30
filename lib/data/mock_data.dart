@@ -7,6 +7,7 @@ import 'package:proyecto_seminario_alvaro/models/registration.dart';
 import 'package:proyecto_seminario_alvaro/models/registration_field.dart';
 
 // DATOS DE PRÁCTICA. Eran la fuente del prototipo (entrega 2). Desde la entrega 3 solo los usa seed.dart para el botón «Cargar datos de demostración»; ninguna pantalla los lee (F-15, CA-6).
+// Usuarios de práctica; seed.dart los usa solo para saber el correo de cada id.
 List<AppUser> buildMockUsers() {
   return [
     const AppUser(
@@ -186,6 +187,7 @@ DateTime _regDate(DateTime eventDate, int i) {
   );
 }
 
+// Ayudante: las preguntas de la serie de ejemplo.
 List<RegistrationField> _seriesAFields({required bool inherited}) {
   return [
     RegistrationField(
@@ -239,6 +241,7 @@ EventMessage _thanksMsg({required bool sent, required bool inherited, required S
       inherited: inherited,
     );
 
+// Ayudante: respuestas de ejemplo.
 Map<String, String> _answers(int i, {bool hasF6 = false}) {
   final m = <String, String>{};
   m['fA1'] = '300 555 01${i.toString().padLeft(2, '0')}';
@@ -250,6 +253,7 @@ Map<String, String> _answers(int i, {bool hasF6 = false}) {
   return m;
 }
 
+// Ayudante: arma una inscripción de práctica.
 Registration _reg(
   int personIndex,
   String userId,
@@ -274,6 +278,7 @@ Registration _reg(
   );
 }
 
+// Ayudante: arma una tarea de práctica.
 EventTask _task({
   required String id,
   required String title,
@@ -334,6 +339,7 @@ String _uName(String id) => _users[id]!.$1;
 String _uEmail(String id) => _users[id]!.$2;
 int _uIndex(String id) => int.parse(id.substring(1));
 
+// Series de práctica con 3 ediciones cerradas de historial, para que salgan recomendaciones.
 List<EventSeries> buildMockSeries(DateTime today) {
   final dateA1 = _date(today, -84);
   final dateA2 = _date(today, -56);

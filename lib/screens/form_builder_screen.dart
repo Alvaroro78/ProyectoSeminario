@@ -97,6 +97,7 @@ class _FormBuilderScreenState extends State<FormBuilderScreen> {
   }
 
   @override
+  // Dibuja con el estado actual; se vuelve a ejecutar en cada setState.
   Widget build(BuildContext context) {
     if (!_initialized) {
       return const Scaffold(

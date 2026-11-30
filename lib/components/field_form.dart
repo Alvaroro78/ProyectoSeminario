@@ -24,11 +24,13 @@ class FieldForm extends StatefulWidget {
 class _FieldFormState extends State<FieldForm> {
   static const _types = ['text', 'number', 'yesNo'];
 
+  // Guarda lo que se escribe en el campo; se libera en dispose.
   final _labelController = TextEditingController();
   int _typeIndex = 0;
   bool _isRequired = false;
   String? _error;
 
+  // Valida lo escrito; si falla, muestra _error y no avisa.
   void _submit() {
     final label = _labelController.text.trim();
     if (label.isEmpty) {
@@ -46,6 +48,7 @@ class _FieldFormState extends State<FieldForm> {
       });
       return;
     }
+    // Formulario válido: entrega el resultado a la Screen.
     widget.onAdd(RegistrationField(
       // generateId → logic/ids.dart: UUID v4 para Supabase.
       id: generateId(),
@@ -64,6 +67,7 @@ class _FieldFormState extends State<FieldForm> {
   }
 
   @override
+  // Dibuja el formulario con su estado (lo que se lleva escrito).
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
     return Card(
@@ -121,6 +125,7 @@ class _FieldFormState extends State<FieldForm> {
   }
 
   @override
+  // Libera los controllers cuando el formulario desaparece.
   void dispose() {
     _labelController.dispose();
     super.dispose();

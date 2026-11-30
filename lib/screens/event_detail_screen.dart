@@ -49,6 +49,7 @@ class EventDetailScreen extends StatelessWidget {
   }
 
   @override
+  // Dibuja con el estado actual; se vuelve a ejecutar en cada setState.
   Widget build(BuildContext context) {
     // Lee lo que mandó quien abrió esta pantalla (arguments del pushNamed).
     final args = ModalRoute.of(context)!.settings.arguments as EventArgs;

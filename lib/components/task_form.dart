@@ -16,11 +16,13 @@ class TaskForm extends StatefulWidget {
 }
 
 class _TaskFormState extends State<TaskForm> {
+  // Guarda lo que se escribe en el campo; se libera en dispose.
   final _titleController = TextEditingController();
   final _ownerController = TextEditingController();
   final _daysController = TextEditingController();
   String? _error;
 
+  // Valida lo escrito; si falla, muestra _error y no avisa.
   void _submit() {
     final title = _titleController.text.trim();
     if (title.isEmpty) {
@@ -38,6 +40,7 @@ class _TaskFormState extends State<TaskForm> {
       return;
     }
     final owner = _ownerController.text.trim();
+    // Formulario válido: entrega el resultado a la Screen.
     widget.onAdd(EventTask(
       // generateId → logic/ids.dart: UUID v4 para Supabase.
       id: generateId(),
@@ -55,6 +58,7 @@ class _TaskFormState extends State<TaskForm> {
   }
 
   @override
+  // Dibuja el formulario con su estado (lo que se lleva escrito).
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
     return Card(
@@ -114,6 +118,7 @@ class _TaskFormState extends State<TaskForm> {
   }
 
   @override
+  // Libera los controllers cuando el formulario desaparece.
   void dispose() {
     _titleController.dispose();
     _ownerController.dispose();

@@ -23,6 +23,7 @@ class MyRegistrationsPage extends StatelessWidget {
   });
 
   @override
+  // Dibuja con los datos que recibió; no guarda nada propio.
   Widget build(BuildContext context) {
     final now = DateTime.now();
     final todayDay = DateTime(now.year, now.month, now.day);

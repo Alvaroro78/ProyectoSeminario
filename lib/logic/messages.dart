@@ -3,6 +3,7 @@ import 'package:proyecto_seminario_alvaro/models/edition.dart';
 import 'package:proyecto_seminario_alvaro/models/event_message.dart';
 
 // Lógica pura de mensajes (F-05). La usa MessagesScreen.
+// invitation → Invitación, reminder → Recordatorio…
 String messageTypeLabel(String type) {
   switch (type) {
     case 'invitation':
@@ -16,11 +17,13 @@ String messageTypeLabel(String type) {
   }
 }
 
+// «D-1 · 19 dic»: offset + fecha real de envío.
 String messageSendText(EventMessage message, DateTime eventDate) {
   final send = dueDate(eventDate, message.offsetDays);
   return '${formatOffset(message.offsetDays)} · ${formatShortDate(send)}';
 }
 
+// Enviado / Pendiente.
 String messageStatusText(
   EventMessage message,
   DateTime eventDate,
@@ -34,10 +37,12 @@ String messageStatusText(
   return 'Por enviar';
 }
 
+// Cuántos mensajes están marcados como enviados.
 int sentCount(Edition edition) {
   return edition.messages.where((m) => m.sent).length;
 }
 
+// Ordena por dias_offset (los más tempranos primero).
 List<EventMessage> sortedMessages(List<EventMessage> messages) {
   return [...messages]..sort((a, b) => a.offsetDays.compareTo(b.offsetDays));
 }

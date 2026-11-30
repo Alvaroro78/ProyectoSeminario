@@ -116,6 +116,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
   }
 
   @override
+  // Dibuja con el estado actual; se vuelve a ejecutar en cada setState.
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
 

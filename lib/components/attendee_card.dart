@@ -19,6 +19,7 @@ class AttendeeCard extends StatelessWidget {
   });
 
   @override
+  // Dibuja con los datos que recibió; no guarda nada propio.
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
     return Card(
@@ -56,6 +57,7 @@ class AttendeeCard extends StatelessWidget {
             ),
             if (registration.attended)
               InkWell(
+                // Aquí avisa a la Screen (llama la función que le pasaron).
                 onTap: canEdit ? () => onToggleAttended() : null,
                 borderRadius: BorderRadius.circular(8),
                 child: Container(

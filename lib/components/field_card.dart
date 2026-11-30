@@ -32,6 +32,7 @@ class FieldCard extends StatelessWidget {
   }
 
   @override
+  // Dibuja con los datos que recibió; no guarda nada propio.
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
     return Card(
@@ -70,6 +71,7 @@ class FieldCard extends StatelessWidget {
             ),
             if (canEdit)
               IconButton(
+                // Aquí avisa a la Screen (llama la función que le pasaron).
                 onPressed: () => onDelete(),
                 icon: const Icon(Icons.delete_outline, color: AppColors.mutedText),
               ),

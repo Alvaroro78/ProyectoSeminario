@@ -32,6 +32,7 @@ class _RegistrationFormState extends State<RegistrationForm> {
     super.initState();
     for (final field in widget.fields) {
       if (field.type != 'yesNo') {
+        // Guarda lo que se escribe en el campo; se libera en dispose.
         _controllers[field.id] = TextEditingController();
       }
     }
@@ -48,6 +49,7 @@ class _RegistrationFormState extends State<RegistrationForm> {
     return answers;
   }
 
+  // Valida lo escrito; si falla, muestra _error y no avisa.
   void _submit() {
     final answers = _answers();
     // missingRequiredLabels → logic/registrations.dart: obligatorias sin responder.
@@ -69,6 +71,7 @@ class _RegistrationFormState extends State<RegistrationForm> {
     setState(() {
       _error = null;
     });
+    // Formulario válido: entrega el resultado a la Screen.
     widget.onSubmit(answers);
   }
 
@@ -111,6 +114,7 @@ class _RegistrationFormState extends State<RegistrationForm> {
   }
 
   @override
+  // Dibuja el formulario con su estado (lo que se lleva escrito).
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
     final fields = [...widget.fields]
@@ -148,6 +152,7 @@ class _RegistrationFormState extends State<RegistrationForm> {
   }
 
   @override
+  // Libera los controllers cuando el formulario desaparece.
   void dispose() {
     for (final controller in _controllers.values) {
       controller.dispose();

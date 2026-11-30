@@ -33,6 +33,7 @@ class ProfilePage extends StatelessWidget {
   }
 
   @override
+  // Dibuja con los datos que recibió; no guarda nada propio.
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
     return Column(
@@ -101,6 +102,7 @@ class ProfilePage extends StatelessWidget {
         ),
         const SizedBox(height: 16),
         FilledButton.icon(
+          // Aquí avisa a la Screen (llama la función que le pasaron).
           onPressed: () => onLogout(),
           icon: const Icon(Icons.logout),
           label: const Text('Cerrar sesión'),

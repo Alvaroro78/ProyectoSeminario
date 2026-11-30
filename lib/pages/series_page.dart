@@ -29,6 +29,7 @@ class SeriesPage extends StatelessWidget {
   });
 
   @override
+  // Dibuja con los datos que recibió; no guarda nada propio.
   Widget build(BuildContext context) {
     final firstName = userName.split(' ').first;
     final countText =
@@ -71,6 +72,7 @@ class SeriesPage extends StatelessWidget {
           for (final s in series)
             SeriesCard(
               series: s,
+              // Aquí avisa a la Screen (llama la función que le pasaron).
               onTap: () => onOpen(s),
             ),
         const SizedBox(height: 72),

@@ -19,12 +19,14 @@ class MessageForm extends StatefulWidget {
 class _MessageFormState extends State<MessageForm> {
   static const _types = ['invitation', 'reminder', 'thanks', 'other'];
 
+  // Guarda lo que se escribe en el campo; se libera en dispose.
   final _daysController = TextEditingController();
   final _subjectController = TextEditingController();
   final _bodyController = TextEditingController();
   int _typeIndex = 0;
   String? _error;
 
+  // Valida lo escrito; si falla, muestra _error y no avisa.
   void _submit() {
     final subject = _subjectController.text.trim();
     final body = _bodyController.text.trim();
@@ -42,6 +44,7 @@ class _MessageFormState extends State<MessageForm> {
       });
       return;
     }
+    // Formulario válido: entrega el resultado a la Screen.
     widget.onAdd(EventMessage(
       // generateId → logic/ids.dart: UUID v4 para Supabase.
       id: generateId(),
@@ -62,6 +65,7 @@ class _MessageFormState extends State<MessageForm> {
   }
 
   @override
+  // Dibuja el formulario con su estado (lo que se lleva escrito).
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
     return Card(
@@ -129,6 +133,7 @@ class _MessageFormState extends State<MessageForm> {
   }
 
   @override
+  // Libera los controllers cuando el formulario desaparece.
   void dispose() {
     _daysController.dispose();
     _subjectController.dispose();

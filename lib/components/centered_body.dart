@@ -8,6 +8,7 @@ class CenteredBody extends StatelessWidget {
   const CenteredBody({super.key, required this.child});
 
   @override
+  // Dibuja con los datos que recibió; no guarda nada propio.
   Widget build(BuildContext context) {
     return SafeArea(
       child: SingleChildScrollView(

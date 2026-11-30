@@ -49,6 +49,7 @@ class EventCard extends StatelessWidget {
   }
 
   @override
+  // Dibuja con los datos que recibió; no guarda nada propio.
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
     final spotsColor = _spotsColor();
@@ -101,6 +102,7 @@ class EventCard extends StatelessWidget {
             const SizedBox(height: 4),
             if (open)
               FilledButton.icon(
+                // Aquí avisa a la Screen (llama la función que le pasaron).
                 onPressed: () => onTap(),
                 icon: const Icon(Icons.assignment_turned_in_outlined),
                 label: const Text('Inscribirme'),

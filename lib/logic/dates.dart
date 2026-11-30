@@ -8,32 +8,38 @@ DateTime dueDate(DateTime eventDate, int offsetDays) {
   );
 }
 
+// Días entre dos fechas, sin contar horas.
 int daysBetween(DateTime a, DateTime b) {
   final dateA = DateTime(a.year, a.month, a.day);
   final dateB = DateTime(b.year, b.month, b.day);
   return dateB.difference(dateA).inDays;
 }
 
+// «15 nov 2026».
 String formatDate(DateTime d) {
   return '${d.day} ${_monthAbbr(d.month)} ${d.year}';
 }
 
+// «15 nov».
 String formatShortDate(DateTime d) {
   return '${d.day} ${_monthAbbr(d.month)}';
 }
 
+// «18:00».
 String formatTime(DateTime d) {
   final h = d.hour.toString().padLeft(2, '0');
   final m = d.minute.toString().padLeft(2, '0');
   return '$h:$m';
 }
 
+// -10 → «D-10», 2 → «D+2».
 String formatOffset(int days) {
   if (days == 0) return 'Día del evento';
   if (days < 0) return 'D$days';
   return 'D+$days';
 }
 
+// «2026-12-20» → fecha; null si el texto no sirve.
 DateTime? parseDate(String s) {
   try {
     final parts = s.split('-');
@@ -47,6 +53,7 @@ DateTime? parseDate(String s) {
   }
 }
 
+// «18:00» → hora; null si el texto no sirve.
 DateTime? parseTime(String s) {
   try {
     final parts = s.split(':');

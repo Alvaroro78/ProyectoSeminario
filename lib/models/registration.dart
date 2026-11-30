@@ -1,14 +1,14 @@
 // Modelo inmutable (models/). Se cambia con copyWith, que devuelve una copia. mappers.dart lo arma desde su tabla.
 /// A registration for an edition.
 class Registration {
-  final String id;
-  final String userId;
-  final String userName;
-  final String userEmail;
-  final String code;
-  final DateTime registeredAt;
-  final bool attended;
-  final Map<String, String> answers;
+  final String id;  // id
+  final String userId;  // usuario_id
+  final String userName;  // usuarios.nombre (join)
+  final String userEmail;  // usuarios.correo (join)
+  final String code;  // codigo
+  final DateTime registeredAt;  // inscrita_en
+  final bool attended;  // asistio
+  final Map<String, String> answers;  // filas de respuestas {campo_id: valor}
 
   const Registration({
     required this.id,
@@ -21,6 +21,7 @@ class Registration {
     required this.answers,
   });
 
+  // Devuelve una copia con solo lo que pases cambiado (el original no se toca).
   Registration copyWith({
     String? id,
     String? userId,

@@ -8,6 +8,7 @@ class EmptyMessage extends StatelessWidget {
   const EmptyMessage({super.key, required this.text});
 
   @override
+  // Dibuja con los datos que recibió; no guarda nada propio.
   Widget build(BuildContext context) {
     return Center(
       child: Padding(

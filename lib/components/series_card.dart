@@ -44,6 +44,7 @@ class SeriesCard extends StatelessWidget {
   }
 
   @override
+  // Dibuja con los datos que recibió; no guarda nada propio.
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
     final count = series.editions.length;
@@ -54,6 +55,7 @@ class SeriesCard extends StatelessWidget {
     return Card(
       margin: const EdgeInsets.only(bottom: 12),
       child: InkWell(
+        // Aquí avisa a la Screen (llama la función que le pasaron).
         onTap: () => onTap(),
         borderRadius: BorderRadius.circular(16),
         child: Padding(

@@ -10,6 +10,7 @@ class ProfileAvatar extends StatelessWidget {
   const ProfileAvatar({super.key, this.photoUrl});
 
   @override
+  // Dibuja con los datos que recibió; no guarda nada propio.
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.only(right: 16),

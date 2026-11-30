@@ -22,6 +22,7 @@ No hay IA dentro de la app, no se envían correos (los mensajes se copian), no h
 - `supabase/`: SQL de la base (esquema, trigger de usuarios, cuentas demo).
 - `lib/components/`, `lib/pages/`, `lib/screens/`.
 - `.agents/skills/`: skills del curso (SDD, base de datos, MER, Flutter).
+- `.agents/memory/`: `tech-stack.md` y `architecture.md`, restricciones estables. Léelas antes de cada tarea.
 
 ## Documentos
 
@@ -29,6 +30,7 @@ No hay IA dentro de la app, no se envían correos (los mensajes se copian), no h
 - `docs/prd.md`, `docs/requisitos.md`, `docs/architectural_spine.md`: qué y por qué.
 - `docs/specs/`: una spec por funcionalidad. Es el contrato: el código hace lo que dice la spec.
 - `docs/plans/`: el plan técnico de cada spec (decisiones y archivos que cambian).
+- `docs/clarify/`: preguntas de casos borde y su decisión, antes de los plans.
 - `docs/tasks/`: las tareas de cada plan, una por commit, marcadas cuando pasan `flutter analyze`.
 - `docs/modelo.md`: el modelo de datos. No inventes atributos.
 - `docs/pantallas.md`: rutas, quién guarda estado, componentes y colores. **Léelo antes de escribir código.**

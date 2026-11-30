@@ -11,10 +11,18 @@ import 'package:proyecto_seminario_alvaro/screens/new_series_screen.dart';
 import 'package:proyecto_seminario_alvaro/screens/organizer_main_screen.dart';
 import 'package:proyecto_seminario_alvaro/screens/register_screen.dart';
 import 'package:proyecto_seminario_alvaro/screens/series_screen.dart';
+import 'package:proyecto_seminario_alvaro/screens/start_screen.dart';
 import 'package:proyecto_seminario_alvaro/screens/tasks_screen.dart';
 import 'package:proyecto_seminario_alvaro/theme/app_theme.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
-void main() {
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  // Values come from env.json: flutter run --dart-define-from-file=env.json
+  await Supabase.initialize(
+    url: const String.fromEnvironment('SUPABASE_URL'),
+    anonKey: const String.fromEnvironment('SUPABASE_ANON_KEY'),
+  );
   runApp(const App());
 }
 
@@ -30,7 +38,8 @@ class App extends StatelessWidget {
       theme: buildTheme(),
       initialRoute: '/',
       routes: {
-        '/': (context) => const LoginScreen(),
+        '/': (context) => const StartScreen(),
+        '/login': (context) => const LoginScreen(),
         '/register': (context) => const RegisterScreen(),
         '/organizer': (context) => const OrganizerMainScreen(),
         '/series/new': (context) => const NewSeriesScreen(),

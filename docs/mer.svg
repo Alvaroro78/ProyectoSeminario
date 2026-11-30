@@ -1,0 +1,208 @@
+<svg id="merProyecto" viewBox="0 0 960 1056" role="img" xmlns="http://www.w3.org/2000/svg" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif">
+<title id="merProyecto-t">Diagrama entidad-relación de la app</title>
+<desc id="merProyecto-d">Nueve tablas: usuarios, series, ediciones, campos, mensajes, tareas, inscripciones, respuestas y decisiones, con relaciones uno a muchos.</desc>
+<style>
+#merProyecto .mono{font-family:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace;font-size:13px;fill:#161A26}
+#merProyecto .nt{font-size:14px;font-weight:700}
+#merProyecto .lk{fill:none;stroke:#556074;stroke-width:1.75}
+#merProyecto .card{stroke-width:1.5}
+#merProyecto .bd{font-size:10.5px;font-weight:700;fill:#fff;letter-spacing:.04em}
+#merProyecto .ca{font-size:13px;font-weight:700;fill:#556074}
+</style>
+<rect width="960" height="1056" rx="16" fill="#FBFBFD"/>
+<text x="32" y="44" font-size="20" font-weight="700" fill="#161A26">Modelo de datos · ProyectoSeminarioAlvaro</text>
+<text x="32" y="66" font-size="13" fill="#79809A">Cada caja es una tabla; cada línea, una relación uno a muchos.</text>
+
+<g><rect class="card" x="32" y="88" width="176" height="152" rx="10" fill="#EEF1FF" stroke="#A9B4F2"/>
+<path d="M32,120 H208" stroke="#A9B4F2" stroke-width="1.5"/>
+<text class="nt mono" x="120" y="109" text-anchor="middle" style="fill:#4453C9;font-size:14px">usuarios</text>
+<rect x="42" y="125" width="26" height="18" rx="9" fill="#4453C9"/><text class="bd" x="55" y="134" text-anchor="middle" dy="0.35em">PK</text>
+<text class="mono" x="78" y="134" dy="0.35em">id</text>
+<text class="mono" x="78" y="162" dy="0.35em">nombre</text>
+<text class="mono" x="78" y="190" dy="0.35em">correo</text>
+<text class="mono" x="78" y="218" dy="0.35em">rol</text>
+</g>
+
+<g><rect class="card" x="272" y="88" width="176" height="180" rx="10" fill="#E3F6F3" stroke="#86D3CA"/>
+<path d="M272,120 H448" stroke="#86D3CA" stroke-width="1.5"/>
+<text class="nt mono" x="360" y="109" text-anchor="middle" style="fill:#0F8478;font-size:14px">series</text>
+<rect x="282" y="125" width="26" height="18" rx="9" fill="#0F8478"/><text class="bd" x="295" y="134" text-anchor="middle" dy="0.35em">PK</text>
+<text class="mono" x="318" y="134" dy="0.35em">id</text>
+<rect x="282" y="153" width="26" height="18" rx="9" fill="#556074"/><text class="bd" x="295" y="162" text-anchor="middle" dy="0.35em">FK</text>
+<text class="mono" x="318" y="162" dy="0.35em">organizador_id</text>
+<text class="mono" x="318" y="190" dy="0.35em">nombre</text>
+<text class="mono" x="318" y="218" dy="0.35em">descripcion</text>
+<text class="mono" x="318" y="246" dy="0.35em">creada_en</text>
+</g>
+
+<g><rect class="card" x="512" y="88" width="176" height="264" rx="10" fill="#FFF3DC" stroke="#F0C572"/>
+<path d="M512,120 H688" stroke="#F0C572" stroke-width="1.5"/>
+<text class="nt mono" x="600" y="109" text-anchor="middle" style="fill:#A96C05;font-size:14px">mensajes</text>
+<rect x="522" y="125" width="26" height="18" rx="9" fill="#A96C05"/><text class="bd" x="535" y="134" text-anchor="middle" dy="0.35em">PK</text>
+<text class="mono" x="558" y="134" dy="0.35em">id</text>
+<rect x="522" y="153" width="26" height="18" rx="9" fill="#556074"/><text class="bd" x="535" y="162" text-anchor="middle" dy="0.35em">FK</text>
+<text class="mono" x="558" y="162" dy="0.35em">edicion_id</text>
+<text class="mono" x="558" y="190" dy="0.35em">tipo</text>
+<text class="mono" x="558" y="218" dy="0.35em">asunto</text>
+<text class="mono" x="558" y="246" dy="0.35em">cuerpo</text>
+<text class="mono" x="558" y="274" dy="0.35em">dias_offset</text>
+<text class="mono" x="558" y="302" dy="0.35em">enviado</text>
+<text class="mono" x="558" y="330" dy="0.35em">heredado</text>
+</g>
+
+<g><rect class="card" x="32" y="416" width="176" height="208" rx="10" fill="#F4EBFF" stroke="#C9A6EE"/>
+<path d="M32,448 H208" stroke="#C9A6EE" stroke-width="1.5"/>
+<text class="nt mono" x="120" y="437" text-anchor="middle" style="fill:#7439B8;font-size:14px">inscripciones</text>
+<rect x="42" y="453" width="26" height="18" rx="9" fill="#7439B8"/><text class="bd" x="55" y="462" text-anchor="middle" dy="0.35em">PK</text>
+<text class="mono" x="78" y="462" dy="0.35em">id</text>
+<rect x="42" y="481" width="26" height="18" rx="9" fill="#556074"/><text class="bd" x="55" y="490" text-anchor="middle" dy="0.35em">FK</text>
+<text class="mono" x="78" y="490" dy="0.35em">edicion_id</text>
+<rect x="42" y="509" width="26" height="18" rx="9" fill="#556074"/><text class="bd" x="55" y="518" text-anchor="middle" dy="0.35em">FK</text>
+<text class="mono" x="78" y="518" dy="0.35em">usuario_id</text>
+<text class="mono" x="78" y="546" dy="0.35em">codigo</text>
+<text class="mono" x="78" y="574" dy="0.35em">inscrita_en</text>
+<text class="mono" x="78" y="602" dy="0.35em">asistio</text>
+</g>
+
+<g><rect class="card" x="272" y="416" width="176" height="292" rx="10" fill="#EEF1FF" stroke="#A9B4F2"/>
+<path d="M272,448 H448" stroke="#A9B4F2" stroke-width="1.5"/>
+<text class="nt mono" x="360" y="437" text-anchor="middle" style="fill:#4453C9;font-size:14px">ediciones</text>
+<rect x="282" y="453" width="26" height="18" rx="9" fill="#4453C9"/><text class="bd" x="295" y="462" text-anchor="middle" dy="0.35em">PK</text>
+<text class="mono" x="318" y="462" dy="0.35em">id</text>
+<rect x="282" y="481" width="26" height="18" rx="9" fill="#556074"/><text class="bd" x="295" y="490" text-anchor="middle" dy="0.35em">FK</text>
+<text class="mono" x="318" y="490" dy="0.35em">serie_id</text>
+<rect x="282" y="509" width="26" height="18" rx="9" fill="#556074"/><text class="bd" x="295" y="518" text-anchor="middle" dy="0.35em">FK</text>
+<text class="mono" x="318" y="518" dy="0.35em">edicion_origen_id</text>
+<text class="mono" x="318" y="546" dy="0.35em">numero</text>
+<text class="mono" x="318" y="574" dy="0.35em">fecha_hora</text>
+<text class="mono" x="318" y="602" dy="0.35em">lugar</text>
+<text class="mono" x="318" y="630" dy="0.35em">capacidad</text>
+<text class="mono" x="318" y="658" dy="0.35em">cupo</text>
+<text class="mono" x="318" y="686" dy="0.35em">estado</text>
+</g>
+
+<g><rect class="card" x="512" y="416" width="176" height="236" rx="10" fill="#E3F6F3" stroke="#86D3CA"/>
+<path d="M512,448 H688" stroke="#86D3CA" stroke-width="1.5"/>
+<text class="nt mono" x="600" y="437" text-anchor="middle" style="fill:#0F8478;font-size:14px">tareas</text>
+<rect x="522" y="453" width="26" height="18" rx="9" fill="#0F8478"/><text class="bd" x="535" y="462" text-anchor="middle" dy="0.35em">PK</text>
+<text class="mono" x="558" y="462" dy="0.35em">id</text>
+<rect x="522" y="481" width="26" height="18" rx="9" fill="#556074"/><text class="bd" x="535" y="490" text-anchor="middle" dy="0.35em">FK</text>
+<text class="mono" x="558" y="490" dy="0.35em">edicion_id</text>
+<text class="mono" x="558" y="518" dy="0.35em">titulo</text>
+<text class="mono" x="558" y="546" dy="0.35em">responsable</text>
+<text class="mono" x="558" y="574" dy="0.35em">dias_offset</text>
+<text class="mono" x="558" y="602" dy="0.35em">completada_en</text>
+<text class="mono" x="558" y="630" dy="0.35em">heredada</text>
+</g>
+
+<g><rect class="card" x="32" y="772" width="176" height="152" rx="10" fill="#FFF3DC" stroke="#F0C572"/>
+<path d="M32,804 H208" stroke="#F0C572" stroke-width="1.5"/>
+<text class="nt mono" x="120" y="793" text-anchor="middle" style="fill:#A96C05;font-size:14px">respuestas</text>
+<rect x="42" y="809" width="26" height="18" rx="9" fill="#A96C05"/><text class="bd" x="55" y="818" text-anchor="middle" dy="0.35em">PK</text>
+<text class="mono" x="78" y="818" dy="0.35em">id</text>
+<rect x="42" y="837" width="26" height="18" rx="9" fill="#556074"/><text class="bd" x="55" y="846" text-anchor="middle" dy="0.35em">FK</text>
+<text class="mono" x="78" y="846" dy="0.35em">inscripcion_id</text>
+<rect x="42" y="865" width="26" height="18" rx="9" fill="#556074"/><text class="bd" x="55" y="874" text-anchor="middle" dy="0.35em">FK</text>
+<text class="mono" x="78" y="874" dy="0.35em">campo_id</text>
+<text class="mono" x="78" y="902" dy="0.35em">valor</text>
+</g>
+
+<g><rect class="card" x="272" y="772" width="176" height="236" rx="10" fill="#F4EBFF" stroke="#C9A6EE"/>
+<path d="M272,804 H448" stroke="#C9A6EE" stroke-width="1.5"/>
+<text class="nt mono" x="360" y="793" text-anchor="middle" style="fill:#7439B8;font-size:14px">campos</text>
+<rect x="282" y="809" width="26" height="18" rx="9" fill="#7439B8"/><text class="bd" x="295" y="818" text-anchor="middle" dy="0.35em">PK</text>
+<text class="mono" x="318" y="818" dy="0.35em">id</text>
+<rect x="282" y="837" width="26" height="18" rx="9" fill="#556074"/><text class="bd" x="295" y="846" text-anchor="middle" dy="0.35em">FK</text>
+<text class="mono" x="318" y="846" dy="0.35em">edicion_id</text>
+<text class="mono" x="318" y="874" dy="0.35em">etiqueta</text>
+<text class="mono" x="318" y="902" dy="0.35em">tipo</text>
+<text class="mono" x="318" y="930" dy="0.35em">obligatorio</text>
+<text class="mono" x="318" y="958" dy="0.35em">orden</text>
+<text class="mono" x="318" y="986" dy="0.35em">heredado</text>
+</g>
+
+<g><rect class="card" x="512" y="772" width="176" height="208" rx="10" fill="#EEF1FF" stroke="#A9B4F2"/>
+<path d="M512,804 H688" stroke="#A9B4F2" stroke-width="1.5"/>
+<text class="nt mono" x="600" y="793" text-anchor="middle" style="fill:#4453C9;font-size:14px">decisiones</text>
+<rect x="522" y="809" width="26" height="18" rx="9" fill="#4453C9"/><text class="bd" x="535" y="818" text-anchor="middle" dy="0.35em">PK</text>
+<text class="mono" x="558" y="818" dy="0.35em">id</text>
+<rect x="522" y="837" width="26" height="18" rx="9" fill="#556074"/><text class="bd" x="535" y="846" text-anchor="middle" dy="0.35em">FK</text>
+<text class="mono" x="558" y="846" dy="0.35em">edicion_id</text>
+<text class="mono" x="558" y="874" dy="0.35em">regla</text>
+<text class="mono" x="558" y="902" dy="0.35em">referencia</text>
+<text class="mono" x="558" y="930" dy="0.35em">aceptada</text>
+<text class="mono" x="558" y="958" dy="0.35em">decidida_en</text>
+</g>
+
+<!-- usuarios (1) -> series (N) -->
+<path class="lk" d="M208,164 H272"/>
+<path class="lk" d="M222,155 V173"/>
+<path class="lk" d="M248,164 L272,153 M248,164 L272,164 M248,164 L272,175"/>
+<text class="ca" x="220" y="146" text-anchor="middle">1</text>
+<text class="ca" x="260" y="146" text-anchor="middle">N</text>
+
+<!-- usuarios (1) -> inscripciones (N) -->
+<path class="lk" d="M120,240 V416"/>
+<path class="lk" d="M111,254 H129"/>
+<path class="lk" d="M120,392 L109,416 M120,392 L120,416 M120,392 L131,416"/>
+<text class="ca" x="138" y="259" text-anchor="middle">1</text>
+<text class="ca" x="138" y="410" text-anchor="middle">N</text>
+
+<!-- series (1) -> ediciones (N) -->
+<path class="lk" d="M360,268 V416"/>
+<path class="lk" d="M351,282 H369"/>
+<path class="lk" d="M360,392 L349,416 M360,392 L360,416 M360,392 L371,416"/>
+<text class="ca" x="378" y="287" text-anchor="middle">1</text>
+<text class="ca" x="378" y="410" text-anchor="middle">N</text>
+
+<!-- ediciones (1) -> inscripciones (N) -->
+<path class="lk" d="M208,492 H272"/>
+<path class="lk" d="M258,483 V501"/>
+<path class="lk" d="M232,492 L208,481 M232,492 L208,492 M232,492 L208,503"/>
+<text class="ca" x="220" y="474" text-anchor="middle">N</text>
+<text class="ca" x="260" y="474" text-anchor="middle">1</text>
+
+<!-- inscripciones (1) -> respuestas (N) -->
+<path class="lk" d="M120,624 V772"/>
+<path class="lk" d="M111,638 H129"/>
+<path class="lk" d="M120,748 L109,772 M120,748 L120,772 M120,748 L131,772"/>
+<text class="ca" x="138" y="643" text-anchor="middle">1</text>
+<text class="ca" x="138" y="766" text-anchor="middle">N</text>
+
+<!-- campos (1) -> respuestas (N) -->
+<path class="lk" d="M208,848 H272"/>
+<path class="lk" d="M258,839 V857"/>
+<path class="lk" d="M232,848 L208,837 M232,848 L208,848 M232,848 L208,859"/>
+<text class="ca" x="220" y="830" text-anchor="middle">N</text>
+<text class="ca" x="260" y="830" text-anchor="middle">1</text>
+
+<!-- ediciones (1) -> campos (N) -->
+<path class="lk" d="M360,708 V772"/>
+<path class="lk" d="M351,722 H369"/>
+<path class="lk" d="M360,748 L349,772 M360,748 L360,772 M360,748 L371,772"/>
+<text class="ca" x="378" y="727" text-anchor="middle">1</text>
+<text class="ca" x="378" y="766" text-anchor="middle">N</text>
+
+<!-- ediciones (1) -> tareas (N) -->
+<path class="lk" d="M448,492 H512"/>
+<path class="lk" d="M462,483 V501"/>
+<path class="lk" d="M488,492 L512,481 M488,492 L512,492 M488,492 L512,503"/>
+<text class="ca" x="460" y="474" text-anchor="middle">1</text>
+<text class="ca" x="500" y="474" text-anchor="middle">N</text>
+
+<!-- ediciones (1) -> mensajes (N) -->
+<path class="lk" d="M448,450 H470 V164 H512"/>
+<path class="lk" d="M462,441 V459"/>
+<path class="lk" d="M488,164 L512,153 M488,164 L512,164 M488,164 L512,175"/>
+<text class="ca" x="460" y="435" text-anchor="middle">1</text>
+<text class="ca" x="500" y="146" text-anchor="middle">N</text>
+
+<!-- ediciones (1) -> decisiones (N) -->
+<path class="lk" d="M448,534 H470 V848 H512"/>
+<path class="lk" d="M462,525 V543"/>
+<path class="lk" d="M488,848 L512,837 M488,848 L512,848 M488,848 L512,859"/>
+<text class="ca" x="460" y="519" text-anchor="middle">1</text>
+<text class="ca" x="500" y="830" text-anchor="middle">N</text>
+
+<text x="32" y="1040" font-size="12.5" fill="#79809A">Relaciones 1 a N: organizador→series, series→ediciones y edición con sus participantes y tareas.</text>
+</svg>

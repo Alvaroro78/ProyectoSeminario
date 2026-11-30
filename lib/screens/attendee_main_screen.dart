@@ -1,7 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:proyecto_seminario_alvaro/components/centered_body.dart';
+import 'package:proyecto_seminario_alvaro/components/load_error.dart';
 import 'package:proyecto_seminario_alvaro/components/profile_avatar.dart';
-import 'package:proyecto_seminario_alvaro/data/mock_data.dart';
+import 'package:proyecto_seminario_alvaro/logic/ids.dart';
 import 'package:proyecto_seminario_alvaro/logic/registrations.dart';
 import 'package:proyecto_seminario_alvaro/models/app_user.dart';
 import 'package:proyecto_seminario_alvaro/models/edition.dart';
@@ -11,6 +12,8 @@ import 'package:proyecto_seminario_alvaro/models/registration.dart';
 import 'package:proyecto_seminario_alvaro/pages/events_page.dart';
 import 'package:proyecto_seminario_alvaro/pages/my_registrations_page.dart';
 import 'package:proyecto_seminario_alvaro/pages/profile_page.dart';
+import 'package:proyecto_seminario_alvaro/services/auth_service.dart';
+import 'package:proyecto_seminario_alvaro/services/repository.dart';
 
 /// The main dashboard for attendees, containing events, registrations and profile tabs.
 class AttendeeMainScreen extends StatefulWidget {
@@ -22,8 +25,10 @@ class AttendeeMainScreen extends StatefulWidget {
 
 class _AttendeeMainScreenState extends State<AttendeeMainScreen> {
   late AppUser _user;
-  late List<EventSeries> _series;
+  List<EventSeries> _series = [];
   bool _initialized = false;
+  bool _loading = true;
+  String? _loadError;
   int _index = 0;
 
   @override
@@ -31,13 +36,36 @@ class _AttendeeMainScreenState extends State<AttendeeMainScreen> {
     super.didChangeDependencies();
     if (!_initialized) {
       _user = ModalRoute.of(context)!.settings.arguments as AppUser;
-      _series = buildMockSeries(DateTime.now());
       _initialized = true;
+      _load();
     }
   }
 
-  void _logout() {
-    Navigator.pushNamedAndRemoveUntil(context, '/', (route) => false);
+  Future<void> _load() async {
+    setState(() {
+      _loading = true;
+      _loadError = null;
+    });
+    try {
+      final series = await Repository.loadSeries();
+      if (!mounted) return;
+      setState(() {
+        _series = series;
+        _loading = false;
+      });
+    } catch (e) {
+      if (!mounted) return;
+      setState(() {
+        _loading = false;
+        _loadError = friendlyError(e);
+      });
+    }
+  }
+
+  Future<void> _logout() async {
+    await AuthService.signOut();
+    if (!mounted) return;
+    Navigator.pushNamedAndRemoveUntil(context, '/login', (route) => false);
   }
 
   Future<void> _openEvent(EventSeries series, Edition edition) async {
@@ -52,7 +80,7 @@ class _AttendeeMainScreenState extends State<AttendeeMainScreen> {
     }
   }
 
-  void _register(
+  Future<void> _register(
     String seriesId,
     String editionId,
     Map<String, String> answers,
@@ -66,7 +94,7 @@ class _AttendeeMainScreenState extends State<AttendeeMainScreen> {
     if (isRegistered(edition, _user.id) || freeSpots(edition) <= 0) return;
 
     final registration = Registration(
-      id: 'r-${DateTime.now().microsecondsSinceEpoch}',
+      id: generateId(),
       userId: _user.id,
       userName: _user.name,
       userEmail: _user.email,
@@ -87,6 +115,16 @@ class _AttendeeMainScreenState extends State<AttendeeMainScreen> {
       _series = updatedSeries;
       _index = 1;
     });
+
+    try {
+      await Repository.insertRegistrations(editionId, [registration]);
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('No se guardó la inscripción: ${friendlyError(e)}')),
+      );
+      _load();
+    }
   }
 
   String get _title {
@@ -115,7 +153,14 @@ class _AttendeeMainScreenState extends State<AttendeeMainScreen> {
         actions: const [ProfileAvatar()],
       ),
       body: CenteredBody(
-        child: IndexedStack(
+        child: _index < 2 && _loading
+            ? const Padding(
+                padding: EdgeInsets.only(top: 64),
+                child: Center(child: CircularProgressIndicator()),
+              )
+            : _index < 2 && _loadError != null
+                ? LoadError(message: _loadError!, onRetry: _load)
+                : IndexedStack(
           index: _index,
           children: [
             EventsPage(

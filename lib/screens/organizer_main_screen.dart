@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:proyecto_seminario_alvaro/components/centered_body.dart';
 import 'package:proyecto_seminario_alvaro/components/load_error.dart';
 import 'package:proyecto_seminario_alvaro/components/profile_avatar.dart';
+import 'package:proyecto_seminario_alvaro/data/seed.dart';
 import 'package:proyecto_seminario_alvaro/models/app_user.dart';
 import 'package:proyecto_seminario_alvaro/models/event_series.dart';
 import 'package:proyecto_seminario_alvaro/pages/profile_page.dart';
@@ -23,6 +24,8 @@ class _OrganizerMainScreenState extends State<OrganizerMainScreen> {
   bool _initialized = false;
   bool _loading = true;
   String? _loadError;
+  bool _canSeed = false;
+  bool _seeding = false;
   int _index = 0;
 
   @override
@@ -42,9 +45,11 @@ class _OrganizerMainScreenState extends State<OrganizerMainScreen> {
     });
     try {
       final series = await Repository.loadSeries(organizerId: _user.id);
+      final canSeed = series.isEmpty && await Repository.isEmpty();
       if (!mounted) return;
       setState(() {
         _series = series;
+        _canSeed = canSeed;
         _loading = false;
       });
     } catch (e) {
@@ -60,6 +65,22 @@ class _OrganizerMainScreenState extends State<OrganizerMainScreen> {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(content: Text(friendlyError(e))),
     );
+  }
+
+  Future<void> _seed() async {
+    setState(() {
+      _seeding = true;
+    });
+    try {
+      await seedDemoData();
+    } catch (e) {
+      if (mounted) _showError(e);
+    }
+    if (!mounted) return;
+    setState(() {
+      _seeding = false;
+    });
+    _load();
   }
 
   Future<void> _logout() async {
@@ -122,6 +143,8 @@ class _OrganizerMainScreenState extends State<OrganizerMainScreen> {
       userName: _user.name,
       series: _series,
       onOpen: _openSeries,
+      onSeed: _canSeed ? _seed : null,
+      seeding: _seeding,
     );
   }
 

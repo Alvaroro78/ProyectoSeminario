@@ -12,11 +12,17 @@ class SeriesPage extends StatelessWidget {
   final List<EventSeries> series;
   final Function(EventSeries) onOpen;
 
+  /// When not null, the database is empty and the demo data can be loaded.
+  final Function()? onSeed;
+  final bool seeding;
+
   const SeriesPage({
     super.key,
     required this.userName,
     required this.series,
     required this.onOpen,
+    this.onSeed,
+    this.seeding = false,
   });
 
   @override
@@ -39,10 +45,25 @@ class SeriesPage extends StatelessWidget {
           text:
               'Cada nueva edición copia formulario, mensajes y tareas de la anterior. Ábrela para ver qué ajustar.',
         ),
-        if (series.isEmpty)
+        if (series.isEmpty) ...[
           const EmptyMessage(
             text: 'Todavía no tienes series. Crea la primera.',
-          )
+          ),
+          if (onSeed != null)
+            OutlinedButton.icon(
+              onPressed: seeding ? null : () => onSeed!(),
+              icon: seeding
+                  ? const SizedBox(
+                      width: 18,
+                      height: 18,
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    )
+                  : const Icon(Icons.dataset_outlined),
+              label: Text(
+                seeding ? 'Cargando datos…' : 'Cargar datos de demostración',
+              ),
+            ),
+        ]
         else
           for (final s in series)
             SeriesCard(

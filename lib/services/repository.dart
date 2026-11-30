@@ -25,6 +25,12 @@ abstract final class Repository {
     return rows.isEmpty;
   }
 
+  /// Map from email to user id, used to link the demo data to real accounts.
+  static Future<Map<String, String>> userIdsByEmail() async {
+    final rows = await _db.from('usuarios').select('id, correo');
+    return {for (final r in rows) r['correo'] as String: r['id'] as String};
+  }
+
   static Future<void> insertSeries(EventSeries series) async {
     await _db.from('series').insert(seriesToRow(series));
     for (final edition in series.editions) {

@@ -4,8 +4,17 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 /// Turns any Supabase or network error into a message for the user.
 String friendlyError(Object error) {
+  const offline = 'No se pudo conectar. Revisa tu internet e intenta de nuevo.';
   if (error is AuthException) {
     final msg = error.message.toLowerCase();
+    // Sin internet, el SDK de Auth también lanza una AuthException
+    // (AuthRetryableFetchException) con el error de red como mensaje.
+    if (msg.contains('fetch') ||
+        msg.contains('socket') ||
+        msg.contains('network') ||
+        msg.contains('clientexception')) {
+      return offline;
+    }
     if (msg.contains('invalid login')) return 'Correo o contraseña incorrectos';
     if (msg.contains('already')) return 'Ese correo ya tiene una cuenta';
     if (msg.contains('password')) {
@@ -15,7 +24,7 @@ String friendlyError(Object error) {
   }
   if (error is PostgrestException) return 'Error de la base de datos: ${error.message}';
   if (error is StorageException) return 'Error al guardar el archivo: ${error.message}';
-  return 'No se pudo conectar. Revisa tu internet e intenta de nuevo.';
+  return offline;
 }
 
 /// Sign up, sign in and sign out with Supabase Auth (spec F-14).

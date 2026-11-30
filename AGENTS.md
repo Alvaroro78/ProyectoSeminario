@@ -8,7 +8,7 @@ No hay IA dentro de la app, no se envían correos (los mensajes se copian), no h
 
 ## Cómo se ejecuta y se revisa
 
-- Ejecutar: `flutter run -d chrome`.
+- Ejecutar: `flutter run -d chrome --dart-define-from-file=env.json` (copia `env.example.json` a `env.json` y pon la URL y la anon key de Supabase; `env.json` nunca se sube).
 - Revisar: `flutter analyze`. No debe quedar ningún aviso en `lib/` ni en `test/`.
 - Probar la lógica: `flutter test`.
 
@@ -17,6 +17,9 @@ No hay IA dentro de la app, no se envían correos (los mensajes se copian), no h
 - `lib/main.dart`: la app (`App`), el tema y la tabla de rutas.
 - `lib/models/`: modelos inmutables con `copyWith`.
 - `lib/logic/`: reglas en funciones puras.
+- `lib/services/`: todo acceso a Supabase (`auth_service`, `repository`, `storage_service`, `mappers`). Ningún widget llama a `Supabase.instance` directamente.
+- `lib/data/`: `mock_data.dart` y `seed.dart`, solo para cargar datos de demostración.
+- `supabase/`: SQL de la base (esquema, trigger de usuarios, cuentas demo).
 - `lib/components/`, `lib/pages/`, `lib/screens/`.
 - `.agents/skills/`: skills del curso (SDD, base de datos, MER, Flutter).
 
@@ -24,7 +27,9 @@ No hay IA dentro de la app, no se envían correos (los mensajes se copian), no h
 
 - `docs/contexto.md`: el contexto de 150 palabras (entrega 1).
 - `docs/prd.md`, `docs/requisitos.md`, `docs/architectural_spine.md`: qué y por qué.
-- `docs/specs/`: una spec por funcionalidad (cuando existan). Es el contrato: el código hace lo que dice la spec.
+- `docs/specs/`: una spec por funcionalidad. Es el contrato: el código hace lo que dice la spec.
+- `docs/plans/`: el plan técnico de cada spec (decisiones y archivos que cambian).
+- `docs/tasks/`: las tareas de cada plan, una por commit, marcadas cuando pasan `flutter analyze`.
 - `docs/modelo.md`: el modelo de datos. No inventes atributos.
 - `docs/pantallas.md`: rutas, quién guarda estado, componentes y colores. **Léelo antes de escribir código.**
 - `docs/datos_simulados.md`: datos de ejemplo y resultados esperados de la lógica.
@@ -45,7 +50,9 @@ No hay IA dentro de la app, no se envían correos (los mensajes se copian), no h
 
 ## Reglas para el agente
 
-- No agregues paquetes a `pubspec.yaml` sin preguntar.
+- Paquetes permitidos: `material_ui`, `supabase_flutter`, `image_picker`. No agregues otros sin preguntar.
+- Nunca escribas claves en el código ni en el repo: URL y anon key solo en `env.json`. La service_role key no se usa en la app.
+- Trabaja tarea por tarea de `docs/tasks/`: lee la spec y el plan que la tarea cita antes de escribir código.
 - No cambies `docs/` salvo que te lo pidan. Si una spec no cuadra con el código, avisa: no la corrijas por tu cuenta.
 - No toques archivos fuera de `lib/`, `test/` y `docs/` sin avisar.
 - Si algo de lo pedido rompe una convención, no lo hagas: di cuál y propón cómo hacerlo dentro de las reglas.

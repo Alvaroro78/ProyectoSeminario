@@ -72,7 +72,6 @@ class _FieldFormState extends State<FieldForm> {
               controller: _labelController,
               decoration: const InputDecoration(
                 labelText: 'Pregunta',
-                border: OutlineInputBorder(),
               ),
             ),
             ChoiceButtons(

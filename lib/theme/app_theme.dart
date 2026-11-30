@@ -4,7 +4,7 @@ import 'package:material_ui/material_ui.dart';
 abstract final class AppColors {
   static const Color primary = Color(0xFF2B3AB0);
   static const Color primaryDark = Color(0xFF1E2884);
-  static const Color background = Color(0xFFF4F5F9);
+  static const Color background = Color(0xFFF7F7FC);
   static const Color surface = Color(0xFFFFFFFF);
   static const Color border = Color(0xFFE6E8F0);
   static const Color text = Color(0xFF141826);
@@ -17,6 +17,7 @@ abstract final class AppColors {
   static const Color recommendationTitle = Color(0xFF8A5A00);
   static const Color late = Color(0xFFD32F2F);
   static const Color primarySoft = Color(0xFFEDEFFC);
+  static const Color fieldFill = Color(0xFFF0F1FB);
   static const Color recommendationText = Color(0xFF7A5512);
 }
 
@@ -42,11 +43,11 @@ ThemeData buildTheme() {
     ),
     filledButtonTheme: FilledButtonThemeData(
       style: FilledButton.styleFrom(
-        minimumSize: const Size(0, 44),
+        minimumSize: const Size(0, 52),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(12),
         ),
-        textStyle: const TextStyle(fontWeight: FontWeight.w600),
+        textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
       ),
     ),
     outlinedButtonTheme: OutlinedButtonThemeData(
@@ -56,6 +57,28 @@ ThemeData buildTheme() {
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(12),
         ),
+      ),
+    ),
+    inputDecorationTheme: InputDecorationTheme(
+      filled: true,
+      fillColor: AppColors.fieldFill,
+      hintStyle: const TextStyle(color: AppColors.mutedText),
+      contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+      border: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(12),
+        borderSide: BorderSide.none,
+      ),
+      enabledBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(12),
+        borderSide: BorderSide.none,
+      ),
+      focusedBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(12),
+        borderSide: const BorderSide(color: AppColors.primary, width: 1.5),
+      ),
+      errorBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(12),
+        borderSide: const BorderSide(color: AppColors.late, width: 1.5),
       ),
     ),
     floatingActionButtonTheme: const FloatingActionButtonThemeData(

@@ -79,14 +79,12 @@ class _MessageFormState extends State<MessageForm> {
                 labelText: 'Días respecto al evento',
                 hintText: '-12',
                 helperText: 'Negativo: antes del evento. Positivo: después.',
-                border: OutlineInputBorder(),
               ),
             ),
             TextField(
               controller: _subjectController,
               decoration: const InputDecoration(
                 labelText: 'Asunto',
-                border: OutlineInputBorder(),
               ),
             ),
             TextField(
@@ -95,7 +93,6 @@ class _MessageFormState extends State<MessageForm> {
               decoration: const InputDecoration(
                 labelText: 'Cuerpo',
                 helperText: 'Variables: {evento} {fecha} {hora} {lugar} {nombre}',
-                border: OutlineInputBorder(),
               ),
             ),
             if (_error != null)

@@ -92,7 +92,6 @@ class _RegistrationFormState extends State<RegistrationForm> {
           field.type == 'number' ? TextInputType.number : TextInputType.text,
       decoration: InputDecoration(
         labelText: label,
-        border: const OutlineInputBorder(),
       ),
     );
   }

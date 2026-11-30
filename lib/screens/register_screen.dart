@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:proyecto_seminario_alvaro/components/centered_body.dart';
+import 'package:proyecto_seminario_alvaro/components/labeled_field.dart';
 import 'package:proyecto_seminario_alvaro/models/app_user.dart';
+import 'package:proyecto_seminario_alvaro/theme/app_theme.dart';
 
 /// The registration screen for creating a new user account.
 class RegisterScreen extends StatefulWidget {
@@ -16,6 +18,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
   final _passwordController = TextEditingController();
   String _role = 'attendee';
   String? _error;
+  bool _obscure = true;
 
   @override
   void dispose() {
@@ -78,10 +81,31 @@ class _RegisterScreenState extends State<RegisterScreen> {
     Navigator.pop(context, newUser);
   }
 
+  Widget _roleButton(String value, String label, IconData icon) {
+    final selected = _role == value;
+    return Expanded(
+      child: FilledButton.icon(
+        onPressed: () {
+          setState(() {
+            _role = value;
+          });
+        },
+        style: FilledButton.styleFrom(
+          backgroundColor: selected ? AppColors.primary : AppColors.primarySoft,
+          foregroundColor: selected ? AppColors.surface : AppColors.text,
+          padding: const EdgeInsets.symmetric(horizontal: 8),
+        ),
+        icon: Icon(icon, size: 20),
+        label: Text(label, style: const TextStyle(fontSize: 14)),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final existingEmails =
         (ModalRoute.of(context)?.settings.arguments as List<String>?) ?? [];
+    final textTheme = Theme.of(context).textTheme;
 
     return Scaffold(
       appBar: AppBar(
@@ -91,95 +115,155 @@ class _RegisterScreenState extends State<RegisterScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const SizedBox(height: 16),
-            Text(
-              'Regístrate',
-              style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                    fontWeight: FontWeight.bold,
-                  ),
-            ),
-            const SizedBox(height: 8),
-            Text(
-              'Completa tus datos para crear una cuenta nueva.',
-              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    color: Theme.of(context).colorScheme.onSurfaceVariant,
-                  ),
-            ),
-            const SizedBox(height: 24),
-            TextField(
-              controller: _nameController,
-              decoration: const InputDecoration(
-                labelText: 'Nombre completo',
-                border: OutlineInputBorder(),
-                prefixIcon: Icon(Icons.person_outline),
-              ),
-            ),
-            const SizedBox(height: 16),
-            TextField(
-              controller: _emailController,
-              keyboardType: TextInputType.emailAddress,
-              autocorrect: false,
-              decoration: const InputDecoration(
-                labelText: 'Correo electrónico',
-                border: OutlineInputBorder(),
-                prefixIcon: Icon(Icons.email_outlined),
-              ),
-            ),
-            const SizedBox(height: 16),
-            TextField(
-              controller: _passwordController,
-              obscureText: true,
-              decoration: const InputDecoration(
-                labelText: 'Contraseña (mínimo 6 caracteres)',
-                border: OutlineInputBorder(),
-                prefixIcon: Icon(Icons.lock_outline),
+            Card(
+              child: Padding(
+                padding: const EdgeInsets.all(16),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  spacing: 16,
+                  children: [
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      spacing: 4,
+                      children: [
+                        Text('Registro institucional', style: textTheme.titleLarge),
+                        Text(
+                          'Completa tus datos para comenzar a gestionar o asistir a eventos académicos.',
+                          style: textTheme.bodyMedium?.copyWith(
+                            color: AppColors.mutedText,
+                          ),
+                        ),
+                      ],
+                    ),
+                    LabeledField(
+                      label: 'Nombre completo',
+                      child: TextField(
+                        controller: _nameController,
+                        decoration: const InputDecoration(
+                          hintText: 'Ej. Álvaro Martínez',
+                          prefixIcon: Icon(Icons.badge_outlined),
+                        ),
+                      ),
+                    ),
+                    LabeledField(
+                      label: 'Correo electrónico',
+                      child: TextField(
+                        controller: _emailController,
+                        keyboardType: TextInputType.emailAddress,
+                        autocorrect: false,
+                        decoration: const InputDecoration(
+                          hintText: 'correo@ejemplo.com',
+                          prefixIcon: Icon(Icons.mail_outline),
+                        ),
+                      ),
+                    ),
+                    LabeledField(
+                      label: 'Contraseña',
+                      child: TextField(
+                        controller: _passwordController,
+                        obscureText: _obscure,
+                        decoration: InputDecoration(
+                          hintText: 'Mínimo 6 caracteres',
+                          prefixIcon: const Icon(Icons.lock_outline),
+                          suffixIcon: IconButton(
+                            icon: Icon(
+                              _obscure
+                                  ? Icons.visibility_outlined
+                                  : Icons.visibility_off_outlined,
+                            ),
+                            onPressed: () {
+                              setState(() {
+                                _obscure = !_obscure;
+                              });
+                            },
+                          ),
+                        ),
+                      ),
+                    ),
+                    if (_error != null)
+                      Row(
+                        spacing: 6,
+                        children: [
+                          const Icon(
+                            Icons.error_outline,
+                            size: 18,
+                            color: AppColors.late,
+                          ),
+                          Expanded(
+                            child: Text(
+                              _error!,
+                              style: textTheme.bodySmall?.copyWith(
+                                color: AppColors.late,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    Text('¿Cómo vas a usar la app?', style: textTheme.titleSmall),
+                    Row(
+                      spacing: 8,
+                      children: [
+                        _roleButton(
+                          'organizer',
+                          'Organizo eventos',
+                          Icons.event_available,
+                        ),
+                        _roleButton(
+                          'attendee',
+                          'Asisto a eventos',
+                          Icons.group_outlined,
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 4),
+                    FilledButton(
+                      onPressed: () => _register(existingEmails),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        spacing: 6,
+                        children: [
+                          Text('Crear cuenta'),
+                          const Icon(Icons.arrow_forward, size: 20),
+                        ],
+                      ),
+                    ),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text('¿Ya tienes una cuenta?', style: textTheme.bodyMedium),
+                        TextButton(
+                          onPressed: () => Navigator.pop(context),
+                          child: const Text('Iniciar sesión'),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
               ),
             ),
             const SizedBox(height: 20),
-            Text(
-              '¿Cómo usarás la app?',
-              style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                    fontWeight: FontWeight.bold,
-                  ),
-            ),
-            const SizedBox(height: 8),
-            SegmentedButton<String>(
-              segments: const [
-                ButtonSegment(
-                  value: 'organizer',
-                  label: Text('Organizo eventos'),
-                  icon: Icon(Icons.event),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              spacing: 4,
+              children: [
+                const Icon(
+                  Icons.verified_user_outlined,
+                  size: 16,
+                  color: AppColors.mutedText,
                 ),
-                ButtonSegment(
-                  value: 'attendee',
-                  label: Text('Asisto a eventos'),
-                  icon: Icon(Icons.person),
+                Text(
+                  'PROYECTOSEMINARIOALVARO',
+                  style: textTheme.labelMedium?.copyWith(
+                    color: AppColors.mutedText,
+                  ),
                 ),
               ],
-              selected: {_role},
-              onSelectionChanged: (selected) {
-                setState(() {
-                  _role = selected.first;
-                });
-              },
             ),
-            if (_error != null) ...[
-              const SizedBox(height: 16),
-              Text(
-                _error!,
-                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                  color: Theme.of(context).colorScheme.error,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-            ],
-            const SizedBox(height: 24),
-            FilledButton(
-              onPressed: () => _register(existingEmails),
-              style: FilledButton.styleFrom(
-                padding: const EdgeInsets.symmetric(vertical: 14),
-              ),
-              child: const Text('Crear cuenta'),
+            Text(
+              'Gestión estructurada de eventos',
+              textAlign: TextAlign.center,
+              style: textTheme.bodySmall?.copyWith(color: AppColors.mutedText),
             ),
           ],
         ),

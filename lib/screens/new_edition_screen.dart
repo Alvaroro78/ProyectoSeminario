@@ -204,7 +204,6 @@ class _NewEditionScreenState extends State<NewEditionScreen> {
               decoration: const InputDecoration(
                 labelText: 'Fecha del evento (AAAA-MM-DD)',
                 hintText: '2026-12-20',
-                border: OutlineInputBorder(),
                 prefixIcon: Icon(Icons.calendar_today_outlined),
               ),
             ),
@@ -214,7 +213,6 @@ class _NewEditionScreenState extends State<NewEditionScreen> {
               decoration: const InputDecoration(
                 labelText: 'Hora (HH:MM)',
                 hintText: '18:00',
-                border: OutlineInputBorder(),
                 prefixIcon: Icon(Icons.access_time_outlined),
               ),
             ),
@@ -223,7 +221,6 @@ class _NewEditionScreenState extends State<NewEditionScreen> {
               controller: _placeController,
               decoration: const InputDecoration(
                 labelText: 'Lugar',
-                border: OutlineInputBorder(),
                 prefixIcon: Icon(Icons.place_outlined),
               ),
             ),
@@ -236,7 +233,6 @@ class _NewEditionScreenState extends State<NewEditionScreen> {
                     keyboardType: TextInputType.number,
                     decoration: const InputDecoration(
                       labelText: 'Capacidad',
-                      border: OutlineInputBorder(),
                     ),
                   ),
                 ),
@@ -247,7 +243,6 @@ class _NewEditionScreenState extends State<NewEditionScreen> {
                     keyboardType: TextInputType.number,
                     decoration: const InputDecoration(
                       labelText: 'Cupo',
-                      border: OutlineInputBorder(),
                     ),
                   ),
                 ),

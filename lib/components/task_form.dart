@@ -63,14 +63,12 @@ class _TaskFormState extends State<TaskForm> {
               controller: _titleController,
               decoration: const InputDecoration(
                 labelText: 'Tarea',
-                border: OutlineInputBorder(),
               ),
             ),
             TextField(
               controller: _ownerController,
               decoration: const InputDecoration(
                 labelText: 'Responsable',
-                border: OutlineInputBorder(),
               ),
             ),
             TextField(
@@ -80,7 +78,6 @@ class _TaskFormState extends State<TaskForm> {
                 labelText: 'Días respecto al evento',
                 hintText: '-7',
                 helperText: 'Negativo: antes del evento. Positivo: después.',
-                border: OutlineInputBorder(),
               ),
             ),
             if (_error != null)

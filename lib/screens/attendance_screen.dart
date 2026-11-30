@@ -89,7 +89,6 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
               decoration: const InputDecoration(
                 hintText: 'Busca por nombre o código',
                 prefixIcon: Icon(Icons.search),
-                border: OutlineInputBorder(),
               ),
             ),
             const SizedBox(height: 12),

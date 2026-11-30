@@ -86,7 +86,6 @@ class _NewSeriesScreenState extends State<NewSeriesScreen> {
               decoration: const InputDecoration(
                 labelText: 'Nombre de la serie',
                 hintText: 'Ej. Charlas de analítica de datos',
-                border: OutlineInputBorder(),
               ),
             ),
             const SizedBox(height: 16),
@@ -96,7 +95,6 @@ class _NewSeriesScreenState extends State<NewSeriesScreen> {
               decoration: const InputDecoration(
                 labelText: 'Descripción',
                 hintText: 'De qué trata la serie y con qué frecuencia se realiza.',
-                border: OutlineInputBorder(),
               ),
             ),
             if (_error != null) ...[

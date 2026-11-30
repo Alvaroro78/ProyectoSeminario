@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:proyecto_seminario_alvaro/components/centered_body.dart';
+import 'package:proyecto_seminario_alvaro/components/labeled_field.dart';
 import 'package:proyecto_seminario_alvaro/data/mock_data.dart';
 import 'package:proyecto_seminario_alvaro/models/app_user.dart';
 import 'package:proyecto_seminario_alvaro/theme/app_theme.dart';
@@ -18,6 +19,8 @@ class _LoginScreenState extends State<LoginScreen> {
   final _passwordController = TextEditingController();
   String? _error;
   bool _isLoading = false;
+  bool _obscure = true;
+  bool _remember = true;
 
   @override
   void initState() {
@@ -37,7 +40,9 @@ class _LoginScreenState extends State<LoginScreen> {
     final password = _passwordController.text;
 
     final user = _users
-        .where((u) => u.email.toLowerCase() == email.toLowerCase() && u.password == password)
+        .where((u) =>
+            u.email.toLowerCase() == email.toLowerCase() &&
+            u.password == password)
         .firstOrNull;
 
     if (user == null) {
@@ -52,21 +57,12 @@ class _LoginScreenState extends State<LoginScreen> {
       _error = null;
     });
 
-    if (user.role == 'organizer') {
-      Navigator.pushNamedAndRemoveUntil(
-        context,
-        '/organizer',
-        (route) => false,
-        arguments: user,
-      );
-    } else {
-      Navigator.pushNamedAndRemoveUntil(
-        context,
-        '/attendee',
-        (route) => false,
-        arguments: user,
-      );
-    }
+    Navigator.pushNamedAndRemoveUntil(
+      context,
+      user.role == 'organizer' ? '/organizer' : '/attendee',
+      (route) => false,
+      arguments: user,
+    );
   }
 
   Future<void> _goToRegister() async {
@@ -95,104 +91,174 @@ class _LoginScreenState extends State<LoginScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const SizedBox(height: 40),
-            Center(
-              child: Container(
-                width: 72,
-                height: 72,
-                decoration: BoxDecoration(
-                  color: AppColors.primary,
-                  borderRadius: BorderRadius.circular(20),
-                ),
-                child: const Icon(
-                  Icons.event_repeat,
-                  size: 40,
-                  color: AppColors.surface,
-                ),
-              ),
-            ),
-            const SizedBox(height: 16),
+            const SizedBox(height: 56),
             Text(
               'ProyectoSeminarioAlvaro',
               textAlign: TextAlign.center,
-              style: textTheme.headlineSmall?.copyWith(
-                color: AppColors.primary,
-              ),
+              style: textTheme.titleLarge,
             ),
-            const SizedBox(height: 4),
+            const SizedBox(height: 6),
             Text(
-              'La siguiente edición de tu evento, a partir de la anterior.',
+              'La siguiente edición de tu evento, a partir de la anterior',
               textAlign: TextAlign.center,
-              style: textTheme.bodyMedium?.copyWith(
-                color: AppColors.mutedText,
-              ),
+              style: textTheme.bodyLarge?.copyWith(color: AppColors.mutedText),
             ),
-            const SizedBox(height: 32),
+            const SizedBox(height: 28),
             Card(
               child: Padding(
-                padding: const EdgeInsets.all(20),
+                padding: const EdgeInsets.all(16),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
-                  spacing: 16,
+                  spacing: 18,
                   children: [
-                    Text('Iniciar sesión', style: textTheme.titleLarge),
-                    TextField(
-                      controller: _emailController,
-                      keyboardType: TextInputType.emailAddress,
-                      autocorrect: false,
-                      decoration: const InputDecoration(
-                        labelText: 'Correo electrónico',
-                        border: OutlineInputBorder(),
-                        prefixIcon: Icon(Icons.email_outlined),
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 8,
+                        vertical: 6,
+                      ),
+                      decoration: BoxDecoration(
+                        color: AppColors.primarySoft,
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                      child: Row(
+                        spacing: 6,
+                        children: [
+                          const Icon(
+                            Icons.event_available,
+                            size: 18,
+                            color: AppColors.primary,
+                          ),
+                          Text(
+                            'Portal de Coordinación Académica',
+                            style: textTheme.labelMedium,
+                          ),
+                        ],
                       ),
                     ),
-                    TextField(
-                      controller: _passwordController,
-                      obscureText: true,
-                      decoration: const InputDecoration(
-                        labelText: 'Contraseña',
-                        border: OutlineInputBorder(),
-                        prefixIcon: Icon(Icons.lock_outline),
+                    LabeledField(
+                      label: 'Correo',
+                      child: TextField(
+                        controller: _emailController,
+                        keyboardType: TextInputType.emailAddress,
+                        autocorrect: false,
+                        decoration: const InputDecoration(
+                          hintText: 'correo@ejemplo.com',
+                          suffixIcon: Icon(Icons.alternate_email),
+                        ),
                       ),
+                    ),
+                    LabeledField(
+                      label: 'Contraseña',
+                      trailing: Text(
+                        '¿Olvidaste tu contraseña?',
+                        style: textTheme.labelMedium?.copyWith(
+                          color: AppColors.primary,
+                        ),
+                      ),
+                      child: TextField(
+                        controller: _passwordController,
+                        obscureText: _obscure,
+                        onSubmitted: (_) => _login(),
+                        decoration: InputDecoration(
+                          hintText: 'Mínimo 6 caracteres',
+                          suffixIcon: IconButton(
+                            icon: Icon(
+                              _obscure
+                                  ? Icons.visibility_outlined
+                                  : Icons.visibility_off_outlined,
+                            ),
+                            onPressed: () {
+                              setState(() {
+                                _obscure = !_obscure;
+                              });
+                            },
+                          ),
+                        ),
+                      ),
+                    ),
+                    Row(
+                      children: [
+                        Checkbox(
+                          value: _remember,
+                          onChanged: (value) {
+                            setState(() {
+                              _remember = value ?? false;
+                            });
+                          },
+                        ),
+                        Expanded(
+                          child: Text(
+                            'Mantener sesión activa en este dispositivo',
+                            style: textTheme.bodyMedium,
+                          ),
+                        ),
+                      ],
                     ),
                     if (_error != null)
-                      Text(
-                        _error!,
-                        style: textTheme.bodyMedium?.copyWith(
-                          color: Theme.of(context).colorScheme.error,
-                          fontWeight: FontWeight.w600,
-                        ),
+                      Row(
+                        spacing: 6,
+                        children: [
+                          const Icon(
+                            Icons.error_outline,
+                            size: 18,
+                            color: AppColors.late,
+                          ),
+                          Expanded(
+                            child: Text(
+                              _error!,
+                              style: textTheme.bodyMedium?.copyWith(
+                                color: AppColors.late,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ),
+                        ],
                       ),
                     FilledButton(
                       onPressed: _isLoading ? null : _login,
-                      style: FilledButton.styleFrom(
-                        padding: const EdgeInsets.symmetric(vertical: 14),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        spacing: 6,
+                        children: [
+                          Text(_isLoading ? 'Entrando…' : 'Entrar'),
+                          const Icon(Icons.arrow_forward, size: 20),
+                        ],
                       ),
-                      child: Text(_isLoading ? 'Entrando…' : 'Entrar'),
                     ),
                     TextButton(
                       onPressed: _isLoading ? null : _goToRegister,
-                      child: const Text('Crear cuenta'),
+                      child: const Text(
+                        'Crear cuenta',
+                        style: TextStyle(fontSize: 16),
+                      ),
                     ),
                   ],
                 ),
               ),
             ),
             const SizedBox(height: 24),
-            Text(
-              'Cuentas de prueba (contraseña 123456)',
-              textAlign: TextAlign.center,
-              style: textTheme.labelMedium?.copyWith(
-                color: AppColors.mutedText,
-              ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              spacing: 4,
+              children: [
+                const Icon(
+                  Icons.lock_outline,
+                  size: 16,
+                  color: AppColors.mutedText,
+                ),
+                Text(
+                  'Conexión institucional segura',
+                  style: textTheme.labelMedium?.copyWith(
+                    color: AppColors.mutedText,
+                  ),
+                ),
+              ],
             ),
             const SizedBox(height: 4),
             Text(
-              'Organizadora: laura@eventos.co\nInvitada: valentina.rios@correo.co',
+              'Cuentas de prueba (clave 123456): laura@eventos.co · valentina.rios@correo.co',
               textAlign: TextAlign.center,
-              style: textTheme.bodySmall?.copyWith(
-                color: AppColors.mutedText,
-              ),
+              style: textTheme.bodySmall?.copyWith(color: AppColors.mutedText),
             ),
           ],
         ),

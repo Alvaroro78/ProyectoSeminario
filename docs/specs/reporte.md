@@ -34,3 +34,17 @@ Fecha: 2026-11-30 · Revisado con la skill `sdd-critica`: prd 0.1.0 · requisito
 - Cobertura y trazabilidad completas: cada RF tiene spec y cada spec cita sus RF.
 - Criterios con datos concretos (41 de 58, 28 cupos, D-13, R4-009), que coinciden con la lógica y sus pruebas.
 - Sin palabras vagas.
+
+## Después de aplicar las correcciones (paso 6 de la skill)
+
+Se aplicaron las tres correcciones (decisión del autor) y se recalcularon las métricas:
+
+- **Verificabilidad** (verde): 52/52 · 100 %. F-03 y F-05…F-13 reescritas con Dado / cuando / entonces (versión 0.2.0).
+- **Consistencia** (verde): 0.
+  - F-03 ya no exige cupo ≤ capacidad, como F-08 y el código.
+  - F-08 · CA-3 usa el texto real de la app.
+  - Además, F-10 · CA-2 decía «0 cupos disponibles» y la app muestra «Sin cupos»; se alineó.
+- **Avance de implementación:** 16/16 · 100 %. F-01…F-13 pasan a `implementada`; F-01 aclara que su parte técnica la reemplaza F-14.
+- **Siguen pendientes, reconocidos:**
+  - **Atomicidad:** F-07 junta resumen y ciclo de vida; se podría partir en dos specs.
+  - **Pureza funcional:** F-14…F-16 nombran Supabase; lo técnico debería vivir solo en P-14…P-16. F-03 y F-06 nombran `dias_offset`.

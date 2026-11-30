@@ -47,7 +47,7 @@ class PageHeader extends StatelessWidget {
             spacing: 8,
             children: [
               Flexible(child: Text(title, style: textTheme.headlineSmall)),
-              if (badge != null) badge!,
+              ?badge,
             ],
           ),
           if (subtitle != null)

@@ -30,7 +30,7 @@ class LabeledField extends StatelessWidget {
                     ),
               ),
             ),
-            if (trailing != null) trailing!,
+            ?trailing,
           ],
         ),
         child,

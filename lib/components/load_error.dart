@@ -1,0 +1,32 @@
+import 'package:material_ui/material_ui.dart';
+import 'package:proyecto_seminario_alvaro/theme/app_theme.dart';
+
+/// Message shown when data could not be loaded, with a retry button.
+class LoadError extends StatelessWidget {
+  final String message;
+  final Function() onRetry;
+
+  const LoadError({super.key, required this.message, required this.onRetry});
+
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.all(24),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          spacing: 12,
+          children: [
+            const Icon(Icons.cloud_off_outlined, size: 40, color: AppColors.mutedText),
+            Text(message, textAlign: TextAlign.center),
+            FilledButton.icon(
+              onPressed: () => onRetry(),
+              icon: const Icon(Icons.refresh),
+              label: const Text('Reintentar'),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

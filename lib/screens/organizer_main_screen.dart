@@ -1,11 +1,13 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:proyecto_seminario_alvaro/components/centered_body.dart';
+import 'package:proyecto_seminario_alvaro/components/load_error.dart';
 import 'package:proyecto_seminario_alvaro/components/profile_avatar.dart';
-import 'package:proyecto_seminario_alvaro/data/mock_data.dart';
 import 'package:proyecto_seminario_alvaro/models/app_user.dart';
 import 'package:proyecto_seminario_alvaro/models/event_series.dart';
 import 'package:proyecto_seminario_alvaro/pages/profile_page.dart';
 import 'package:proyecto_seminario_alvaro/pages/series_page.dart';
+import 'package:proyecto_seminario_alvaro/services/auth_service.dart';
+import 'package:proyecto_seminario_alvaro/services/repository.dart';
 
 /// The main dashboard for organizers, containing series and profile tabs.
 class OrganizerMainScreen extends StatefulWidget {
@@ -17,8 +19,10 @@ class OrganizerMainScreen extends StatefulWidget {
 
 class _OrganizerMainScreenState extends State<OrganizerMainScreen> {
   late AppUser _user;
-  late List<EventSeries> _series;
+  List<EventSeries> _series = [];
   bool _initialized = false;
+  bool _loading = true;
+  String? _loadError;
   int _index = 0;
 
   @override
@@ -26,15 +30,42 @@ class _OrganizerMainScreenState extends State<OrganizerMainScreen> {
     super.didChangeDependencies();
     if (!_initialized) {
       _user = ModalRoute.of(context)!.settings.arguments as AppUser;
-      _series = buildMockSeries(DateTime.now())
-          .where((s) => s.organizerId == _user.id)
-          .toList();
       _initialized = true;
+      _load();
     }
   }
 
-  void _logout() {
-    Navigator.pushNamedAndRemoveUntil(context, '/', (route) => false);
+  Future<void> _load() async {
+    setState(() {
+      _loading = true;
+      _loadError = null;
+    });
+    try {
+      final series = await Repository.loadSeries(organizerId: _user.id);
+      if (!mounted) return;
+      setState(() {
+        _series = series;
+        _loading = false;
+      });
+    } catch (e) {
+      if (!mounted) return;
+      setState(() {
+        _loading = false;
+        _loadError = friendlyError(e);
+      });
+    }
+  }
+
+  void _showError(Object e) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(friendlyError(e))),
+    );
+  }
+
+  Future<void> _logout() async {
+    await AuthService.signOut();
+    if (!mounted) return;
+    Navigator.pushNamedAndRemoveUntil(context, '/login', (route) => false);
   }
 
   Future<void> _newSeries() async {
@@ -46,9 +77,17 @@ class _OrganizerMainScreenState extends State<OrganizerMainScreen> {
     );
 
     if (created is EventSeries && mounted) {
+      final series = created.copyWith(organizerId: _user.id);
       setState(() {
-        _series.add(created.copyWith(organizerId: _user.id));
+        _series = [..._series, series];
       });
+      try {
+        await Repository.insertSeries(series);
+      } catch (e) {
+        if (!mounted) return;
+        _showError(e);
+        _load();
+      }
     }
   }
 
@@ -69,6 +108,23 @@ class _OrganizerMainScreenState extends State<OrganizerMainScreen> {
     }
   }
 
+  Widget _seriesTab() {
+    if (_loading) {
+      return const Padding(
+        padding: EdgeInsets.only(top: 64),
+        child: Center(child: CircularProgressIndicator()),
+      );
+    }
+    if (_loadError != null) {
+      return LoadError(message: _loadError!, onRetry: _load);
+    }
+    return SeriesPage(
+      userName: _user.name,
+      series: _series,
+      onOpen: _openSeries,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     if (!_initialized) {
@@ -86,11 +142,7 @@ class _OrganizerMainScreenState extends State<OrganizerMainScreen> {
         child: IndexedStack(
           index: _index,
           children: [
-            SeriesPage(
-              userName: _user.name,
-              series: _series,
-              onOpen: _openSeries,
-            ),
+            _seriesTab(),
             ProfilePage(
               user: _user,
               onLogout: _logout,

@@ -7,6 +7,8 @@ import 'package:proyecto_seminario_alvaro/logic/savings.dart';
 import 'package:proyecto_seminario_alvaro/models/edition.dart';
 import 'package:proyecto_seminario_alvaro/models/event_series.dart';
 import 'package:proyecto_seminario_alvaro/models/nav_args.dart';
+import 'package:proyecto_seminario_alvaro/services/auth_service.dart';
+import 'package:proyecto_seminario_alvaro/services/repository.dart';
 import 'package:proyecto_seminario_alvaro/theme/app_theme.dart';
 
 /// The screen displaying a series and its editions from newest to oldest.
@@ -43,6 +45,14 @@ class _SeriesScreenState extends State<SeriesScreen> {
           editions: [..._series.editions, created],
         );
       });
+      try {
+        await Repository.saveEdition(created);
+      } catch (e) {
+        if (!mounted) return;
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('No se guardó: ${friendlyError(e)}')),
+        );
+      }
     }
   }
 

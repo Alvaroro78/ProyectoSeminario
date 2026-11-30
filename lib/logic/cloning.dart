@@ -1,4 +1,5 @@
 import 'package:proyecto_seminario_alvaro/logic/dates.dart';
+import 'package:proyecto_seminario_alvaro/logic/ids.dart';
 import 'package:proyecto_seminario_alvaro/models/edition.dart';
 import 'package:proyecto_seminario_alvaro/models/event_message.dart';
 import 'package:proyecto_seminario_alvaro/models/event_series.dart';
@@ -55,7 +56,7 @@ Edition cloneEdition(
 ) {
   final fields = base.fields
       .map((f) => RegistrationField(
-            id: 'f-$newId-${f.id}',
+            id: generateId(),
             label: f.label,
             type: f.type,
             isRequired: f.isRequired,
@@ -66,7 +67,7 @@ Edition cloneEdition(
 
   final messages = base.messages
       .map((m) => EventMessage(
-            id: 'm-$newId-${m.id}',
+            id: generateId(),
             type: m.type,
             subject: m.subject,
             body: m.body,
@@ -78,7 +79,7 @@ Edition cloneEdition(
 
   final tasks = base.tasks
       .map((t) => EventTask(
-            id: 't-$newId-${t.id}',
+            id: generateId(),
             title: t.title,
             owner: t.owner,
             offsetDays: t.offsetDays,

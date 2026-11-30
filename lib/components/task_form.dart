@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:proyecto_seminario_alvaro/theme/app_theme.dart';
+import 'package:proyecto_seminario_alvaro/logic/ids.dart';
 import 'package:proyecto_seminario_alvaro/models/event_task.dart';
+import 'package:proyecto_seminario_alvaro/theme/app_theme.dart';
 
 /// Form that builds a task and hands it to whoever uses it.
 class TaskForm extends StatefulWidget {
@@ -35,7 +36,7 @@ class _TaskFormState extends State<TaskForm> {
     }
     final owner = _ownerController.text.trim();
     widget.onAdd(EventTask(
-      id: 't-${DateTime.now().microsecondsSinceEpoch}',
+      id: generateId(),
       title: title,
       owner: owner.isEmpty ? 'Sin responsable' : owner,
       offsetDays: days,

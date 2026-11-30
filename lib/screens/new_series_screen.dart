@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:proyecto_seminario_alvaro/components/centered_body.dart';
+import 'package:proyecto_seminario_alvaro/logic/ids.dart';
 import 'package:proyecto_seminario_alvaro/models/event_series.dart';
 
 /// The screen for creating a new recurring event series.
@@ -43,7 +44,7 @@ class _NewSeriesScreenState extends State<NewSeriesScreen> {
     }
 
     final newSeries = EventSeries(
-      id: 'series-${DateTime.now().millisecondsSinceEpoch}',
+      id: generateId(),
       organizerId: '',
       name: name,
       description: description,

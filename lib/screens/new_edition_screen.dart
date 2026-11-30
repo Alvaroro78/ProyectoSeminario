@@ -6,6 +6,7 @@ import 'package:proyecto_seminario_alvaro/components/profile_avatar.dart';
 import 'package:proyecto_seminario_alvaro/components/tag.dart';
 import 'package:proyecto_seminario_alvaro/logic/cloning.dart';
 import 'package:proyecto_seminario_alvaro/logic/dates.dart';
+import 'package:proyecto_seminario_alvaro/logic/ids.dart';
 import 'package:proyecto_seminario_alvaro/models/edition.dart';
 import 'package:proyecto_seminario_alvaro/models/event_series.dart';
 import 'package:proyecto_seminario_alvaro/theme/app_theme.dart';
@@ -118,7 +119,7 @@ class _NewEditionScreenState extends State<NewEditionScreen> {
       return;
     }
 
-    final newId = 'ed-${DateTime.now().millisecondsSinceEpoch}';
+    final newId = generateId();
     Edition newEdition;
     if (_base != null) {
       newEdition = cloneEdition(

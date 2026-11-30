@@ -1,7 +1,8 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:proyecto_seminario_alvaro/theme/app_theme.dart';
 import 'package:proyecto_seminario_alvaro/components/choice_buttons.dart';
+import 'package:proyecto_seminario_alvaro/logic/ids.dart';
 import 'package:proyecto_seminario_alvaro/models/registration_field.dart';
+import 'package:proyecto_seminario_alvaro/theme/app_theme.dart';
 
 /// Form that builds a registration question and hands it to whoever uses it.
 class FieldForm extends StatefulWidget {
@@ -43,7 +44,7 @@ class _FieldFormState extends State<FieldForm> {
       return;
     }
     widget.onAdd(RegistrationField(
-      id: 'f-${DateTime.now().microsecondsSinceEpoch}',
+      id: generateId(),
       label: label,
       type: _types[_typeIndex],
       isRequired: _isRequired,

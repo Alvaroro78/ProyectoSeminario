@@ -1,7 +1,8 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:proyecto_seminario_alvaro/theme/app_theme.dart';
 import 'package:proyecto_seminario_alvaro/components/choice_buttons.dart';
+import 'package:proyecto_seminario_alvaro/logic/ids.dart';
 import 'package:proyecto_seminario_alvaro/models/event_message.dart';
+import 'package:proyecto_seminario_alvaro/theme/app_theme.dart';
 
 /// Form that builds a message and hands it to whoever uses it.
 class MessageForm extends StatefulWidget {
@@ -39,7 +40,7 @@ class _MessageFormState extends State<MessageForm> {
       return;
     }
     widget.onAdd(EventMessage(
-      id: 'm-${DateTime.now().microsecondsSinceEpoch}',
+      id: generateId(),
       type: _types[_typeIndex],
       subject: subject,
       body: body,

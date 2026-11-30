@@ -1,4 +1,5 @@
 import 'package:proyecto_seminario_alvaro/logic/dates.dart';
+import 'package:proyecto_seminario_alvaro/logic/ids.dart';
 import 'package:proyecto_seminario_alvaro/models/decision.dart';
 import 'package:proyecto_seminario_alvaro/models/edition.dart';
 import 'package:proyecto_seminario_alvaro/models/event_series.dart';
@@ -259,7 +260,7 @@ Edition acceptRecommendation(
         decisions: [...edition.decisions, decision],
       );
     case 'R5':
-      final taskId = 't-r5-${edition.id}-${today.millisecondsSinceEpoch}';
+      final taskId = generateId();
       final newTask = EventTask(
         id: taskId,
         title: 'Ajustar la logística para ${rec.value} asistentes',

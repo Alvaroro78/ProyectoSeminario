@@ -62,6 +62,7 @@ abstract final class AuthService {
     final res = await _db.auth.signUp(
       email: email,
       password: password,
+      // mappers.roleToDb: attendee → invitado, para el trigger.
       data: {'nombre': name, 'rol': roleToDb(role)},
     );
     if (res.user == null || res.session == null) {
@@ -76,6 +77,7 @@ abstract final class AuthService {
 
   static Future<AppUser> _loadProfile(String id) async {
     final row = await _db.from('usuarios').select().eq('id', id).single();
+    // mappers.userFromRow: fila de usuarios → AppUser (organizador → organizer).
     return userFromRow(row);
   }
 }

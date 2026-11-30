@@ -12,11 +12,13 @@ abstract final class Repository {
   /// Series with all their editions. With [organizerId], only that
   /// organizer's series; without it, every series (attendee view).
   static Future<List<EventSeries>> loadSeries({String? organizerId}) async {
+    // mappers.seriesSelect: qué columnas y tablas anidadas pedir.
     var query = _db.from('series').select(seriesSelect);
     if (organizerId != null) {
       query = query.eq('organizador_id', organizerId);
     }
     final rows = await query.order('creada_en');
+    // mappers.seriesFromRow: cada fila de series (con todo adentro) → EventSeries.
     return rows.map(seriesFromRow).toList();
   }
 
@@ -33,6 +35,7 @@ abstract final class Repository {
   }
 
   static Future<void> insertSeries(EventSeries series) async {
+    // mappers.seriesToRow: EventSeries → fila de series.
     await _db.from('series').insert(seriesToRow(series));
     for (final edition in series.editions) {
       await saveEdition(edition);
@@ -44,14 +47,19 @@ abstract final class Repository {
   /// messages and tasks that were removed, and rewrites its decisions.
   // upsert de la edición; _sync de campos, mensajes y tareas; reescribe decisiones; upsert de inscripciones.
   static Future<void> saveEdition(Edition e) async {
+    // mappers.editionToRow: Edition → fila de ediciones (draft → borrador).
     await _db.from('ediciones').upsert(editionToRow(e));
 
+    // mappers.fieldToRow: cada RegistrationField → fila de campos.
     await _sync('campos', e.id, [for (final f in e.fields) fieldToRow(e.id, f)]);
+    // mappers.messageToRow: cada EventMessage → fila de mensajes.
     await _sync('mensajes', e.id, [for (final m in e.messages) messageToRow(e.id, m)]);
+    // mappers.taskToRow: cada EventTask → fila de tareas.
     await _sync('tareas', e.id, [for (final t in e.tasks) taskToRow(e.id, t)]);
 
     if (e.registrations.isNotEmpty) {
       await _db.from('inscripciones').upsert(
+            // mappers.registrationToRow: cada Registration → fila de inscripciones.
             [for (final r in e.registrations) registrationToRow(e.id, r)],
           );
     }
@@ -59,6 +67,7 @@ abstract final class Repository {
     await _db.from('decisiones').delete().eq('edicion_id', e.id);
     if (e.decisions.isNotEmpty) {
       await _db.from('decisiones').insert(
+            // mappers.decisionToRow: cada Decision → fila de decisiones.
             [for (final d in e.decisions) decisionToRow(e.id, d)],
           );
     }

@@ -27,6 +27,7 @@ String _toDb(Map<String, String> map, String value, String fallback) =>
 String _fromDb(Map<String, String> map, String value, String fallback) =>
     map.entries.where((e) => e.value == value).firstOrNull?.key ?? fallback;
 
+// Lo usa: AuthService.signUp.
 String roleToDb(String role) => _toDb(_roles, role, 'invitado');
 
 String _date(DateTime d) =>
@@ -34,6 +35,7 @@ String _date(DateTime d) =>
 
 DateTime _parse(Object value) => DateTime.parse(value as String).toLocal();
 
+// Lo usa: AuthService._loadProfile.
 AppUser userFromRow(Map<String, dynamic> row) {
   return AppUser(
     id: row['id'] as String,
@@ -45,9 +47,11 @@ AppUser userFromRow(Map<String, dynamic> row) {
 }
 
 /// Columns embedded in one query to load series with everything below them.
+// Lo usa: Repository.loadSeries (una sola petición con todo anidado).
 const seriesSelect = '*, ediciones(*, campos(*), mensajes(*), tareas(*), '
     'decisiones(*), inscripciones(*, usuarios(nombre, correo), respuestas(*)))';
 
+// Lo usa: Repository.loadSeries.
 EventSeries seriesFromRow(Map<String, dynamic> row) {
   final editions = (row['ediciones'] as List? ?? [])
       .map((e) => editionFromRow(e as Map<String, dynamic>))
@@ -62,6 +66,7 @@ EventSeries seriesFromRow(Map<String, dynamic> row) {
   );
 }
 
+// Lo usa: seriesFromRow (una por cada edición anidada).
 Edition editionFromRow(Map<String, dynamic> row) {
   List<Map<String, dynamic>> list(String key) =>
       (row[key] as List? ?? []).cast<Map<String, dynamic>>();
@@ -137,6 +142,7 @@ Edition editionFromRow(Map<String, dynamic> row) {
   );
 }
 
+// Lo usa: Repository.insertSeries.
 Map<String, dynamic> seriesToRow(EventSeries s) => {
       'id': s.id,
       'organizador_id': s.organizerId,
@@ -144,6 +150,7 @@ Map<String, dynamic> seriesToRow(EventSeries s) => {
       'descripcion': s.description,
     };
 
+// Lo usa: Repository.saveEdition.
 Map<String, dynamic> editionToRow(Edition e) => {
       'id': e.id,
       'serie_id': e.seriesId,
@@ -156,6 +163,7 @@ Map<String, dynamic> editionToRow(Edition e) => {
       'estado': _toDb(_statuses, e.status, 'borrador'),
     };
 
+// Lo usa: Repository.saveEdition.
 Map<String, dynamic> fieldToRow(String editionId, RegistrationField f) => {
       'id': f.id,
       'edicion_id': editionId,
@@ -166,6 +174,7 @@ Map<String, dynamic> fieldToRow(String editionId, RegistrationField f) => {
       'heredado': f.inherited,
     };
 
+// Lo usa: Repository.saveEdition.
 Map<String, dynamic> messageToRow(String editionId, EventMessage m) => {
       'id': m.id,
       'edicion_id': editionId,
@@ -177,6 +186,7 @@ Map<String, dynamic> messageToRow(String editionId, EventMessage m) => {
       'heredado': m.inherited,
     };
 
+// Lo usa: Repository.saveEdition.
 Map<String, dynamic> taskToRow(String editionId, EventTask t) => {
       'id': t.id,
       'edicion_id': editionId,
@@ -187,6 +197,7 @@ Map<String, dynamic> taskToRow(String editionId, EventTask t) => {
       'heredada': t.inherited,
     };
 
+// Lo usa: Repository.saveEdition e insertRegistrations.
 Map<String, dynamic> registrationToRow(String editionId, Registration r) => {
       'id': r.id,
       'edicion_id': editionId,
@@ -196,6 +207,7 @@ Map<String, dynamic> registrationToRow(String editionId, Registration r) => {
       'asistio': r.attended,
     };
 
+// Lo usa: Repository.saveEdition.
 Map<String, dynamic> decisionToRow(String editionId, Decision d) => {
       'edicion_id': editionId,
       'regla': d.rule,
